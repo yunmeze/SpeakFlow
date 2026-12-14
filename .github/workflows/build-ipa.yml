@@ -1,0 +1,55 @@
+name: Build SpeakFlow iOS IPA
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Ensure XcodeGen is installed
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+
+      - name: Generate Xcode project and compile unsigned IPA
+        run: |
+          set -euo pipefail
+          PROJECT_YML=$(find . -maxdepth 3 -name "project.yml" | head -n 1)
+          if [ -z "$PROJECT_YML" ]; then
+            echo "project.yml not found!"
+            exit 1
+          fi
+          cd "$(dirname "$PROJECT_YML")"
+
+          xcodegen generate
+          xcodebuild -list -project SpeakFlow.xcodeproj
+
+          mkdir -p "$RUNNER_TEMP/BuildOut"
+          xcodebuild             -project SpeakFlow.xcodeproj             -target SpeakFlow             -configuration Release             -sdk iphoneos             CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/BuildOut"             CODE_SIGN_IDENTITY=""             CODE_SIGNING_REQUIRED=NO             CODE_SIGNING_ALLOWED=NO             AD_HOC_CODE_SIGNING_ALLOWED=YES             clean build
+
+          APP_DIR="$RUNNER_TEMP/BuildOut/SpeakFlow.app" 
+          if [ -z "$APP_DIR" ]; then
+            echo "SpeakFlow.app build output not found!"
+            exit 1
+          fi
+
+          rm -rf "$RUNNER_TEMP/ipa_out"
+          mkdir -p "$RUNNER_TEMP/ipa_out/Payload"
+          cp -R "$APP_DIR" "$RUNNER_TEMP/ipa_out/Payload/SpeakFlow.app"
+          cd "$RUNNER_TEMP/ipa_out"
+          zip -qry "$GITHUB_WORKSPACE/SpeakFlow-iOS-Unsigned.ipa" Payload
+          ls -lh "$GITHUB_WORKSPACE/SpeakFlow-iOS-Unsigned.ipa"
+
+      - name: Upload SpeakFlow IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpeakFlow-iOS-IPA
+          path: SpeakFlow-iOS-Unsigned.ipa
+          retention-days: 30
