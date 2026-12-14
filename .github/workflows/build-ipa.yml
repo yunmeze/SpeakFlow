@@ -29,14 +29,22 @@ jobs:
           cd "$(dirname "$PROJECT_YML")"
 
           xcodegen generate
-          xcodebuild -list -project SpeakFlow.xcodeproj
 
-          mkdir -p "$RUNNER_TEMP/BuildOut"
-          xcodebuild             -project SpeakFlow.xcodeproj             -target SpeakFlow             -configuration Release             -sdk iphoneos             CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/BuildOut"             CODE_SIGN_IDENTITY=""             CODE_SIGNING_REQUIRED=NO             CODE_SIGNING_ALLOWED=NO             AD_HOC_CODE_SIGNING_ALLOWED=YES             clean build
+          xcodebuild \
+            -project SpeakFlow.xcodeproj \
+            -target SpeakFlow \
+            -configuration Release \
+            -sdk iphoneos \
+            CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/BuildOut" \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            build
 
-          APP_DIR="$RUNNER_TEMP/BuildOut/SpeakFlow.app" 
-          if [ -z "$APP_DIR" ]; then
-            echo "SpeakFlow.app build output not found!"
+          APP_DIR="$RUNNER_TEMP/BuildOut/SpeakFlow.app"
+          if [ ! -d "$APP_DIR" ]; then
+            echo "SpeakFlow output bundle not found!"
             exit 1
           fi
 
