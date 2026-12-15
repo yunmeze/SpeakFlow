@@ -756,7 +756,7 @@
     /* Metric Grid */
     .metric-row {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -926,8 +926,8 @@
             <span>字幕</span>
             <span id="turnCountLabel" style="color:var(--text-muted)">0</span>
           </button>
-          <button id="openBudgetBtn" type="button" class="ghost-pill" title="API 余额与消费统计">
-            <span id="topRemainLabel">余额 $100.00</span>
+          <button id="openBudgetBtn" type="button" class="ghost-pill" title="消费统计与账单">
+            <span id="topRemainLabel">已耗 $0.000</span>
           </button>
           <button id="openKeySheetBtn" type="button" class="ghost-pill" title="读取本地 apikey.txt">
             <span id="keyStatusDot" class="status-dot"></span>
@@ -1006,25 +1006,19 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET 1: LOCAL APIKEY.TXT ==================== -->
+  <!-- ==================== SHEET 1: KEY STATUS & SETTINGS ==================== -->
   <div id="keySheet" class="sheet-backdrop" data-sheet="keySheet">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <h2 class="sheet-title">本地 apikey.txt</h2>
+      <div class="sheet-header" style="justify-content:flex-end">
         <button type="button" class="close-btn" data-close-sheet="keySheet" aria-label="关闭">✕</button>
       </div>
 
       <div class="section-block">
-        <div class="field-label">
+        <div class="field-label" style="margin-bottom:0">
           <span>当前会话密钥状态</span>
           <span id="sheetKeyBadge" style="color:var(--text-muted)">未读取</span>
         </div>
-
-        <button id="sheetPickFileBtn" type="button" class="file-drop-btn">
-          <span>选择 apikey.txt</span>
-          <span style="color:var(--text-secondary);font-size:12px">选择文件 →</span>
-        </button>
       </div>
 
       <div class="section-block">
@@ -1042,7 +1036,7 @@
         <div class="field-label">
           <span>接口地址</span>
         </div>
-        <input id="manualBaseUrl" type="url" class="minimal-input" placeholder="https://api.openai.com" value="https://api.openai.com" />
+        <div class="minimal-input" style="color:var(--text-muted);background:rgba(255,255,255,0.02);cursor:default;pointer-events:none">https://api.openai.com</div>
       </div>
 
       <button type="button" class="sheet-btn solid" data-close-sheet="keySheet" style="width:100%">完成</button>
@@ -1110,7 +1104,7 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET 3: TRANSCRIPT & SELECTIVE CLEAR ==================== -->
+  <!-- ==================== SHEET 3: TRANSCRIPT ==================== -->
   <div id="transcriptSheet" class="sheet-backdrop" data-sheet="transcriptSheet">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1122,38 +1116,21 @@
         </div>
       </div>
 
-      <div class="archive-strip">
-        <span id="historyCountSummary" style="font-size:11.5px;color:var(--text-secondary)">0 场 · 0 条对话</span>
-        <button id="clearHistoryBtn" type="button" class="mini-action-btn danger-outline">清档</button>
-      </div>
-
-      <div id="clearConfirmBox" class="confirm-banner hidden">
-        <div>确认清空全部对话记录？</div>
-        <div class="btn-row-2" style="margin-top:8px">
-          <button id="cancelClearBtn" type="button" class="sheet-btn">取消</button>
-          <button id="confirmClearOnlyBtn" type="button" class="sheet-btn danger">确认清档</button>
-        </div>
-      </div>
-
       <div id="timelineContainer" class="timeline-list"></div>
     </div>
   </div>
 
-  <!-- ==================== SHEET 4: API BALANCE & BILLING ==================== -->
+  <!-- ==================== SHEET 4: CONSUMED SPEND & BILLING ==================== -->
   <div id="budgetSheet" class="sheet-backdrop" data-sheet="budgetSheet">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <h2 class="sheet-title">API 余额与账单</h2>
+        <h2 class="sheet-title">消费统计与账单</h2>
         <button type="button" class="close-btn" data-close-sheet="budgetSheet" aria-label="关闭">✕</button>
       </div>
 
       <div class="section-block">
         <div class="metric-row" style="margin-bottom:10px">
-          <div class="metric-cell">
-            <div style="font-size:11px;color:var(--text-muted)">API 余额</div>
-            <div id="metricRemain" class="metric-val">$100.00</div>
-          </div>
           <div class="metric-cell">
             <div style="font-size:11px;color:var(--text-muted)">本次消费</div>
             <div id="metricSessionReal" class="metric-val">$0.0000</div>
@@ -1347,9 +1324,7 @@
       }
 
       function hideClearConfirmBanners() {
-        const c1 = document.getElementById('clearConfirmBox');
         const c2 = document.getElementById('keySheetClearConfirmBox');
-        if (c1) c1.classList.add('hidden');
         if (c2) c2.classList.add('hidden');
       }
 
@@ -1981,7 +1956,7 @@
         const incomingIsNewer = parsed.prefsAt > 0 && parsed.prefsAt >= state.prefsUpdatedAt;
         if (!hasLocalCustomPrefs || incomingIsNewer || !isFromExternalFile) {
           if (parsed.billingStartDay) state.billingStartDay = parsed.billingStartDay;
-          if (parsed.baseUrl) state.baseUrl = parsed.baseUrl;
+          state.baseUrl = 'https://api.openai.com';
           if (parsed.model && MODEL_PRICING[parsed.model]) state.model = parsed.model;
           if (parsed.voice) state.voice = parsed.voice;
           if (parsed.speed >= 0.7 && parsed.speed <= 1.3) state.speed = parsed.speed;
@@ -2234,14 +2209,8 @@
 
       function updateArchiveCountersUI() {
         const totalTurns = getTotalSavedTurnsCount();
-        const totalSess = state.sessions.length;
         const turnLbl = document.getElementById('turnCountLabel');
         if (turnLbl) turnLbl.textContent = String(totalTurns);
-
-        const histSummary = document.getElementById('historyCountSummary');
-        if (histSummary) {
-          histSummary.textContent = totalSess + ' 场 · ' + totalTurns + ' 条对话';
-        }
       }
 
       function beginNewPracticeSession(mode) {
@@ -2320,7 +2289,6 @@
 
       function syncControlsFromState() {
         document.getElementById('customTopicField').value = state.customTopic;
-        document.getElementById('manualBaseUrl').value = state.baseUrl;
 
         document.getElementById('voiceModelSelect').value = state.model;
         document.getElementById('voiceToneSelect').value = state.voice;
@@ -2859,10 +2827,11 @@
         updateBudgetUI();
       }
 
-      function getRemainingBalanceUsd() {
-        const quota = (state.monthlyBudgetUsd > 0) ? state.monthlyBudgetUsd : 100;
-        const used = (typeof state.orgOfficialUsd === 'number') ? state.orgOfficialUsd : state.totalUsd;
-        return Math.max(0, quota - used);
+      function getDisplayedConsumedUsd() {
+        if (typeof state.orgOfficialUsd === 'number') {
+          return Math.max(state.orgOfficialUsd, state.totalUsd);
+        }
+        return state.totalUsd;
       }
 
       async function syncOfficialOrgCosts(silent) {
@@ -2921,8 +2890,7 @@
           }
 
           state.orgOfficialUsd = totalOrgUsd;
-          const remain = getRemainingBalanceUsd();
-          state.orgLastSyncText = '官方已用 $' + totalOrgUsd.toFixed(4) + ' · 剩余 $' + remain.toFixed(2);
+          state.orgLastSyncText = '官方已耗 $' + totalOrgUsd.toFixed(4);
           updateTelemetryText();
           updateBudgetUI();
         } catch (err) {
@@ -2957,14 +2925,12 @@
       }
 
       function updateTelemetryText() {
-        const rem = getRemainingBalanceUsd();
-        document.getElementById('topRemainLabel').textContent = '余额 $' + rem.toFixed(2);
+        const used = getDisplayedConsumedUsd();
+        document.getElementById('topRemainLabel').textContent = '已耗 $' + (used >= 1 ? used.toFixed(2) : used.toFixed(3));
       }
 
       function updateBudgetUI() {
         const mins = state.totalSec / 60;
-        const rem = getRemainingBalanceUsd();
-        document.getElementById('metricRemain').textContent = '$' + rem.toFixed(2);
         document.getElementById('metricSessionReal').textContent = '$' + state.sessionUsd.toFixed(4);
         document.getElementById('metricUsed').textContent = '$' + state.totalUsd.toFixed(4);
         document.getElementById('metricMins').textContent = mins.toFixed(1) + 'm';
@@ -3061,9 +3027,6 @@
 
         // Local Key File Picker
         const fileInput = document.getElementById('localKeyFilePicker');
-        document.getElementById('sheetPickFileBtn').addEventListener('click', function () {
-          triggerPickKeyFile();
-        });
         fileInput.addEventListener('change', function (e) {
           if (e.target.files && e.target.files[0]) {
             handleKeyFileSelected(e.target.files[0], null);
@@ -3087,17 +3050,6 @@
 
 
         // Selective Clear History ("清档" — strictly protects API Key, Preferences, and Cumulative Stats)
-        document.getElementById('clearHistoryBtn').addEventListener('click', function () {
-          const box = document.getElementById('clearConfirmBox');
-          box.classList.toggle('hidden');
-        });
-        document.getElementById('cancelClearBtn').addEventListener('click', function () {
-          document.getElementById('clearConfirmBox').classList.add('hidden');
-        });
-        document.getElementById('confirmClearOnlyBtn').addEventListener('click', function () {
-          executeSelectiveClearHistory();
-        });
-
         document.getElementById('keySheetClearHistoryBtn').addEventListener('click', function () {
           const box = document.getElementById('keySheetClearConfirmBox');
           box.classList.toggle('hidden');
@@ -3107,12 +3059,6 @@
         });
         document.getElementById('keyConfirmClearBtn').addEventListener('click', function () {
           executeSelectiveClearHistory();
-        });
-
-        // Base URL & Template Download
-        document.getElementById('manualBaseUrl').addEventListener('change', function (e) {
-          state.baseUrl = e.target.value.trim() || 'https://api.openai.com';
-          markPrefsModified();
         });
 
 
