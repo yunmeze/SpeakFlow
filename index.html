@@ -753,26 +753,29 @@
       border-left: 2px solid #e4e4e7;
     }
 
-    /* Metric Grid */
+    /* Metric Grid (2x2 OpenAI Dashboard Style) */
     .metric-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
     }
     .metric-cell {
-      padding: 12px;
-      border-radius: 14px;
+      padding: 11px 12px;
+      border-radius: 13px;
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid var(--border);
+      min-width: 0;
     }
     .metric-val {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-variant-numeric: tabular-nums;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 600;
       margin-top: 4px;
       color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .meter-track {
@@ -922,16 +925,16 @@
         </div>
 
         <div class="top-actions">
-          <button id="openTranscriptBtn" type="button" class="ghost-pill" title="对话记录">
-            <span>字幕</span>
+          <button id="openTranscriptBtn" type="button" class="ghost-pill" title="笔记">
+            <span>笔记</span>
             <span id="turnCountLabel" style="color:var(--text-muted)">0</span>
           </button>
           <button id="openBudgetBtn" type="button" class="ghost-pill" title="消费统计与账单">
             <span id="topRemainLabel">已耗 $0.000</span>
           </button>
-          <button id="openKeySheetBtn" type="button" class="ghost-pill" title="读取本地 apikey.txt">
+          <button id="openKeySheetBtn" type="button" class="ghost-pill" title="设置">
             <span id="keyStatusDot" class="status-dot"></span>
-            <span id="keyStatusText">读密钥</span>
+            <span id="keyStatusText">设置</span>
           </button>
         </div>
       </header>
@@ -1010,9 +1013,6 @@
   <div id="keySheet" class="sheet-backdrop" data-sheet="keySheet">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
-      <div class="sheet-header" style="justify-content:flex-end">
-        <button type="button" class="close-btn" data-close-sheet="keySheet" aria-label="关闭">✕</button>
-      </div>
 
       <div class="section-block">
         <div class="field-label" style="margin-bottom:0">
@@ -1043,13 +1043,12 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET 2: VOICE & ENGINE TUNING ==================== -->
+  <!-- ==================== SHEET 2: VOICE SETTINGS ==================== -->
   <div id="voiceSheet" class="sheet-backdrop" data-sheet="voiceSheet">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <h2 class="sheet-title">语音引擎与外教调校</h2>
-        <button type="button" class="close-btn" data-close-sheet="voiceSheet" aria-label="关闭">✕</button>
+        <h2 class="sheet-title">设置</h2>
       </div>
 
       <div class="section-block" style="display:flex;flex-direction:column;gap:13px">
@@ -1104,64 +1103,85 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET 3: TRANSCRIPT ==================== -->
+  <!-- ==================== SHEET 3: NOTES ==================== -->
   <div id="transcriptSheet" class="sheet-backdrop" data-sheet="transcriptSheet">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <h2 class="sheet-title">练习历史与盲听笔记</h2>
-        <div style="display:flex;align-items:center;gap:6px">
-          <button id="blindToggleBtn" type="button" class="mini-action-btn">盲听模糊：关</button>
-          <button type="button" class="close-btn" data-close-sheet="transcriptSheet" aria-label="关闭">✕</button>
-        </div>
+        <h2 class="sheet-title">笔记</h2>
+        <button id="blindToggleBtn" type="button" class="mini-action-btn">盲听模糊：关</button>
       </div>
 
       <div id="timelineContainer" class="timeline-list"></div>
+
+      <button type="button" class="sheet-btn solid" data-close-sheet="transcriptSheet" style="width:100%;margin-top:8px">关闭</button>
     </div>
   </div>
 
-  <!-- ==================== SHEET 4: CONSUMED SPEND & BILLING ==================== -->
+  <!-- ==================== SHEET 4: SESSION & TOTAL CONSUMPTION ==================== -->
   <div id="budgetSheet" class="sheet-backdrop" data-sheet="budgetSheet">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <h2 class="sheet-title">消费统计与账单</h2>
-        <button type="button" class="close-btn" data-close-sheet="budgetSheet" aria-label="关闭">✕</button>
       </div>
 
+      <!-- Upper Block: Current Session Stats -->
       <div class="section-block">
-        <div class="metric-row" style="margin-bottom:10px">
+        <div class="field-label">
+          <span>本次统计</span>
+        </div>
+        <div class="metric-row">
           <div class="metric-cell">
-            <div style="font-size:11px;color:var(--text-muted)">本次消费</div>
+            <div style="font-size:11px;color:var(--text-muted)">本次消耗 Token</div>
+            <div id="sessTokTotal" class="metric-val">0</div>
+          </div>
+          <div class="metric-cell">
+            <div style="font-size:11px;color:var(--text-muted)">请求数</div>
+            <div id="sessReqCount" class="metric-val">0</div>
+          </div>
+          <div class="metric-cell">
+            <div style="font-size:11px;color:var(--text-muted)">输入/输出</div>
+            <div id="sessInOut" class="metric-val">0 / 0</div>
+          </div>
+          <div class="metric-cell">
+            <div style="font-size:11px;color:var(--text-muted)">本次消耗</div>
             <div id="metricSessionReal" class="metric-val">$0.0000</div>
           </div>
+        </div>
+      </div>
+
+      <!-- Lower Block: Cumulative Total Stats -->
+      <div class="section-block">
+        <div class="field-label">
+          <span>累计统计</span>
+          <span id="metricMins" style="color:var(--text-muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">0.0m</span>
+        </div>
+        <div class="metric-row">
           <div class="metric-cell">
-            <div style="font-size:11px;color:var(--text-muted)">累计消费</div>
+            <div style="font-size:11px;color:var(--text-muted)">Token 总数</div>
+            <div id="totalTokAll" class="metric-val">0</div>
+          </div>
+          <div class="metric-cell">
+            <div style="font-size:11px;color:var(--text-muted)">请求总数</div>
+            <div id="totalReqCount" class="metric-val">0</div>
+          </div>
+          <div class="metric-cell">
+            <div style="font-size:11px;color:var(--text-muted)">输入/输出</div>
+            <div id="totalInOut" class="metric-val">0 / 0</div>
+          </div>
+          <div class="metric-cell">
+            <div style="font-size:11px;color:var(--text-muted)">累计消耗</div>
             <div id="metricUsed" class="metric-val">$0.0000</div>
           </div>
-          <div class="metric-cell">
-            <div style="font-size:11px;color:var(--text-muted)">累计通话时长</div>
-            <div id="metricMins" class="metric-val">0.0m</div>
-          </div>
         </div>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11.5px;color:var(--text-secondary);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">
-          <div>音频输入: <span id="tokAudioIn" style="color:var(--text-primary)">0</span></div>
-          <div>缓存命中: <span id="tokCachedIn" style="color:var(--text-primary)">0</span></div>
-          <div>音频输出: <span id="tokAudioOut" style="color:var(--text-primary)">0</span></div>
-          <div>文本输入/出: <span id="tokTextAll" style="color:var(--text-primary)">0</span></div>
-        </div>
+        <div id="orgBillingStatusBox" class="hidden" style="font-size:12px;color:var(--text-secondary);line-height:1.5;margin-top:10px"></div>
       </div>
 
-      <div class="section-block">
-        <div class="field-label" style="margin-bottom:0">
-          <span>官方账单同步</span>
-          <button id="syncOrgCostsBtn" type="button" class="mini-action-btn">同步账单</button>
-        </div>
-        <div id="orgBillingStatusBox" class="hidden" style="font-size:12px;color:var(--text-secondary);line-height:1.5;margin-top:8px"></div>
+      <div class="btn-row-2">
+        <button id="syncOrgCostsBtn" type="button" class="sheet-btn">同步账单</button>
+        <button type="button" class="sheet-btn solid" data-close-sheet="budgetSheet">关闭</button>
       </div>
-
-      <button type="button" class="sheet-btn solid" data-close-sheet="budgetSheet" style="width:100%">关闭</button>
     </div>
   </div>
 
@@ -1258,8 +1278,14 @@
         blindMode: false,
         sessionSec: 0,
         sessionUsd: 0,
+        sessionReqs: 0,
+        sessionInTok: 0,
+        sessionOutTok: 0,
         totalSec: 0,
         totalUsd: 0,
+        totalReqs: 0,
+        totalInTok: 0,
+        totalOutTok: 0,
         tokens: { audioIn: 0, cachedIn: 0, audioOut: 0, textAll: 0 },
         prefsUpdatedAt: 0,
         statsUpdatedAt: 0,
@@ -1908,9 +1934,12 @@
         ensureAllParamsAutoCreated();
         syncActiveSessionSnapshot();
         const statsPayload = {
-          updatedAt: Date.now(),
+          updatedAt: state.statsUpdatedAt || 0,
           totalSec: state.totalSec,
           totalUsd: Number(state.totalUsd.toFixed(6)),
+          totalReqs: state.totalReqs,
+          totalInTok: state.totalInTok,
+          totalOutTok: state.totalOutTok,
           tokens: state.tokens
         };
         const lines = [
@@ -1976,12 +2005,17 @@
         if (parsed.stats && typeof parsed.stats === 'object') {
           state.totalSec = Math.max(state.totalSec, Number(parsed.stats.totalSec) || 0);
           state.totalUsd = Math.max(state.totalUsd, Number(parsed.stats.totalUsd) || 0);
+          state.totalReqs = Math.max(state.totalReqs, Number(parsed.stats.totalReqs) || 0);
           if (parsed.stats.tokens && typeof parsed.stats.tokens === 'object') {
             state.tokens.audioIn = Math.max(state.tokens.audioIn, Number(parsed.stats.tokens.audioIn) || 0);
             state.tokens.cachedIn = Math.max(state.tokens.cachedIn, Number(parsed.stats.tokens.cachedIn) || 0);
             state.tokens.audioOut = Math.max(state.tokens.audioOut, Number(parsed.stats.tokens.audioOut) || 0);
             state.tokens.textAll = Math.max(state.tokens.textAll, Number(parsed.stats.tokens.textAll) || 0);
           }
+          const fallbackIn = (state.tokens.audioIn || 0) + (state.tokens.cachedIn || 0);
+          const fallbackOut = (state.tokens.audioOut || 0);
+          state.totalInTok = Math.max(state.totalInTok, Number(parsed.stats.totalInTok) || fallbackIn);
+          state.totalOutTok = Math.max(state.totalOutTok, Number(parsed.stats.totalOutTok) || fallbackOut);
         }
 
         const isFreshState = (state.sessions.length === 0 && state.lastClearedAt === 0);
@@ -2014,61 +2048,105 @@
         }
       }
 
+      let diskWriteInFlight = false;
+      let diskWritePending = false;
+      let isPageUnloading = false;
+      let lastWrittenDiskTxt = '';
+
       async function writeDirectFileHandleNow() {
+        if (isPageUnloading) return false;
         if (!activeFileHandle || typeof activeFileHandle.createWritable !== 'function' || !hasValidRamKey()) return false;
+
+        if (fileHandleSyncTimer) {
+          clearTimeout(fileHandleSyncTimer);
+          fileHandleSyncTimer = null;
+        }
+
+        // Strict single-flight mutex: never allow two concurrent createWritable() calls (prevents .1.crswap!)
+        if (diskWriteInFlight) {
+          diskWritePending = true;
+          return false;
+        }
+
+        const fullTxt = buildTxtArchive(true);
+        if (fullTxt === lastWrittenDiskTxt) return true;
+
+        diskWriteInFlight = true;
         try {
-          const fullTxt = buildTxtArchive(true);
           const writable = await activeFileHandle.createWritable();
+          if (isPageUnloading) {
+            try { await writable.abort(); } catch (e) {}
+            return false;
+          }
           await writable.write(fullTxt);
           await writable.close();
+          lastWrittenDiskTxt = fullTxt;
           return true;
         } catch (e) {
           return false;
+        } finally {
+          diskWriteInFlight = false;
+          if (diskWritePending && !isPageUnloading) {
+            diskWritePending = false;
+            scheduleDiskWrite(350);
+          }
         }
       }
 
-      function saveTxtArchiveNow() {
-        // 1. Always keep single keyless .txt mirror updated synchronously (prevents iOS sandbox data loss)
+      function scheduleDiskWrite(delayMs) {
+        if (isPageUnloading) return;
+        if (!activeFileHandle || typeof activeFileHandle.createWritable !== 'function' || !hasValidRamKey()) return;
+        if (fileHandleSyncTimer) clearTimeout(fileHandleSyncTimer);
+        fileHandleSyncTimer = setTimeout(function () {
+          fileHandleSyncTimer = null;
+          writeDirectFileHandleNow();
+        }, typeof delayMs === 'number' ? delayMs : 900);
+      }
+
+      function saveTxtArchiveNow(skipDiskWrite) {
+        // 1. Synchronous keyless .txt mirror update (<0.1ms, safe even during unload, never creates .crswap)
         writeTxtMirror(buildTxtArchive(false));
         updateArchiveCountersUI();
 
-        // 2. If browser granted direct .txt write handle (desktop Chromium), silently overwrite apikey.txt in place
-        if (activeFileHandle && typeof activeFileHandle.createWritable === 'function' && hasValidRamKey()) {
-          if (fileHandleSyncTimer) clearTimeout(fileHandleSyncTimer);
-          fileHandleSyncTimer = setTimeout(function () {
-            fileHandleSyncTimer = null;
-            writeDirectFileHandleNow();
-          }, 700);
+        // 2. Debounced single-flight disk write when browser has FileSystemFileHandle
+        if (!skipDiskWrite) {
+          scheduleDiskWrite(900);
         }
       }
 
-      function persistState() {
-        saveTxtArchiveNow();
+      function persistState(skipDiskWrite) {
+        state.statsUpdatedAt = Date.now();
+        saveTxtArchiveNow(Boolean(skipDiskWrite));
       }
 
-      function persistHistoryImmediate() {
+      function persistHistoryImmediate(skipDiskWrite) {
         if (historySaveTimer) {
           clearTimeout(historySaveTimer);
           historySaveTimer = null;
         }
-        saveTxtArchiveNow();
+        saveTxtArchiveNow(Boolean(skipDiskWrite));
       }
 
       function markPrefsModified() {
         state.prefsUpdatedAt = Date.now();
-        saveTxtArchiveNow();
+        saveTxtArchiveNow(false);
       }
 
       function handleKeyFileSelected(file, fileHandle) {
         if (!file) return;
         activeFileHandle = fileHandle || null;
+        lastWrittenDiskTxt = '';
         const reader = new FileReader();
         reader.onload = function (ev) {
           try {
-            const parsed = parseTxtArchive(String(ev.target.result || ''), file.name, true);
+            const rawInputTxt = String(ev.target.result || '');
+            const parsed = parseTxtArchive(rawInputTxt, file.name, true);
+            if (activeFileHandle) {
+              lastWrittenDiskTxt = rawInputTxt.replace(/^﻿/, '');
+            }
             applyParsedArchive(parsed, true);
-            saveTxtArchiveNow();
-            if (activeFileHandle) writeDirectFileHandleNow();
+            // Single serialized write (no duplicate concurrent timer + immediate call!)
+            saveTxtArchiveNow(false);
 
             visualEngine.tapImpulse = 0.9;
             syncControlsFromState();
@@ -2311,16 +2389,15 @@
         const startLbl = document.getElementById('primaryStartLabel');
         const sheetBadge = document.getElementById('sheetKeyBadge');
 
+        txt.textContent = '设置';
         if (ready) {
           const masked = state.apiKey.slice(0, 5) + '•••' + state.apiKey.slice(-4);
           dot.className = 'status-dot ready';
-          txt.textContent = '已就绪';
           startLbl.textContent = '开始对话';
           sheetBadge.textContent = '已就绪 (' + masked + ')';
           sheetBadge.style.color = 'var(--dot-green)';
         } else {
           dot.className = 'status-dot';
-          txt.textContent = '读密钥';
           startLbl.textContent = '选择 apikey.txt';
           sheetBadge.textContent = '未读取';
           sheetBadge.style.color = 'var(--text-muted)';
@@ -2568,11 +2645,18 @@
           state.whoSpeaking = 'ai';
         } else if (ev.type === 'conversation.item.input_audio_transcription.completed') {
           if (ev.usage && typeof ev.usage.total_tokens === 'number') {
-            const transCost = (Number(ev.usage.input_tokens || ev.usage.total_tokens) * TRANSCRIBE_AUDIO_PER_1M) / 1000000;
+            const tIn = Number(ev.usage.input_tokens || ev.usage.total_tokens) || 0;
+            const tOut = Number(ev.usage.output_tokens) || 0;
+            const transCost = (tIn * TRANSCRIBE_AUDIO_PER_1M) / 1000000;
             state.sessionUsd += transCost;
             state.totalUsd += transCost;
+            state.sessionInTok += tIn;
+            state.sessionOutTok += tOut;
+            state.totalInTok += tIn;
+            state.totalOutTok += tOut;
             persistState();
             updateTelemetryText();
+            updateBudgetUI();
           }
           if (ev.transcript && ev.transcript.trim()) {
             recordTurn(ev.item_id || ('u_' + Date.now()), 'user', ev.transcript.trim(), false);
@@ -2813,8 +2897,19 @@
           textOut * rates.textOut
         ) / 1000000;
 
+        const turnInTok = Number(usage.input_tokens) || (totalTextIn + totalAudioIn);
+        const turnOutTok = Number(usage.output_tokens) || (textOut + audioOut);
+
+        state.sessionReqs += 1;
+        state.sessionInTok += turnInTok;
+        state.sessionOutTok += turnOutTok;
         state.sessionUsd += turnUsd;
+
+        state.totalReqs += 1;
+        state.totalInTok += turnInTok;
+        state.totalOutTok += turnOutTok;
         state.totalUsd += turnUsd;
+
         state.tokens.audioIn += uncachedAudioIn;
         state.tokens.cachedIn += (cachedAudioIn + cachedTextIn);
         state.tokens.audioOut += audioOut;
@@ -2905,8 +3000,12 @@
         if (timerHandle) clearInterval(timerHandle);
         state.sessionSec = 0;
         state.sessionUsd = 0;
+        state.sessionReqs = 0;
+        state.sessionInTok = 0;
+        state.sessionOutTok = 0;
         document.getElementById('assistRefreshBtn').classList.add('hidden');
         updateTelemetryText();
+        updateBudgetUI();
 
         timerHandle = setInterval(function () {
           state.sessionSec += 1;
@@ -2914,8 +3013,7 @@
             state.totalSec += 1;
             syncActiveSessionSnapshot();
             if (state.sessionSec % 5 === 0) {
-              persistState();
-              persistHistoryImmediate();
+              persistState(true);
             }
           }
           if (billable && state.sessionSec >= 480) {
@@ -2931,14 +3029,19 @@
 
       function updateBudgetUI() {
         const mins = state.totalSec / 60;
+        const sessAllTok = state.sessionInTok + state.sessionOutTok;
+        const totAllTok = state.totalInTok + state.totalOutTok;
+
+        document.getElementById('sessTokTotal').textContent = sessAllTok.toLocaleString();
+        document.getElementById('sessReqCount').textContent = state.sessionReqs.toLocaleString();
+        document.getElementById('sessInOut').textContent = state.sessionInTok.toLocaleString() + ' / ' + state.sessionOutTok.toLocaleString();
         document.getElementById('metricSessionReal').textContent = '$' + state.sessionUsd.toFixed(4);
+
+        document.getElementById('totalTokAll').textContent = totAllTok.toLocaleString();
+        document.getElementById('totalReqCount').textContent = state.totalReqs.toLocaleString();
+        document.getElementById('totalInOut').textContent = state.totalInTok.toLocaleString() + ' / ' + state.totalOutTok.toLocaleString();
         document.getElementById('metricUsed').textContent = '$' + state.totalUsd.toFixed(4);
         document.getElementById('metricMins').textContent = mins.toFixed(1) + 'm';
-
-        document.getElementById('tokAudioIn').textContent = state.tokens.audioIn.toLocaleString();
-        document.getElementById('tokCachedIn').textContent = state.tokens.cachedIn.toLocaleString();
-        document.getElementById('tokAudioOut').textContent = state.tokens.audioOut.toLocaleString();
-        document.getElementById('tokTextAll').textContent = state.tokens.textAll.toLocaleString();
 
         const statusBox = document.getElementById('orgBillingStatusBox');
         if (state.orgLastSyncText && statusBox) {
@@ -3033,19 +3136,26 @@
           }
         });
 
-        // Instant Automatic TXT Flush on Screen Lock / App Background / Close
-        function flushAutoArchiveImmediately() {
+        // Instant Synchronous Flush on Unload (never start async createWritable during unload, which strands .crswap files!)
+        function flushSyncMirrorOnlyOnUnload() {
+          isPageUnloading = true;
+          if (fileHandleSyncTimer) {
+            clearTimeout(fileHandleSyncTimer);
+            fileHandleSyncTimer = null;
+          }
           syncActiveSessionSnapshot();
-          saveTxtArchiveNow();
-          if (activeFileHandle) writeDirectFileHandleNow();
+          saveTxtArchiveNow(true);
         }
         document.addEventListener('visibilitychange', function () {
-          if (document.visibilityState === 'hidden') {
-            flushAutoArchiveImmediately();
+          if (document.visibilityState === 'hidden' && !isPageUnloading) {
+            syncActiveSessionSnapshot();
+            saveTxtArchiveNow(true);
+          } else if (document.visibilityState === 'visible') {
+            isPageUnloading = false;
           }
         });
-        window.addEventListener('pagehide', flushAutoArchiveImmediately);
-        window.addEventListener('beforeunload', flushAutoArchiveImmediately);
+        window.addEventListener('pagehide', flushSyncMirrorOnlyOnUnload);
+        window.addEventListener('beforeunload', flushSyncMirrorOnlyOnUnload);
 
 
 
