@@ -31,9 +31,23 @@
       --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+      -webkit-user-drag: none;
+    }
+
+    input, textarea, .selectable-copy {
+      -webkit-user-select: text !important;
+      user-select: text !important;
+      -webkit-touch-callout: default !important;
+    }
+
+    button, select, input[type="range"] {
+      touch-action: manipulation;
     }
 
     html, body {
@@ -512,7 +526,6 @@
       overflow-y: auto;
       transform: translateY(100%);
       transition: transform 0.36s var(--ease-spring);
-      user-select: text;
     }
     .sheet-backdrop.open .sheet-panel {
       transform: translateY(0);
@@ -809,6 +822,80 @@
       color: #fecdd3;
     }
 
+    .mini-action-btn.accent-outline {
+      border-color: rgba(255, 255, 255, 0.24);
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .mini-action-btn.danger-outline {
+      border-color: rgba(251, 113, 133, 0.32);
+      color: #fda4af;
+      background: rgba(225, 29, 72, 0.08);
+    }
+
+    .archive-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .confirm-banner {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(225, 29, 72, 0.11);
+      border: 1px solid rgba(251, 113, 133, 0.34);
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: #fecdd3;
+      line-height: 1.55;
+    }
+
+    .session-card {
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.024);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .session-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    }
+
+    .session-del-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .session-del-btn:hover {
+      color: #fda4af;
+      background: rgba(225, 29, 72, 0.12);
+    }
+
     .hidden {
       display: none !important;
     }
@@ -835,7 +922,7 @@
             <span id="brandDot" class="wordmark-mark"></span>
             <span>SpeakFlow</span>
           </div>
-          <span id="telemetryReadout" class="telemetry">00:00 · $0.000</span>
+          <span id="telemetryReadout" class="telemetry">00:00 · $0.0000</span>
         </div>
 
         <div class="top-actions">
@@ -844,7 +931,7 @@
             <span id="turnCountLabel" style="color:var(--text-muted)">0</span>
           </button>
           <button id="openBudgetBtn" type="button" class="ghost-pill" title="Pro $100 月度额度">
-            <span id="topRemainLabel">$100</span>
+            <span id="topRemainLabel">已耗 $0.00</span>
           </button>
           <button id="openKeySheetBtn" type="button" class="ghost-pill" title="加载本地密钥文件或管理 API Key">
             <span id="keyStatusDot" class="status-dot"></span>
@@ -874,12 +961,7 @@
 
     <!-- Bottom Control Architecture -->
     <div class="bottom-cluster interactive">
-      <!-- Pre-call Local apikey.txt Status Bar -->
-      <div id="preCallKeyBar" class="key-quick-bar">
-        <span id="activeProfileSummary">未读取 apikey.txt</span>
-        <button id="quickPickFileBtn" type="button" class="mini-action-btn">读取 apikey.txt</button>
-        <button id="quickUnloadKeyBtn" type="button" class="mini-action-btn hidden">卸载</button>
-      </div>
+
 
       <!-- In-call Micro Coaching Strip -->
       <div id="inCallAssistBar" class="coach-strip hidden">
@@ -931,12 +1013,12 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET 1: LOCAL APIKEY.TXT LOADER ==================== -->
+  <!-- ==================== SHEET 1: LOCAL APIKEY.TXT LOADER & ARCHIVE ==================== -->
   <div id="keySheet" class="sheet-backdrop" data-sheet="keySheet">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <h2 class="sheet-title">读取本地 apikey.txt</h2>
+        <h2 class="sheet-title">本地 apikey.txt 密钥与存档</h2>
         <button type="button" class="close-btn" data-close-sheet="keySheet" aria-label="关闭">✕</button>
       </div>
 
@@ -951,25 +1033,54 @@
           <span style="color:var(--text-secondary);font-size:12px">选择文件 →</span>
         </button>
 
-        <div style="margin-top:12px;padding:11px 13px;border-radius:11px;background:rgba(0,0,0,0.45);border:1px solid var(--border);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#d4d4d8;line-height:1.6">
-          OPENAI_API_KEY=sk-proj-xxxxxxxxxxxx
+        <div style="margin-top:12px;padding:11px 13px;border-radius:11px;background:rgba(0,0,0,0.45);border:1px solid var(--border);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#d4d4d8;line-height:1.65">
+          OPENAI_API_KEY=sk-proj-xxxxxxxxxxxx<br/>
+          <span style="color:var(--text-muted)"># 仅需保留这一行即可！模型、音色、统计与历史参数若缺失会自动创建</span>
         </div>
 
         <p style="font-size:11px;color:var(--text-muted);margin:9px 0 0;line-height:1.55">
-          密钥仅在本次运行内存中临时读取，<strong>不写入浏览器缓存、不上传任何服务器</strong>，划掉或刷新页面即刻销毁。可选在第二行附加 <code style="color:var(--text-secondary)">OPENAI_BASE_URL=https://...</code>。
+          统一采用单一 <code style="color:var(--text-secondary)">apikey.txt</code> 文本格式读写存档（缺失参数会自动补全创建）。支持文件直写的浏览器会在后台自动写回原 txt；iPhone 因 iOS 禁止网页后台静默改写「文件」App，平时会自动暂存同格式无密钥 txt 镜像防丢，你也可开启「挂断自动导出 txt」或随时导出覆盖原文件。
         </p>
       </div>
 
       <div class="section-block">
         <div class="field-label">
-          <span>接口地址（默认官方，也可在 txt 中配置）</span>
+          <span id="txtWriteModeBadge" style="display:inline-flex;align-items:center;gap:6px"><span class="status-dot ready"></span><span>单一 TXT 读写存档</span></span>
+          <span id="archiveSummaryText" style="color:var(--text-muted);font-size:11px">0 场记录 · 0.0m</span>
+        </div>
+
+        <div class="field-label" style="margin-top:10px;margin-bottom:6px">
+          <span>iPhone 结束对话时自动弹出写回 apikey.txt</span>
+        </div>
+        <div class="seg-group">
+          <button id="autoPromptOffBtn" type="button" class="seg-btn active">关（后台静默暂存）</button>
+          <button id="autoPromptOnBtn" type="button" class="seg-btn">开（挂断自动拉起替换）</button>
+        </div>
+
+        <div class="btn-row-2" style="margin-top:10px">
+          <button id="exportFullKeyTxtBtn" type="button" class="sheet-btn">立即写回/导出 apikey.txt</button>
+          <button id="keySheetClearHistoryBtn" type="button" class="sheet-btn danger">清档（仅清对话）</button>
+        </div>
+
+        <div id="keySheetClearConfirmBox" class="confirm-banner hidden" style="margin-top:10px;margin-bottom:0">
+          <div>仅清空 txt 中的聊天与练习记录；你的 <strong>API Key</strong>、<strong>音色模型偏好</strong>、<strong>累计时长与真实 Token 消费统计</strong>均完整保留。</div>
+          <div class="btn-row-2" style="margin-top:8px">
+            <button id="keyCancelClearBtn" type="button" class="sheet-btn">取消</button>
+            <button id="keyConfirmClearBtn" type="button" class="sheet-btn danger">确认清档</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="field-label">
+          <span>接口地址（默认官方，也可在 txt 中配置 OPENAI_BASE_URL）</span>
         </div>
         <input id="manualBaseUrl" type="url" class="minimal-input" placeholder="https://api.openai.com" value="https://api.openai.com" />
       </div>
 
       <div class="btn-row-2">
         <button id="downloadTxtTplBtn" type="button" class="sheet-btn">下载 apikey.txt 模板</button>
-        <button id="wipeKeyBtn" type="button" class="sheet-btn danger">从内存卸载密钥</button>
+        <button type="button" class="sheet-btn solid" data-close-sheet="keySheet">完成</button>
       </div>
     </div>
   </div>
@@ -1031,20 +1142,39 @@
         </div>
       </div>
 
+      <p style="font-size:11px;color:var(--text-muted);margin:2px 2px 10px;line-height:1.5">
+        所有音色、模型与语速调校均实时自动存档，执行「清档」时不会被重置。
+      </p>
       <button type="button" class="sheet-btn solid" data-close-sheet="voiceSheet" style="width:100%">完成</button>
     </div>
   </div>
 
-  <!-- ==================== SHEET 3: TRANSCRIPT & SILENT PROMPT ==================== -->
+  <!-- ==================== SHEET 3: TRANSCRIPT, PHONE HISTORY & SELECTIVE CLEAR ==================== -->
   <div id="transcriptSheet" class="sheet-backdrop" data-sheet="transcriptSheet">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <h2 class="sheet-title">对话记录与盲听笔记</h2>
+        <h2 class="sheet-title">练习历史与盲听笔记</h2>
         <div style="display:flex;align-items:center;gap:6px">
           <button id="blindToggleBtn" type="button" class="mini-action-btn">盲听模糊：关</button>
           <button id="exportTxtBtn" type="button" class="mini-action-btn">导出 .txt</button>
           <button type="button" class="close-btn" data-close-sheet="transcriptSheet" aria-label="关闭">✕</button>
+        </div>
+      </div>
+
+      <div class="archive-strip">
+        <span style="display:inline-flex;align-items:center;gap:7px">
+          <span class="status-dot ready"></span>
+          <span id="historyCountSummary" style="font-size:11.5px;color:var(--text-secondary)">自动实时存档 · 0 场 / 0 条对话</span>
+        </span>
+        <button id="clearHistoryBtn" type="button" class="mini-action-btn danger-outline">清档</button>
+      </div>
+
+      <div id="clearConfirmBox" class="confirm-banner hidden">
+        <div>确认清档？仅清空聊天与口语练习记录；<strong>API Key</strong>、<strong>音色/模型偏好</strong>、<strong>累计时长与真实 Token 消费统计</strong>均自动完整保留。</div>
+        <div class="btn-row-2" style="margin-top:8px">
+          <button id="cancelClearBtn" type="button" class="sheet-btn">取消</button>
+          <button id="confirmClearOnlyBtn" type="button" class="sheet-btn danger">确认清档</button>
         </div>
       </div>
 
@@ -1057,56 +1187,60 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET 4: $100 PRO CREDIT METER ==================== -->
+  <!-- ==================== SHEET 4: REAL TOKEN USAGE & OFFICIAL BILLING ==================== -->
   <div id="budgetSheet" class="sheet-backdrop" data-sheet="budgetSheet">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <h2 class="sheet-title">Pro 每月 $100 额度看板</h2>
+        <h2 class="sheet-title">真实消费统计与官方账单</h2>
         <button type="button" class="close-btn" data-close-sheet="budgetSheet" aria-label="关闭">✕</button>
       </div>
 
-      <div class="metric-row">
-        <div class="metric-cell">
-          <div style="font-size:11px;color:var(--text-muted)">本机累计</div>
-          <div id="metricMins" class="metric-val">0.0m</div>
-        </div>
-        <div class="metric-cell">
-          <div style="font-size:11px;color:var(--text-muted)">预估消耗</div>
-          <div id="metricUsed" class="metric-val">$0.00</div>
-        </div>
-        <div class="metric-cell">
-          <div style="font-size:11px;color:var(--text-muted)">月度剩余</div>
-          <div id="metricLeft" class="metric-val">$100.0</div>
-        </div>
-      </div>
-
+      <!-- Part 1: Exact Server Token Accounting from response.done -->
       <div class="section-block">
         <div class="field-label">
-          <span>每日练习时长推演</span>
-          <span id="simDailyLabel" style="color:var(--text-primary)">30 分钟 / 天</span>
+          <span>服务端真实计费 Token 统计（来自 response.done）</span>
+          <span id="turnUsageTag" style="color:var(--dot-green)">精确折算</span>
         </div>
-        <input id="simDailyRange" type="range" min="5" max="150" step="5" value="30" />
-
-        <div class="field-label" style="margin-top:12px">
-          <span>2.1 Mini 使用占比（其余使用 2.1 旗舰）</span>
-          <span id="simMiniLabel" style="color:var(--text-primary)">70% Mini</span>
+        <div class="metric-row" style="margin-bottom:10px">
+          <div class="metric-cell">
+            <div style="font-size:11px;color:var(--text-muted)">本次真实消费</div>
+            <div id="metricSessionReal" class="metric-val">$0.0000</div>
+          </div>
+          <div class="metric-cell">
+            <div style="font-size:11px;color:var(--text-muted)">本机累计消费</div>
+            <div id="metricUsed" class="metric-val">$0.0000</div>
+          </div>
+          <div class="metric-cell">
+            <div style="font-size:11px;color:var(--text-muted)">累计通话时长</div>
+            <div id="metricMins" class="metric-val">0.0m</div>
+          </div>
         </div>
-        <input id="simMiniRange" type="range" min="0" max="100" step="10" value="70" />
 
-        <div style="margin-top:14px">
-          <div class="field-label" style="margin-bottom:4px">
-            <span>30 天预计账单消耗</span>
-            <span id="simCostReadout" style="color:var(--text-primary);font-family:ui-monospace,monospace">$31.50 / $100.00</span>
-          </div>
-          <div class="meter-track">
-            <div id="simMeterFill" class="meter-fill" style="width:31.5%"></div>
-          </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11.5px;color:var(--text-secondary);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">
+          <div>音频输入: <span id="tokAudioIn" style="color:var(--text-primary)">0</span></div>
+          <div>缓存命中: <span id="tokCachedIn" style="color:var(--text-primary)">0</span></div>
+          <div>音频输出: <span id="tokAudioOut" style="color:var(--text-primary)">0</span></div>
+          <div>文本输入/出: <span id="tokTextAll" style="color:var(--text-primary)">0</span></div>
         </div>
       </div>
 
+      <!-- Part 2: Official OpenAI Organization Costs API (/v1/organization/costs) -->
+      <div class="section-block">
+        <div class="field-label">
+          <span>OpenAI 官方全账号月度账单 (/v1/organization/costs)</span>
+          <button id="syncOrgCostsBtn" type="button" class="mini-action-btn">同步账单</button>
+        </div>
+        <div id="orgBillingStatusBox" style="font-size:12px;color:var(--text-secondary);line-height:1.55">
+          常规 <code style="color:var(--text-primary)">sk-proj-</code> 密钥无权读取组织总账单。若需直连官方账单接口读取全账号当月真实已用金额与 $100 剩余额度，可在 <code style="color:var(--text-primary)">apikey.txt</code> 中增配一行 <code style="color:var(--text-primary)">OPENAI_ADMIN_KEY=sk-admin-...</code>（在 OpenAI 后台 Admin Keys 创建）。
+        </div>
+      </div>
+
+      <p style="font-size:11px;color:var(--text-muted);margin:0 2px 8px;line-height:1.5">
+        累计时长与真实 Token 统计全程自动实时存档，执行「清档」清空对话时不会被清除。
+      </p>
       <div class="btn-row-2">
-        <button id="clearStatsBtn" type="button" class="sheet-btn">归零本机统计</button>
+        <button id="clearStatsBtn" type="button" class="sheet-btn">归零本机累计记录</button>
         <button type="button" class="sheet-btn solid" data-close-sheet="budgetSheet">关闭</button>
       </div>
     </div>
@@ -1114,9 +1248,14 @@
 
   <script>
     (function () {
-      const PREF_STORAGE_KEY = 'speakflow_spatial_prefs_v2';
-      const KEY_STORAGE_KEY = 'speakflow_spatial_key_v2';
-      const STAT_STORAGE_KEY = 'speakflow_spatial_stats_v2';
+      const TXT_MIRROR_STORAGE_KEY = 'speakflow_txt_archive_mirror_v3';
+      const LEGACY_KEYS_TO_CLEAN = [
+        'speakflow_spatial_key_v2',
+        'speakflow_spatial_prefs_v2',
+        'speakflow_spatial_stats_v2',
+        'speakflow_spatial_history_v2'
+      ];
+      const MAX_SAVED_SESSIONS = 60;
 
       const SCENARIOS = [
         {
@@ -1151,10 +1290,27 @@
         }
       ];
 
+      // Official OpenAI Realtime API per-1M token rates (USD)
       const MODEL_PRICING = {
-        'gpt-realtime-2.1-mini': { cached: 0.02, uncached: 0.025 },
-        'gpt-realtime-2.1': { cached: 0.07, uncached: 0.18 }
+        'gpt-realtime-2.1-mini': {
+          audioIn: 10.00,
+          cachedAudioIn: 0.30,
+          audioOut: 20.00,
+          textIn: 0.60,
+          cachedTextIn: 0.06,
+          textOut: 2.40
+        },
+        'gpt-realtime-2.1': {
+          audioIn: 32.00,
+          cachedAudioIn: 0.40,
+          audioOut: 64.00,
+          textIn: 4.00,
+          cachedTextIn: 0.40,
+          textOut: 24.00
+        }
       };
+      // Built-in input transcription rate (gpt-4o-mini-transcribe ~$3/1M audio input tokens)
+      const TRANSCRIBE_AUDIO_PER_1M = 3.00;
 
       const state = {
         scenarioId: 'daily',
@@ -1168,10 +1324,13 @@
         persistPolicy: 'ram', // 'ram' | 'local'
         profiles: [],
         activeProfileId: '',
-        profileName: 'Pro $100 主力',
+        profileName: '',
         apiKey: '',
+        adminKey: '',
+        billingStartDay: 1,
+        orgOfficialUsd: null,
+        orgLastSyncText: '',
         baseUrl: 'https://api.openai.com',
-        pendingAutoStart: false,
         // Session state
         callState: 'idle', // 'idle' | 'connecting' | 'live' | 'demo'
         whoSpeaking: 'none', // 'none' | 'user' | 'ai'
@@ -1181,6 +1340,13 @@
         sessionUsd: 0,
         totalSec: 0,
         totalUsd: 0,
+        tokens: { audioIn: 0, cachedIn: 0, audioOut: 0, textAll: 0 },
+        prefsUpdatedAt: 0,
+        statsUpdatedAt: 0,
+        lastClearedAt: 0,
+        iosAutoExportTxt: false,
+        sessions: [],
+        currentSessionId: '',
         turns: []
       };
 
@@ -1193,15 +1359,30 @@
       let timerHandle = null;
       let toastHandle = null;
       let activeAiStreamId = null;
+      let activeFileHandle = null;
+      let historySaveTimer = null;
+      let fileHandleSyncTimer = null;
+      let statsResetConfirmUntil = 0;
 
-      // Safe localStorage wrappers
-      function readStore(k) {
-        try { return window.localStorage.getItem(k); } catch (e) { return null; }
+      const DEFAULT_CONFIG = {
+        scenarioId: 'daily',
+        customTopic: '',
+        model: 'gpt-realtime-2.1-mini',
+        voice: 'marin',
+        speed: 1.00,
+        vadMs: 800,
+        coachStyle: 'gentle',
+        baseUrl: 'https://api.openai.com',
+        billingStartDay: 1
+      };
+
+      function readTxtMirror() {
+        try { return window.localStorage.getItem(TXT_MIRROR_STORAGE_KEY); } catch (e) { return null; }
       }
-      function writeStore(k, v) {
-        try { window.localStorage.setItem(k, v); } catch (e) {}
+      function writeTxtMirror(txtContent) {
+        try { window.localStorage.setItem(TXT_MIRROR_STORAGE_KEY, txtContent); } catch (e) {}
       }
-      function removeStore(k) {
+      function removeStoreKey(k) {
         try { window.localStorage.removeItem(k); } catch (e) {}
       }
 
@@ -1221,7 +1402,19 @@
           if (el.id === id) el.classList.add('open');
           else el.classList.remove('open');
         });
+        hideClearConfirmBanners();
         if (id === 'budgetSheet') updateBudgetUI();
+        if (id === 'transcriptSheet' || id === 'keySheet') {
+          updateArchiveCountersUI();
+          if (id === 'transcriptSheet') renderTranscriptTimeline();
+        }
+      }
+
+      function hideClearConfirmBanners() {
+        const c1 = document.getElementById('clearConfirmBox');
+        const c2 = document.getElementById('keySheetClearConfirmBox');
+        if (c1) c1.classList.add('hidden');
+        if (c2) c2.classList.add('hidden');
       }
 
       function closeSheet(id) {
@@ -1601,21 +1794,77 @@
         renderLoop();
       }
 
-      // ==================== LOCAL APIKEY.TXT PARSER (PURE RAM, ZERO PERSISTENCE) ====================
+      // ==================== ALL-IN-ONE APIKEY.TXT PARSER & ARCHIVE SYNC ====================
       function stripQuotes(val) {
         return String(val || '').trim().replace(/^['"“”‘’]+|['"“”‘’]+$/g, '').trim();
       }
 
-      function parseApiKeyTxt(rawText, fileName) {
+      function sanitizeSingleLineJson(obj) {
+        return JSON.stringify(obj)
+          .replace(/\u2028/g, '\\u2028')
+          .replace(/\u2029/g, '\\u2029');
+      }
+
+      function normalizeSessionList(rawList) {
+        if (!Array.isArray(rawList)) return [];
+        const out = [];
+        for (let i = 0; i < rawList.length; i++) {
+          const item = rawList[i];
+          if (!item || typeof item !== 'object' || !Array.isArray(item.turns)) continue;
+          const cleanTurns = [];
+          for (let j = 0; j < item.turns.length; j++) {
+            const t = item.turns[j];
+            if (!t || !t.text) continue;
+            cleanTurns.push({
+              id: String(t.id || ('t_' + j)),
+              role: (t.role === 'user' || t.role === 'tip') ? t.role : 'assistant',
+              text: String(t.text)
+            });
+          }
+          if (cleanTurns.length === 0) continue;
+          const startedAt = Number(item.startedAt) || Date.now();
+          out.push({
+            id: String(item.id || ('s_' + startedAt + '_' + i)),
+            startedAt: startedAt,
+            updatedAt: Number(item.updatedAt) || startedAt,
+            scenarioId: String(item.scenarioId || 'daily'),
+            scenarioName: String(item.scenarioName || '日常闲聊'),
+            model: String(item.model || 'gpt-realtime-2.1-mini'),
+            voice: String(item.voice || 'marin'),
+            mode: item.mode === 'demo' ? 'demo' : 'live',
+            durationSec: Math.max(0, Number(item.durationSec) || 0),
+            costUsd: Math.max(0, Number(item.costUsd) || 0),
+            turns: cleanTurns
+          });
+        }
+        return out.slice(-MAX_SAVED_SESSIONS);
+      }
+
+      // ==================== UNIFIED SINGLE-.TXT ARCHIVE READER & WRITER ====================
+      function parseTxtArchive(rawText, fileName, requireApiKey) {
         const clean = String(rawText || '').replace(/^﻿/, '').trim();
-        if (!clean) throw new Error('apikey.txt 文件内容为空');
+        if (!clean) {
+          if (requireApiKey) throw new Error('apikey.txt 文件内容为空');
+          return null;
+        }
 
         let extractedKey = '';
+        let extractedAdminKey = '';
+        let extractedCycleDay = 0;
         let extractedBaseUrl = '';
         let extractedModel = '';
         let extractedVoice = '';
+        let extractedSpeed = 0;
+        let extractedVadMs = 0;
+        let extractedCoachStyle = '';
+        let extractedScenario = '';
+        let extractedCustomTopic = null;
+        let extractedPrefsAt = 0;
+        let extractedClearedAt = 0;
+        let extractedIosAutoExport = null;
+        let extractedStats = null;
+        let extractedSessions = null;
 
-        // Also tolerate JSON just in case, but prioritize OPENAI_API_KEY=xxx lines
         if (clean[0] === '{') {
           try {
             const obj = JSON.parse(clean);
@@ -1625,28 +1874,63 @@
               extractedBaseUrl = stripQuotes(first.OPENAI_BASE_URL || first.baseUrl || '');
             }
           } catch (e) {}
-        }
-
-        if (!extractedKey) {
+        } else {
           const lines = clean.split(/\r?\n/);
           for (let i = 0; i < lines.length; i++) {
             const line = lines[i].trim();
             if (!line || line[0] === '#' || line.indexOf('//') === 0) continue;
 
-            const kv = line.match(/^(?:export\s+)?([A-Za-z0-9_]+)\s*[=＝:]\s*(.+)$/);
+            const kv = line.match(/^(?:export\s+)?([A-Za-z0-9_]+)\s*[=＝:]\s*(.*)$/);
             if (kv) {
               const kName = kv[1].toUpperCase();
-              // Strip inline trailing comment if unquoted
-              const rawVal = kv[2].replace(/\s+#.*$/, '');
+              const rawRest = kv[2].trim();
+
+              if (kName === 'SPEAKFLOW_STATS_JSON') {
+                try { extractedStats = JSON.parse(rawRest); } catch (e) {}
+                continue;
+              }
+              if (kName === 'SPEAKFLOW_HISTORY_JSON') {
+                try { extractedSessions = normalizeSessionList(JSON.parse(rawRest)); } catch (e) {}
+                continue;
+              }
+              if (kName === 'OPENAI_CUSTOM_TOPIC') {
+                if (rawRest.length >= 2 && rawRest[0] === '"' && rawRest[rawRest.length - 1] === '"') {
+                  try { extractedCustomTopic = JSON.parse(rawRest); } catch (e) { extractedCustomTopic = stripQuotes(rawRest); }
+                } else {
+                  extractedCustomTopic = stripQuotes(rawRest);
+                }
+                continue;
+              }
+
+              const rawVal = rawRest.replace(/\s+#.*$/, '');
               const val = stripQuotes(rawVal);
+
               if (kName === 'OPENAI_API_KEY' || kName === 'API_KEY' || kName === 'KEY') {
                 extractedKey = val;
+              } else if (kName === 'OPENAI_ADMIN_KEY' || kName === 'ADMIN_KEY') {
+                extractedAdminKey = val;
+              } else if (kName === 'BILLING_CYCLE_DAY') {
+                extractedCycleDay = Math.min(28, Math.max(1, parseInt(val, 10) || 1));
               } else if (kName === 'OPENAI_BASE_URL' || kName === 'BASE_URL') {
                 extractedBaseUrl = val;
               } else if (kName === 'OPENAI_MODEL' || kName === 'MODEL') {
                 extractedModel = val;
               } else if (kName === 'OPENAI_VOICE' || kName === 'VOICE') {
                 extractedVoice = val;
+              } else if (kName === 'OPENAI_SPEED' || kName === 'SPEED') {
+                extractedSpeed = parseFloat(val) || 0;
+              } else if (kName === 'OPENAI_VAD_MS' || kName === 'VAD_MS') {
+                extractedVadMs = parseInt(val, 10) || 0;
+              } else if (kName === 'OPENAI_COACH_STYLE' || kName === 'COACH_STYLE') {
+                extractedCoachStyle = val;
+              } else if (kName === 'OPENAI_SCENARIO' || kName === 'SCENARIO') {
+                extractedScenario = val;
+              } else if (kName === 'SPEAKFLOW_PREFS_AT') {
+                extractedPrefsAt = Number(val) || 0;
+              } else if (kName === 'SPEAKFLOW_CLEARED_AT') {
+                extractedClearedAt = Number(val) || 0;
+              } else if (kName === 'SPEAKFLOW_IOS_AUTO_EXPORT') {
+                extractedIosAutoExport = (val === '1' || val.toLowerCase() === 'true');
               }
             } else if (!extractedKey && /^sk-[A-Za-z0-9_-]{12,}$/.test(stripQuotes(line))) {
               extractedKey = stripQuotes(line);
@@ -1654,41 +1938,260 @@
           }
         }
 
-        if (!extractedKey) {
-          throw new Error('未识别到 OPENAI_API_KEY=xxx 格式，请检查文件内容');
-        }
-        if (extractedKey === 'xxx' || extractedKey.indexOf('在此处') !== -1 || extractedKey.length < 10) {
-          throw new Error('请把 apikey.txt 里的 xxx 替换为你真实的 OpenAI 密钥');
+        if (requireApiKey) {
+          if (!extractedKey) {
+            throw new Error('未识别到 OPENAI_API_KEY=xxx 格式，请检查文件内容');
+          }
+          if (extractedKey === 'xxx' || extractedKey.indexOf('在此处') !== -1 || extractedKey.length < 10) {
+            throw new Error('请把 apikey.txt 里的 xxx 替换为你真实的 OpenAI 密钥');
+          }
         }
 
         return {
           fileName: fileName || 'apikey.txt',
           apiKey: extractedKey,
+          adminKey: extractedAdminKey,
+          billingStartDay: extractedCycleDay,
           baseUrl: extractedBaseUrl,
           model: extractedModel,
-          voice: extractedVoice
+          voice: extractedVoice,
+          speed: extractedSpeed,
+          vadMs: extractedVadMs,
+          coachStyle: extractedCoachStyle,
+          scenarioId: extractedScenario,
+          customTopic: extractedCustomTopic,
+          prefsAt: extractedPrefsAt,
+          clearedAt: extractedClearedAt,
+          iosAutoExport: extractedIosAutoExport,
+          stats: extractedStats,
+          sessions: extractedSessions
         };
       }
 
-      function handleKeyFileSelected(file) {
+      function ensureAllParamsAutoCreated() {
+        if (!state.scenarioId || !SCENARIOS.some(function (s) { return s.id === state.scenarioId; })) {
+          state.scenarioId = DEFAULT_CONFIG.scenarioId;
+        }
+        if (typeof state.customTopic !== 'string') state.customTopic = DEFAULT_CONFIG.customTopic;
+        if (!state.model || !MODEL_PRICING[state.model]) state.model = DEFAULT_CONFIG.model;
+        if (!state.voice) state.voice = DEFAULT_CONFIG.voice;
+        if (!(state.speed >= 0.7 && state.speed <= 1.3)) state.speed = DEFAULT_CONFIG.speed;
+        if (!(state.vadMs >= 300 && state.vadMs <= 2000)) state.vadMs = DEFAULT_CONFIG.vadMs;
+        if (['gentle', 'strict', 'immersion'].indexOf(state.coachStyle) === -1) {
+          state.coachStyle = DEFAULT_CONFIG.coachStyle;
+        }
+        if (!state.baseUrl) state.baseUrl = DEFAULT_CONFIG.baseUrl;
+        if (!(state.billingStartDay >= 1 && state.billingStartDay <= 28)) {
+          state.billingStartDay = DEFAULT_CONFIG.billingStartDay;
+        }
+        if (!state.tokens || typeof state.tokens !== 'object') {
+          state.tokens = { audioIn: 0, cachedIn: 0, audioOut: 0, textAll: 0 };
+        }
+        if (!Array.isArray(state.sessions)) state.sessions = [];
+      }
+
+      function buildTxtArchive(includeSecrets) {
+        ensureAllParamsAutoCreated();
+        syncActiveSessionSnapshot();
+        const statsPayload = {
+          updatedAt: Date.now(),
+          totalSec: state.totalSec,
+          totalUsd: Number(state.totalUsd.toFixed(6)),
+          tokens: state.tokens
+        };
+        const lines = [
+          '# SpeakFlow 单一 TXT 密钥与练习存档 (apikey.txt)'
+        ];
+        if (includeSecrets && hasValidRamKey()) {
+          lines.push('OPENAI_API_KEY=' + state.apiKey.trim());
+          if (state.adminKey) {
+            lines.push('OPENAI_ADMIN_KEY=' + state.adminKey.trim());
+          }
+        }
+        lines.push('BILLING_CYCLE_DAY=' + (state.billingStartDay || 1));
+        lines.push('OPENAI_BASE_URL=' + (state.baseUrl.trim() || 'https://api.openai.com'));
+        lines.push('SPEAKFLOW_PREFS_AT=' + (state.prefsUpdatedAt || 0));
+        lines.push('SPEAKFLOW_IOS_AUTO_EXPORT=' + (state.iosAutoExportTxt ? '1' : '0'));
+        lines.push('OPENAI_MODEL=' + state.model);
+        lines.push('OPENAI_VOICE=' + state.voice);
+        lines.push('OPENAI_SPEED=' + state.speed.toFixed(2));
+        lines.push('OPENAI_VAD_MS=' + state.vadMs);
+        lines.push('OPENAI_COACH_STYLE=' + state.coachStyle);
+        lines.push('OPENAI_SCENARIO=' + state.scenarioId);
+        lines.push('OPENAI_CUSTOM_TOPIC=' + sanitizeSingleLineJson(state.customTopic || ''));
+        lines.push('SPEAKFLOW_STATS_JSON=' + sanitizeSingleLineJson(statsPayload));
+        lines.push('SPEAKFLOW_CLEARED_AT=' + (state.lastClearedAt || 0));
+        lines.push('SPEAKFLOW_HISTORY_JSON=' + sanitizeSingleLineJson(state.sessions.slice(-MAX_SAVED_SESSIONS)));
+        lines.push('');
+        return lines.join('\n');
+      }
+
+      function applyParsedArchive(parsed, isFromExternalFile) {
+        if (!parsed) return;
+        if (isFromExternalFile) {
+          state.apiKey = parsed.apiKey;
+          state.adminKey = (parsed.adminKey && parsed.adminKey.indexOf('在此处') === -1 && parsed.adminKey !== 'xxx') ? parsed.adminKey : '';
+          state.profileName = parsed.fileName || 'apikey.txt';
+        }
+
+        if (parsed.iosAutoExport !== null) {
+          state.iosAutoExportTxt = Boolean(parsed.iosAutoExport);
+        }
+
+        const hasLocalCustomPrefs = state.prefsUpdatedAt > 0;
+        const incomingIsNewer = parsed.prefsAt > 0 && parsed.prefsAt >= state.prefsUpdatedAt;
+        if (!hasLocalCustomPrefs || incomingIsNewer || !isFromExternalFile) {
+          if (parsed.billingStartDay) state.billingStartDay = parsed.billingStartDay;
+          if (parsed.baseUrl) state.baseUrl = parsed.baseUrl;
+          if (parsed.model && MODEL_PRICING[parsed.model]) state.model = parsed.model;
+          if (parsed.voice) state.voice = parsed.voice;
+          if (parsed.speed >= 0.7 && parsed.speed <= 1.3) state.speed = parsed.speed;
+          if (parsed.vadMs >= 300 && parsed.vadMs <= 2000) state.vadMs = parsed.vadMs;
+          if (parsed.coachStyle && ['gentle', 'strict', 'immersion'].indexOf(parsed.coachStyle) !== -1) {
+            state.coachStyle = parsed.coachStyle;
+          }
+          if (parsed.scenarioId && SCENARIOS.some(function (s) { return s.id === parsed.scenarioId; })) {
+            state.scenarioId = parsed.scenarioId;
+          }
+          if (parsed.customTopic !== null) state.customTopic = parsed.customTopic;
+          if (parsed.prefsAt > state.prefsUpdatedAt) state.prefsUpdatedAt = parsed.prefsAt;
+        }
+
+        ensureAllParamsAutoCreated();
+
+        if (parsed.stats && typeof parsed.stats === 'object') {
+          state.totalSec = Math.max(state.totalSec, Number(parsed.stats.totalSec) || 0);
+          state.totalUsd = Math.max(state.totalUsd, Number(parsed.stats.totalUsd) || 0);
+          if (parsed.stats.tokens && typeof parsed.stats.tokens === 'object') {
+            state.tokens.audioIn = Math.max(state.tokens.audioIn, Number(parsed.stats.tokens.audioIn) || 0);
+            state.tokens.cachedIn = Math.max(state.tokens.cachedIn, Number(parsed.stats.tokens.cachedIn) || 0);
+            state.tokens.audioOut = Math.max(state.tokens.audioOut, Number(parsed.stats.tokens.audioOut) || 0);
+            state.tokens.textAll = Math.max(state.tokens.textAll, Number(parsed.stats.tokens.textAll) || 0);
+          }
+        }
+
+        const isFreshState = (state.sessions.length === 0 && state.lastClearedAt === 0);
+        const effectiveClearedAt = isFreshState
+          ? (parsed.clearedAt || 0)
+          : Math.max(state.lastClearedAt || 0, parsed.clearedAt || 0);
+        state.lastClearedAt = effectiveClearedAt;
+
+        if (Array.isArray(parsed.sessions)) {
+          const mapById = {};
+          state.sessions.forEach(function (s) {
+            if ((s.updatedAt || s.startedAt || 0) > effectiveClearedAt) {
+              mapById[s.id] = s;
+            }
+          });
+          parsed.sessions.forEach(function (s) {
+            if ((s.updatedAt || s.startedAt || 0) <= effectiveClearedAt) return;
+            const existing = mapById[s.id];
+            if (!existing || s.turns.length > existing.turns.length || (s.updatedAt || 0) > (existing.updatedAt || 0)) {
+              mapById[s.id] = s;
+            }
+          });
+          const merged = Object.keys(mapById).map(function (k) { return mapById[k]; });
+          merged.sort(function (a, b) { return (a.startedAt || 0) - (b.startedAt || 0); });
+          state.sessions = merged.slice(-MAX_SAVED_SESSIONS);
+        } else if (effectiveClearedAt > 0) {
+          state.sessions = state.sessions.filter(function (s) {
+            return (s.updatedAt || s.startedAt || 0) > effectiveClearedAt;
+          });
+        }
+      }
+
+      async function writeDirectFileHandleNow() {
+        if (!activeFileHandle || typeof activeFileHandle.createWritable !== 'function' || !hasValidRamKey()) return false;
+        try {
+          const fullTxt = buildTxtArchive(true);
+          const writable = await activeFileHandle.createWritable();
+          await writable.write(fullTxt);
+          await writable.close();
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function saveTxtArchiveNow() {
+        // 1. Always keep single keyless .txt mirror updated synchronously (prevents iOS sandbox data loss)
+        writeTxtMirror(buildTxtArchive(false));
+        updateArchiveCountersUI();
+
+        // 2. If browser granted direct .txt write handle (desktop Chromium), silently overwrite apikey.txt in place
+        if (activeFileHandle && typeof activeFileHandle.createWritable === 'function' && hasValidRamKey()) {
+          if (fileHandleSyncTimer) clearTimeout(fileHandleSyncTimer);
+          fileHandleSyncTimer = setTimeout(function () {
+            fileHandleSyncTimer = null;
+            writeDirectFileHandleNow();
+          }, 700);
+        }
+      }
+
+      function persistState() {
+        saveTxtArchiveNow();
+      }
+
+      function persistHistoryImmediate() {
+        if (historySaveTimer) {
+          clearTimeout(historySaveTimer);
+          historySaveTimer = null;
+        }
+        saveTxtArchiveNow();
+      }
+
+      function markPrefsModified() {
+        state.prefsUpdatedAt = Date.now();
+        saveTxtArchiveNow();
+      }
+
+      function updateTxtWriteModeBadge() {
+        const badge = document.getElementById('txtWriteModeBadge');
+        if (!badge) return;
+        if (activeFileHandle && typeof activeFileHandle.createWritable === 'function') {
+          badge.innerHTML = '<span class="status-dot ready"></span><span>TXT 原文件直写已连接（自动覆写）</span>';
+        } else {
+          badge.innerHTML = '<span class="status-dot ready"></span><span>单一 TXT 读写存档（自动同步镜像）</span>';
+        }
+        const offBtn = document.getElementById('autoPromptOffBtn');
+        const onBtn = document.getElementById('autoPromptOnBtn');
+        if (offBtn && onBtn) {
+          offBtn.className = state.iosAutoExportTxt ? 'seg-btn' : 'seg-btn active';
+          onBtn.className = state.iosAutoExportTxt ? 'seg-btn active' : 'seg-btn';
+        }
+      }
+
+      function handleKeyFileSelected(file, fileHandle) {
         if (!file) return;
+        activeFileHandle = fileHandle || null;
         const reader = new FileReader();
         reader.onload = function (ev) {
           try {
-            const parsed = parseApiKeyTxt(String(ev.target.result || ''), file.name);
-            state.apiKey = parsed.apiKey;
-            state.profileName = parsed.fileName;
-            if (parsed.baseUrl) state.baseUrl = parsed.baseUrl;
-            if (parsed.model && MODEL_PRICING[parsed.model]) state.model = parsed.model;
-            if (parsed.voice) state.voice = parsed.voice;
+            const parsed = parseTxtArchive(String(ev.target.result || ''), file.name, true);
+            applyParsedArchive(parsed, true);
+            saveTxtArchiveNow();
+            if (activeFileHandle) writeDirectFileHandleNow();
 
             visualEngine.tapImpulse = 0.9;
             syncControlsFromState();
+            renderScenarioStrip();
             renderKeyStatusUI();
+            updateTxtWriteModeBadge();
+            renderTranscriptTimeline();
+            updateLiveCaptionDisplay();
+            updateTelemetryText();
+            updateBudgetUI();
+            updateArchiveCountersUI();
             closeSheet('keySheet');
 
             const masked = state.apiKey.slice(0, 6) + '••••' + state.apiKey.slice(-4);
-            showToast('已读取 ' + parsed.fileName + ' (' + masked + ') · 点击开始对话');
+            const modeNote = activeFileHandle
+              ? ' · 已启用原 TXT 自动直写'
+              : (state.sessions.length > 0 ? (' · 已载入 ' + state.sessions.length + ' 场记录') : ' · TXT 存档已就绪');
+            showToast('已读取 ' + parsed.fileName + ' (' + masked + ')' + modeNote);
+            if (state.adminKey) {
+              syncOfficialOrgCosts(true);
+            }
           } catch (err) {
             showToast(err.message || '读取 apikey.txt 失败', true);
           }
@@ -1697,6 +2200,71 @@
           showToast('读取本地文件失败', true);
         };
         reader.readAsText(file, 'utf-8');
+      }
+
+      async function triggerPickKeyFile() {
+        if (window.self === window.top && typeof window.showOpenFilePicker === 'function') {
+          try {
+            const handles = await window.showOpenFilePicker({
+              multiple: false,
+              types: [{
+                description: 'SpeakFlow apikey.txt',
+                accept: { 'text/plain': ['.txt', '.conf', '.env'] }
+              }]
+            });
+            if (handles && handles[0]) {
+              const f = await handles[0].getFile();
+              handleKeyFileSelected(f, handles[0]);
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        const picker = document.getElementById('localKeyFilePicker');
+        picker.value = '';
+        picker.click();
+      }
+
+      function isIosWebKit() {
+        const ua = navigator.userAgent || '';
+        return /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      }
+
+      async function exportOrWriteBackFullTxt(customToastMsg) {
+        if (!hasValidRamKey()) {
+          showToast('请先选择读取一次你的 apikey.txt，再写回完整存档（避免覆盖原密钥）', true);
+          openSheet('keySheet');
+          return false;
+        }
+
+        const targetName = state.profileName || 'apikey.txt';
+        const content = buildTxtArchive(true);
+
+        if (activeFileHandle && typeof activeFileHandle.createWritable === 'function') {
+          const ok = await writeDirectFileHandleNow();
+          if (ok) {
+            showToast(customToastMsg || ('已直接写回 ' + targetName));
+            return true;
+          }
+        }
+
+        if (isIosWebKit() && typeof window.File === 'function' && navigator.canShare && navigator.share) {
+          try {
+            const shareFile = new File([content], targetName, { type: 'text/plain;charset=utf-8' });
+            if (navigator.canShare({ files: [shareFile] })) {
+              await navigator.share({ files: [shareFile], title: targetName });
+              showToast(customToastMsg || ('已生成最新 ' + targetName));
+              return true;
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return false;
+          }
+        }
+
+        downloadBlob(targetName, content, 'text/plain;charset=utf-8');
+        showToast(customToastMsg || ('已导出最新 ' + targetName + '，可在「文件」中覆盖原文件'));
+        return true;
       }
 
       function downloadBlob(filename, content, mime) {
@@ -1711,52 +2279,130 @@
         setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
       }
 
-      // ==================== PERSISTENCE (PREFS & STATS ONLY — NEVER STORES API KEY) ====================
       function loadSavedData() {
-        // Proactively purge any legacy stored key from browser storage
-        removeStore(KEY_STORAGE_KEY);
+        LEGACY_KEYS_TO_CLEAN.forEach(removeStoreKey);
 
-        const rawPref = readStore(PREF_STORAGE_KEY);
-        if (rawPref) {
+        const mirrorRaw = readTxtMirror();
+        if (mirrorRaw) {
           try {
-            const p = JSON.parse(rawPref);
-            if (p.scenarioId) state.scenarioId = p.scenarioId;
-            if (p.customTopic) state.customTopic = p.customTopic;
-            if (p.model && MODEL_PRICING[p.model]) state.model = p.model;
-            if (p.voice) state.voice = p.voice;
-            if (p.speed) state.speed = Number(p.speed) || 1.0;
-            if (p.vadMs) state.vadMs = Number(p.vadMs) || 800;
-            if (p.coachStyle) state.coachStyle = p.coachStyle;
-            if (p.baseUrl) state.baseUrl = p.baseUrl;
+            const parsedMirror = parseTxtArchive(mirrorRaw, 'apikey.txt', false);
+            applyParsedArchive(parsedMirror, false);
           } catch (e) {}
         }
+        ensureAllParamsAutoCreated();
+        saveTxtArchiveNow();
+      }
 
-        const rawStat = readStore(STAT_STORAGE_KEY);
-        if (rawStat) {
-          try {
-            const s = JSON.parse(rawStat);
-            state.totalSec = Number(s.totalSec) || 0;
-            state.totalUsd = Number(s.totalUsd) || 0;
-          } catch (e) {}
+      function schedulePersistHistory(isStreamingDelta) {
+        if (!isStreamingDelta) {
+          persistHistoryImmediate();
+          return;
+        }
+        if (historySaveTimer) return;
+        historySaveTimer = setTimeout(function () {
+          historySaveTimer = null;
+          persistHistoryImmediate();
+        }, 420);
+      }
+
+      function getTotalSavedTurnsCount() {
+        let total = 0;
+        for (let i = 0; i < state.sessions.length; i++) {
+          total += (state.sessions[i].turns ? state.sessions[i].turns.length : 0);
+        }
+        return total;
+      }
+
+      function updateArchiveCountersUI() {
+        const totalTurns = getTotalSavedTurnsCount();
+        const totalSess = state.sessions.length;
+        const turnLbl = document.getElementById('turnCountLabel');
+        if (turnLbl) turnLbl.textContent = String(totalTurns);
+
+        const histSummary = document.getElementById('historyCountSummary');
+        if (histSummary) {
+          histSummary.textContent = '自动实时存档 · ' + totalSess + ' 场 / ' + totalTurns + ' 条对话';
+        }
+
+        const archSummary = document.getElementById('archiveSummaryText');
+        if (archSummary) {
+          const mins = (state.totalSec / 60).toFixed(1);
+          archSummary.textContent = totalSess + ' 场记录 · 累计 ' + mins + 'm · $' + state.totalUsd.toFixed(4);
         }
       }
 
-      function persistState() {
-        writeStore(PREF_STORAGE_KEY, JSON.stringify({
-          scenarioId: state.scenarioId,
-          customTopic: state.customTopic,
+      function beginNewPracticeSession(mode) {
+        syncActiveSessionSnapshot();
+        state.turns = [];
+        const sc = SCENARIOS.find(function (s) { return s.id === state.scenarioId; }) || SCENARIOS[0];
+        const now = Date.now();
+        state.currentSessionId = 's_' + now + '_' + Math.random().toString(36).slice(2, 6);
+        state.sessions.push({
+          id: state.currentSessionId,
+          startedAt: now,
+          updatedAt: now,
+          scenarioId: sc.id,
+          scenarioName: sc.name,
           model: state.model,
           voice: state.voice,
-          speed: state.speed,
-          vadMs: state.vadMs,
-          coachStyle: state.coachStyle,
-          baseUrl: state.baseUrl
-        }));
+          mode: mode === 'demo' ? 'demo' : 'live',
+          durationSec: 0,
+          costUsd: 0,
+          turns: []
+        });
+        if (state.sessions.length > MAX_SAVED_SESSIONS) {
+          state.sessions = state.sessions.slice(-MAX_SAVED_SESSIONS);
+        }
+      }
 
-        writeStore(STAT_STORAGE_KEY, JSON.stringify({
-          totalSec: state.totalSec,
-          totalUsd: state.totalUsd
-        }));
+      function syncActiveSessionSnapshot() {
+        if (!state.currentSessionId) return;
+        const idx = state.sessions.findIndex(function (s) { return s.id === state.currentSessionId; });
+        if (idx === -1) return;
+        if (state.turns.length === 0 && state.callState === 'idle') {
+          state.sessions.splice(idx, 1);
+          state.currentSessionId = '';
+          return;
+        }
+        const sess = state.sessions[idx];
+        sess.turns = state.turns.map(function (t) {
+          return { id: t.id, role: t.role, text: t.text };
+        });
+        sess.durationSec = Math.max(sess.durationSec || 0, state.sessionSec || 0);
+        sess.costUsd = Math.max(sess.costUsd || 0, state.sessionUsd || 0);
+        sess.updatedAt = Date.now();
+      }
+
+      function executeSelectiveClearHistory() {
+        // Strictly clears ONLY chat & practice session logs; API Key, preferences, cumulative duration & Token stats remain untouched
+        state.turns = [];
+        state.sessions = [];
+        state.currentSessionId = '';
+        state.lastClearedAt = Date.now();
+
+        saveTxtArchiveNow();
+        if (activeFileHandle) writeDirectFileHandleNow();
+        hideClearConfirmBanners();
+        renderTranscriptTimeline();
+        updateLiveCaptionDisplay();
+
+        if (!activeFileHandle && state.iosAutoExportTxt && hasValidRamKey()) {
+          exportOrWriteBackFullTxt('已清档对话并导出新 apikey.txt（密钥与统计均保留）');
+        } else {
+          showToast('已清档对话记录（API Key、音色偏好与累计统计均保留）');
+        }
+      }
+
+      function deleteSingleSession(sessionId) {
+        if (sessionId === state.currentSessionId) {
+          state.turns = [];
+          state.currentSessionId = '';
+        }
+        state.sessions = state.sessions.filter(function (s) { return s.id !== sessionId; });
+        persistHistoryImmediate();
+        renderTranscriptTimeline();
+        updateLiveCaptionDisplay();
+        showToast('已删除该场练习记录');
       }
 
       function syncControlsFromState() {
@@ -1781,9 +2427,6 @@
         const ready = hasValidRamKey();
         const dot = document.getElementById('keyStatusDot');
         const txt = document.getElementById('keyStatusText');
-        const summary = document.getElementById('activeProfileSummary');
-        const pickBtn = document.getElementById('quickPickFileBtn');
-        const unloadBtn = document.getElementById('quickUnloadKeyBtn');
         const startLbl = document.getElementById('primaryStartLabel');
         const sheetBadge = document.getElementById('sheetKeyBadge');
 
@@ -1791,18 +2434,12 @@
           const masked = state.apiKey.slice(0, 5) + '•••' + state.apiKey.slice(-4);
           dot.className = 'status-dot ready';
           txt.textContent = '已就绪';
-          summary.textContent = (state.profileName || 'apikey.txt') + ' · ' + masked;
-          pickBtn.textContent = '重选文件';
-          unloadBtn.classList.remove('hidden');
           startLbl.textContent = '开始对话';
-          sheetBadge.textContent = '内存已就绪 (' + masked + ')';
+          sheetBadge.textContent = '已就绪 (' + masked + ')';
           sheetBadge.style.color = 'var(--dot-green)';
         } else {
           dot.className = 'status-dot';
           txt.textContent = '读密钥';
-          summary.textContent = '未读取 apikey.txt';
-          pickBtn.textContent = '读取 apikey.txt';
-          unloadBtn.classList.add('hidden');
           startLbl.textContent = '选择 apikey.txt';
           sheetBadge.textContent = '未读取（每次使用前选取）';
           sheetBadge.style.color = 'var(--text-muted)';
@@ -1821,7 +2458,7 @@
           btn.textContent = sc.name;
           btn.addEventListener('click', function () {
             state.scenarioId = sc.id;
-            persistState();
+            markPrefsModified();
             renderScenarioStrip();
             if (state.callState === 'idle' && state.turns.length === 0) {
               updateLiveCaptionDisplay();
@@ -1863,14 +2500,13 @@
 
       async function startRealtimeSession() {
         if (!hasValidRamKey()) {
-          const picker = document.getElementById('localKeyFilePicker');
-          picker.value = '';
-          picker.click();
+          triggerPickKeyFile();
           return;
         }
         const keyClean = state.apiKey.trim();
 
         teardownSession();
+        beginNewPracticeSession('live');
         state.callState = 'connecting';
         state.muted = false;
         visualEngine.tapImpulse = 0.8;
@@ -2052,6 +2688,13 @@
           state.whoSpeaking = 'ai';
           document.getElementById('stateLabel').textContent = 'THINKING · 外教回应中';
         } else if (ev.type === 'conversation.item.input_audio_transcription.completed') {
+          if (ev.usage && typeof ev.usage.total_tokens === 'number') {
+            const transCost = (Number(ev.usage.input_tokens || ev.usage.total_tokens) * TRANSCRIBE_AUDIO_PER_1M) / 1000000;
+            state.sessionUsd += transCost;
+            state.totalUsd += transCost;
+            persistState();
+            updateTelemetryText();
+          }
           if (ev.transcript && ev.transcript.trim()) {
             recordTurn(ev.item_id || ('u_' + Date.now()), 'user', ev.transcript.trim(), false);
           }
@@ -2068,6 +2711,8 @@
           if (state.callState === 'live') {
             document.getElementById('stateLabel').textContent = state.muted ? 'MUTED · 已静音' : 'LIVE · 请直接开口';
           }
+        } else if (ev.type === 'response.done' && ev.response && ev.response.usage) {
+          applyExactServerUsage(ev.response.usage);
         } else if (ev.type === 'error') {
           showToast((ev.error && ev.error.message) ? ev.error.message : '会话异常', true);
         }
@@ -2075,8 +2720,8 @@
 
       function startDemoPreview() {
         teardownSession();
+        beginNewPracticeSession('demo');
         state.callState = 'demo';
-        state.turns = [];
         visualEngine.tapImpulse = 1.0;
         syncStageStateUI();
         startTimer(false);
@@ -2131,11 +2776,32 @@
         }
       }
 
+      function formatSessionTimestamp(ts) {
+        const d = new Date(Number(ts) || Date.now());
+        const mo = String(d.getMonth() + 1).padStart(2, '0');
+        const da = String(d.getDate()).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return mo + '-' + da + ' ' + hh + ':' + mm;
+      }
+
+      function formatDurationShort(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const m = String(Math.floor(s / 60)).padStart(2, '0');
+        const r = String(s % 60).padStart(2, '0');
+        return m + ':' + r;
+      }
+
       function recordTurn(id, role, text, isDelta) {
+        if (!state.currentSessionId) {
+          beginNewPracticeSession(state.callState === 'live' ? 'live' : 'demo');
+        }
         if (id) {
           const hit = state.turns.find(function (t) { return t.id === id; });
           if (hit) {
             hit.text = isDelta ? (hit.text + text) : text;
+            syncActiveSessionSnapshot();
+            schedulePersistHistory(Boolean(isDelta));
             renderTranscriptTimeline();
             updateLiveCaptionDisplay();
             return;
@@ -2146,7 +2812,8 @@
           role: role,
           text: text
         });
-        document.getElementById('turnCountLabel').textContent = String(state.turns.length);
+        syncActiveSessionSnapshot();
+        schedulePersistHistory(Boolean(isDelta));
         renderTranscriptTimeline();
         updateLiveCaptionDisplay();
       }
@@ -2171,30 +2838,184 @@
       function renderTranscriptTimeline() {
         const box = document.getElementById('timelineContainer');
         if (!box) return;
-        if (state.turns.length === 0) {
-          box.innerHTML = '<div style="color:var(--text-muted);font-size:13px;padding:18px 0;text-align:center">尚无对话记录，开启通话后将在此实时同步双语与纠音笔记</div>';
+
+        const nonEmptySessions = state.sessions.filter(function (s) {
+          return Array.isArray(s.turns) && s.turns.length > 0;
+        });
+
+        if (nonEmptySessions.length === 0) {
+          box.innerHTML = '<div style="color:var(--text-muted);font-size:13px;padding:22px 8px;text-align:center;line-height:1.6">暂无对话练习记录。<br/>开启对话后每一句聊天与纠音都会自动实时存档至手机，无需手动保存。</div>';
           return;
         }
 
         box.innerHTML = '';
-        state.turns.forEach(function (t) {
-          const item = document.createElement('div');
-          if (t.role === 'tip') {
-            item.className = 'turn-item tip';
-            item.innerHTML = '<span class="turn-role">COACH NOTE</span><div class="turn-text">' + escapeHtml(t.text) + '</div>';
-          } else {
-            item.className = 'turn-item ' + (t.role === 'user' ? 'user' : 'assistant');
-            const blurStyle = (state.blindMode && t.role === 'assistant') ? ' style="filter:blur(5px)"' : '';
-            item.innerHTML =
-              '<span class="turn-role">' + (t.role === 'user' ? 'YOU' : ('TUTOR · ' + escapeHtml(state.voice.toUpperCase()))) + '</span>' +
-              '<div class="turn-text"' + blurStyle + '>' + escapeHtml(t.text) + '</div>';
-          }
-          box.appendChild(item);
+        nonEmptySessions.forEach(function (sess) {
+          const card = document.createElement('div');
+          card.className = 'session-card';
+
+          const meta = document.createElement('div');
+          meta.className = 'session-meta-bar';
+          const isCurrent = sess.id === state.currentSessionId && state.callState !== 'idle';
+          const costTag = sess.mode === 'demo'
+            ? '演示'
+            : (formatDurationShort(sess.durationSec) + ' · $' + Number(sess.costUsd || 0).toFixed(4));
+          const leftSpan = document.createElement('span');
+          leftSpan.textContent = formatSessionTimestamp(sess.startedAt) + ' · ' + (sess.scenarioName || '口语练习') + (isCurrent ? ' (进行中)' : '');
+
+          const rightWrap = document.createElement('div');
+          rightWrap.style.display = 'flex';
+          rightWrap.style.alignItems = 'center';
+          rightWrap.style.gap = '6px';
+
+          const costSpan = document.createElement('span');
+          costSpan.textContent = costTag;
+          rightWrap.appendChild(costSpan);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'session-del-btn';
+          delBtn.title = '删除此场记录';
+          delBtn.textContent = '×';
+          delBtn.addEventListener('click', function () {
+            deleteSingleSession(sess.id);
+          });
+          rightWrap.appendChild(delBtn);
+
+          meta.appendChild(leftSpan);
+          meta.appendChild(rightWrap);
+          card.appendChild(meta);
+
+          const tutorVoice = String(sess.voice || state.voice || 'marin').toUpperCase();
+          sess.turns.forEach(function (t) {
+            const item = document.createElement('div');
+            if (t.role === 'tip') {
+              item.className = 'turn-item tip';
+              item.innerHTML = '<span class="turn-role">COACH NOTE</span><div class="turn-text selectable-copy">' + escapeHtml(t.text) + '</div>';
+            } else {
+              item.className = 'turn-item ' + (t.role === 'user' ? 'user' : 'assistant');
+              const blurStyle = (state.blindMode && t.role === 'assistant') ? ' style="filter:blur(5px)"' : '';
+              item.innerHTML =
+                '<span class="turn-role">' + (t.role === 'user' ? 'YOU' : ('TUTOR · ' + escapeHtml(tutorVoice))) + '</span>' +
+                '<div class="turn-text selectable-copy"' + blurStyle + '>' + escapeHtml(t.text) + '</div>';
+            }
+            card.appendChild(item);
+          });
+
+          box.appendChild(card);
         });
         box.scrollTop = box.scrollHeight;
       }
 
-      // ==================== SESSION TIMER & COST METER ====================
+      // ==================== REAL SERVER TOKEN ACCOUNTING & OFFICIAL COSTS API ====================
+      function applyExactServerUsage(usage) {
+        const rates = MODEL_PRICING[state.model] || MODEL_PRICING['gpt-realtime-2.1-mini'];
+        const inDet = usage.input_token_details || {};
+        const cacheDet = inDet.cached_tokens_details || {};
+        const outDet = usage.output_token_details || {};
+
+        const totalTextIn = Number(inDet.text_tokens) || 0;
+        const totalAudioIn = Number(inDet.audio_tokens) || 0;
+
+        let cachedTextIn = Number(cacheDet.text_tokens) || 0;
+        let cachedAudioIn = Number(cacheDet.audio_tokens) || 0;
+        if (!cacheDet.text_tokens && !cacheDet.audio_tokens && Number(inDet.cached_tokens) > 0) {
+          cachedTextIn = Math.min(totalTextIn, Number(inDet.cached_tokens));
+          cachedAudioIn = Math.max(0, Number(inDet.cached_tokens) - cachedTextIn);
+        }
+
+        const uncachedTextIn = Math.max(0, totalTextIn - cachedTextIn);
+        const uncachedAudioIn = Math.max(0, totalAudioIn - cachedAudioIn);
+        const textOut = Number(outDet.text_tokens) || 0;
+        const audioOut = Number(outDet.audio_tokens) || 0;
+
+        const turnUsd = (
+          uncachedAudioIn * rates.audioIn +
+          cachedAudioIn * rates.cachedAudioIn +
+          audioOut * rates.audioOut +
+          uncachedTextIn * rates.textIn +
+          cachedTextIn * rates.cachedTextIn +
+          textOut * rates.textOut
+        ) / 1000000;
+
+        state.sessionUsd += turnUsd;
+        state.totalUsd += turnUsd;
+        state.tokens.audioIn += uncachedAudioIn;
+        state.tokens.cachedIn += (cachedAudioIn + cachedTextIn);
+        state.tokens.audioOut += audioOut;
+        state.tokens.textAll += (uncachedTextIn + textOut);
+
+        syncActiveSessionSnapshot();
+        persistState();
+        persistHistoryImmediate();
+        updateTelemetryText();
+        updateBudgetUI();
+      }
+
+      async function syncOfficialOrgCosts(silent) {
+        const statusBox = document.getElementById('orgBillingStatusBox');
+        if (!state.adminKey) {
+          if (!silent) {
+            showToast('需在 apikey.txt 中添加 OPENAI_ADMIN_KEY=sk-admin-... 才可查询官方总账单', true);
+          }
+          return;
+        }
+
+        try {
+          if (statusBox) statusBox.textContent = '正在向 OpenAI 官方账单接口 (/v1/organization/costs) 查询本周期真实消费...';
+          const now = new Date();
+          let cycleStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), state.billingStartDay, 0, 0, 0));
+          if (cycleStart.getTime() > now.getTime()) {
+            cycleStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, state.billingStartDay, 0, 0, 0));
+          }
+          const startUnix = Math.floor(cycleStart.getTime() / 1000);
+          const base = (state.baseUrl.trim() || 'https://api.openai.com').replace(/\/+$/, '');
+
+          let totalOrgUsd = 0;
+          let nextPage = '';
+          for (let pageIdx = 0; pageIdx < 3; pageIdx++) {
+            const pageParam = nextPage ? ('&page=' + encodeURIComponent(nextPage)) : '';
+            const url = base + '/v1/organization/costs?start_time=' + startUnix + '&bucket_width=1d&limit=31' + pageParam;
+            const resp = await fetch(url, {
+              method: 'GET',
+              headers: { Authorization: 'Bearer ' + state.adminKey }
+            });
+            if (!resp.ok) {
+              const errTxt = await resp.text();
+              throw new Error('HTTP ' + resp.status + ' ' + errTxt.slice(0, 100));
+            }
+            const data = await resp.json();
+            const buckets = Array.isArray(data.data) ? data.data : [];
+            buckets.forEach(function (b) {
+              const results = Array.isArray(b.results) ? b.results : [];
+              results.forEach(function (r) {
+                if (r && r.amount && typeof r.amount.value === 'number') {
+                  totalOrgUsd += r.amount.value;
+                } else if (r && r.amount && r.amount.value) {
+                  totalOrgUsd += parseFloat(r.amount.value) || 0;
+                }
+              });
+            });
+            if (data.has_more && data.next_page) {
+              nextPage = data.next_page;
+            } else {
+              break;
+            }
+          }
+
+          state.orgOfficialUsd = totalOrgUsd;
+          const remain100 = Math.max(0, 100 - totalOrgUsd);
+          state.orgLastSyncText = '本周期官方已入账消费：$' + totalOrgUsd.toFixed(4) + '  ·  按 $100 Pro 额度折算剩余：$' + remain100.toFixed(2) + '（官方账单每日汇总更新，当日未入账部分见上方实时 Token 统计）';
+          updateTelemetryText();
+          updateBudgetUI();
+          if (!silent) showToast('官方账单同步成功：已用 $' + totalOrgUsd.toFixed(2));
+        } catch (err) {
+          if (statusBox) {
+            statusBox.textContent = '官方账单接口请求未通过（' + (err && err.message ? err.message : '网络或权限受限') + '）。请确认 OPENAI_ADMIN_KEY 为 sk-admin- 开头的管理员密钥。';
+          }
+          if (!silent) showToast('官方账单同步失败，请检查 Admin Key 权限', true);
+        }
+      }
+
       function startTimer(billable) {
         if (timerHandle) clearInterval(timerHandle);
         state.sessionSec = 0;
@@ -2205,12 +3026,12 @@
         timerHandle = setInterval(function () {
           state.sessionSec += 1;
           if (billable) {
-            const p = MODEL_PRICING[state.model] || MODEL_PRICING['gpt-realtime-2.1-mini'];
-            const perSec = (state.sessionSec > 480 ? p.uncached : p.cached) / 60;
-            state.sessionUsd += perSec;
             state.totalSec += 1;
-            state.totalUsd += perSec;
-            if (state.sessionSec % 5 === 0) persistState();
+            syncActiveSessionSnapshot();
+            if (state.sessionSec % 5 === 0) {
+              persistState();
+              persistHistoryImmediate();
+            }
           }
           updateTelemetryText();
           if (billable && state.sessionSec >= 480) {
@@ -2222,27 +3043,30 @@
       function updateTelemetryText() {
         const m = String(Math.floor(state.sessionSec / 60)).padStart(2, '0');
         const s = String(state.sessionSec % 60).padStart(2, '0');
-        document.getElementById('telemetryReadout').textContent = m + ':' + s + ' · $' + state.sessionUsd.toFixed(3);
-        const rem = Math.max(0, 100 - state.totalUsd);
-        document.getElementById('topRemainLabel').textContent = '$' + (rem >= 99.95 ? '100' : rem.toFixed(1));
+        document.getElementById('telemetryReadout').textContent = m + ':' + s + ' · $' + state.sessionUsd.toFixed(4);
+
+        if (typeof state.orgOfficialUsd === 'number') {
+          const rem = Math.max(0, 100 - state.orgOfficialUsd);
+          document.getElementById('topRemainLabel').textContent = '余 $' + rem.toFixed(2);
+        } else {
+          document.getElementById('topRemainLabel').textContent = '已耗 $' + state.totalUsd.toFixed(state.totalUsd >= 1 ? 2 : 3);
+        }
       }
 
       function updateBudgetUI() {
         const mins = state.totalSec / 60;
+        document.getElementById('metricSessionReal').textContent = '$' + state.sessionUsd.toFixed(4);
+        document.getElementById('metricUsed').textContent = '$' + state.totalUsd.toFixed(4);
         document.getElementById('metricMins').textContent = mins.toFixed(1) + 'm';
-        document.getElementById('metricUsed').textContent = '$' + state.totalUsd.toFixed(2);
-        document.getElementById('metricLeft').textContent = '$' + Math.max(0, 100 - state.totalUsd).toFixed(1);
 
-        const daily = Number(document.getElementById('simDailyRange').value) || 30;
-        const miniPct = Number(document.getElementById('simMiniRange').value);
-        const miniRatio = miniPct / 100;
+        document.getElementById('tokAudioIn').textContent = state.tokens.audioIn.toLocaleString();
+        document.getElementById('tokCachedIn').textContent = state.tokens.cachedIn.toLocaleString();
+        document.getElementById('tokAudioOut').textContent = state.tokens.audioOut.toLocaleString();
+        document.getElementById('tokTextAll').textContent = state.tokens.textAll.toLocaleString();
 
-        document.getElementById('simDailyLabel').textContent = daily + ' 分钟 / 天';
-        document.getElementById('simMiniLabel').textContent = miniPct + '% Mini / ' + (100 - miniPct) + '% 旗舰';
-
-        const est = daily * 30 * (miniRatio * 0.02 + (1 - miniRatio) * 0.07);
-        document.getElementById('simCostReadout').textContent = '$' + est.toFixed(2) + ' / $100.00';
-        document.getElementById('simMeterFill').style.width = Math.min(100, est).toFixed(1) + '%';
+        if (state.orgLastSyncText) {
+          document.getElementById('orgBillingStatusBox').textContent = state.orgLastSyncText;
+        }
       }
 
       function teardownSession() {
@@ -2250,7 +3074,9 @@
           clearInterval(timerHandle);
           timerHandle = null;
         }
+        syncActiveSessionSnapshot();
         persistState();
+        persistHistoryImmediate();
         activeAiStreamId = null;
         state.whoSpeaking = 'none';
         if (dc) { try { dc.close(); } catch (e) {} dc = null; }
@@ -2283,7 +3109,6 @@
 
         dot.className = state.callState === 'live' ? 'wordmark-mark live' : 'wordmark-mark';
 
-        document.getElementById('preCallKeyBar').className = active ? 'key-quick-bar hidden' : 'key-quick-bar';
         document.getElementById('inCallAssistBar').className = active ? 'coach-strip' : 'coach-strip hidden';
 
         document.getElementById('primaryStartBtn').className = active ? 'primary-pill hidden' : 'primary-pill';
@@ -2323,81 +3148,133 @@
           });
         });
 
+        // Prevent iOS long-press selection / context callout on non-input UI elements
+        document.addEventListener('contextmenu', function (e) {
+          if (!e.target || !e.target.closest('input, textarea, .selectable-copy')) {
+            e.preventDefault();
+          }
+        });
+        document.addEventListener('selectstart', function (e) {
+          if (!e.target || !e.target.closest('input, textarea, .selectable-copy')) {
+            e.preventDefault();
+          }
+        });
+
         // Local Key File Picker
         const fileInput = document.getElementById('localKeyFilePicker');
-        document.getElementById('quickPickFileBtn').addEventListener('click', function () {
-          fileInput.value = '';
-          fileInput.click();
-        });
         document.getElementById('sheetPickFileBtn').addEventListener('click', function () {
-          fileInput.value = '';
-          fileInput.click();
+          triggerPickKeyFile();
         });
         fileInput.addEventListener('change', function (e) {
           if (e.target.files && e.target.files[0]) {
-            handleKeyFileSelected(e.target.files[0]);
+            handleKeyFileSelected(e.target.files[0], null);
           }
         });
 
-        // Base URL, Template Download & Memory Unload
+        // Instant Automatic TXT Flush on Screen Lock / App Background / Close
+        function flushAutoArchiveImmediately() {
+          syncActiveSessionSnapshot();
+          saveTxtArchiveNow();
+          if (activeFileHandle) writeDirectFileHandleNow();
+        }
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'hidden') {
+            flushAutoArchiveImmediately();
+          }
+        });
+        window.addEventListener('pagehide', flushAutoArchiveImmediately);
+        window.addEventListener('beforeunload', flushAutoArchiveImmediately);
+
+        // Single-TXT Export & iOS Auto-Export-on-Hangup Toggle
+        document.getElementById('exportFullKeyTxtBtn').addEventListener('click', function () {
+          exportOrWriteBackFullTxt();
+        });
+        document.getElementById('autoPromptOffBtn').addEventListener('click', function () {
+          state.iosAutoExportTxt = false;
+          updateTxtWriteModeBadge();
+          saveTxtArchiveNow();
+          showToast('已设为后台静默暂存（挂断不弹窗）');
+        });
+        document.getElementById('autoPromptOnBtn').addEventListener('click', function () {
+          state.iosAutoExportTxt = true;
+          updateTxtWriteModeBadge();
+          saveTxtArchiveNow();
+          showToast('已开启：每次结束对话自动弹出写回 apikey.txt');
+        });
+
+        // Selective Clear History ("清档" — strictly protects API Key, Preferences, and Cumulative Stats)
+        document.getElementById('clearHistoryBtn').addEventListener('click', function () {
+          const box = document.getElementById('clearConfirmBox');
+          box.classList.toggle('hidden');
+        });
+        document.getElementById('cancelClearBtn').addEventListener('click', function () {
+          document.getElementById('clearConfirmBox').classList.add('hidden');
+        });
+        document.getElementById('confirmClearOnlyBtn').addEventListener('click', function () {
+          executeSelectiveClearHistory();
+        });
+
+        document.getElementById('keySheetClearHistoryBtn').addEventListener('click', function () {
+          const box = document.getElementById('keySheetClearConfirmBox');
+          box.classList.toggle('hidden');
+        });
+        document.getElementById('keyCancelClearBtn').addEventListener('click', function () {
+          document.getElementById('keySheetClearConfirmBox').classList.add('hidden');
+        });
+        document.getElementById('keyConfirmClearBtn').addEventListener('click', function () {
+          executeSelectiveClearHistory();
+        });
+
+        // Base URL & Template Download
         document.getElementById('manualBaseUrl').addEventListener('change', function (e) {
           state.baseUrl = e.target.value.trim() || 'https://api.openai.com';
-          persistState();
+          markPrefsModified();
         });
 
         document.getElementById('downloadTxtTplBtn').addEventListener('click', function () {
-          downloadBlob('apikey.txt', 'OPENAI_API_KEY=sk-proj-在此处替换成你的OpenAI密钥\n', 'text/plain;charset=utf-8');
-          showToast('已下载 apikey.txt 模板');
+          const tpl = [
+            'OPENAI_API_KEY=sk-proj-在此处替换成你的OpenAI密钥',
+            '# 只需保留上面这一行即可！模型、音色、累计统计与练习记录缺失时会自动在手机本地创建，无需频繁更新此文件',
+            ''
+          ].join('\n');
+          downloadBlob('apikey.txt', tpl, 'text/plain;charset=utf-8');
+          showToast('已下载极简 apikey.txt 模板');
         });
-
-        function unloadRamKey() {
-          if (state.callState === 'live' || state.callState === 'connecting') {
-            stopSession();
-          }
-          state.apiKey = '';
-          state.profileName = '';
-          removeStore(KEY_STORAGE_KEY);
-          renderKeyStatusUI();
-          showToast('已从内存中卸载密钥');
-        }
-
-        document.getElementById('wipeKeyBtn').addEventListener('click', unloadRamKey);
-        document.getElementById('quickUnloadKeyBtn').addEventListener('click', unloadRamKey);
 
         // Voice & Engine controls
         document.getElementById('customTopicField').addEventListener('input', function (e) {
           state.customTopic = e.target.value;
-          persistState();
+          markPrefsModified();
         });
 
         document.getElementById('voiceModelSelect').addEventListener('change', function (e) {
           state.model = e.target.value;
-          persistState();
+          markPrefsModified();
           renderKeyStatusUI();
         });
 
         document.getElementById('voiceToneSelect').addEventListener('change', function (e) {
           state.voice = e.target.value;
-          persistState();
+          markPrefsModified();
         });
 
         document.getElementById('speedInput').addEventListener('input', function (e) {
           state.speed = parseFloat(e.target.value) || 1.0;
           document.getElementById('speedReadout').textContent = state.speed.toFixed(2) + 'x';
-          persistState();
+          markPrefsModified();
           if (state.callState === 'live') pushRealtimeSessionUpdate();
         });
 
         document.getElementById('vadInput').addEventListener('input', function (e) {
           state.vadMs = Number(e.target.value) || 800;
           document.getElementById('vadReadout').textContent = state.vadMs + ' ms';
-          persistState();
+          markPrefsModified();
           if (state.callState === 'live') pushRealtimeSessionUpdate();
         });
 
         document.getElementById('coachStyleSelect').addEventListener('change', function (e) {
           state.coachStyle = e.target.value;
-          persistState();
+          markPrefsModified();
           if (state.callState === 'live') pushRealtimeSessionUpdate();
         });
 
@@ -2412,7 +3289,14 @@
 
         document.getElementById('hangupBtn').addEventListener('click', function () {
           stopSession();
-          showToast('对话已结束');
+          if (activeFileHandle && hasValidRamKey()) {
+            writeDirectFileHandleNow();
+            showToast('对话已结束，已自动写回本地 apikey.txt');
+          } else if (state.iosAutoExportTxt && hasValidRamKey()) {
+            exportOrWriteBackFullTxt('对话已结束，请存储替换 apikey.txt');
+          } else {
+            showToast('对话已结束，TXT 存档已自动同步');
+          }
         });
 
         document.getElementById('muteToggleBtn').addEventListener('click', function () {
@@ -2441,15 +3325,21 @@
         });
 
         document.getElementById('exportTxtBtn').addEventListener('click', function () {
-          if (state.turns.length === 0) {
-            showToast('暂无可导出的对话记录', true);
+          const nonEmpty = state.sessions.filter(function (s) { return s.turns && s.turns.length > 0; });
+          if (nonEmpty.length === 0) {
+            showToast('暂无可导出的纯文本笔记', true);
             return;
           }
-          const out = state.turns.map(function (t) {
-            const tag = t.role === 'user' ? '[YOU]' : (t.role === 'tip' ? '[COACH]' : '[TUTOR]');
-            return tag + ' ' + t.text;
-          }).join('\n\n');
-          downloadBlob('speakflow-notes.txt', out, 'text/plain;charset=utf-8');
+          const blocks = nonEmpty.map(function (sess) {
+            const head = '=== ' + formatSessionTimestamp(sess.startedAt) + ' · ' + (sess.scenarioName || '口语练习') + ' (' + formatDurationShort(sess.durationSec) + ') ===';
+            const body = sess.turns.map(function (t) {
+              const tag = t.role === 'user' ? '[YOU]' : (t.role === 'tip' ? '[COACH]' : '[TUTOR]');
+              return tag + ' ' + t.text;
+            }).join('\n\n');
+            return head + '\n' + body;
+          });
+          downloadBlob('speakflow-notes.txt', blocks.join('\n\n\n'), 'text/plain;charset=utf-8');
+          showToast('已导出纯文本练习笔记（不含密钥）');
         });
 
         document.getElementById('silentTextForm').addEventListener('submit', function (e) {
@@ -2458,8 +3348,8 @@
           const txt = inp.value.trim();
           if (!txt) return;
           inp.value = '';
-          recordTurn(null, 'user', txt, false);
           if (state.callState === 'live') {
+            recordTurn(null, 'user', txt, false);
             sendDcEvent({
               type: 'conversation.item.create',
               item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: txt }] }
@@ -2467,6 +3357,7 @@
             sendDcEvent({ type: 'response.create' });
           } else {
             if (state.callState !== 'demo') startDemoPreview();
+            recordTurn(null, 'user', txt, false);
             const reply = 'Got it. Try speaking that phrase aloud with natural stress: "' + txt + '".';
             recordTurn(null, 'assistant', reply, false);
             speakLocalTts(reply);
@@ -2474,15 +3365,32 @@
         });
 
         // Budget Sheet
-        document.getElementById('simDailyRange').addEventListener('input', updateBudgetUI);
-        document.getElementById('simMiniRange').addEventListener('input', updateBudgetUI);
-        document.getElementById('clearStatsBtn').addEventListener('click', function () {
+        document.getElementById('syncOrgCostsBtn').addEventListener('click', function () {
+          syncOfficialOrgCosts(false);
+        });
+        document.getElementById('clearStatsBtn').addEventListener('click', function (e) {
+          const now = Date.now();
+          const btn = e.currentTarget;
+          if (now > statsResetConfirmUntil) {
+            statsResetConfirmUntil = now + 3500;
+            btn.textContent = '再点一次确认归零统计';
+            setTimeout(function () {
+              if (Date.now() >= statsResetConfirmUntil) {
+                btn.textContent = '归零本机累计记录';
+              }
+            }, 3600);
+            return;
+          }
+          statsResetConfirmUntil = 0;
+          btn.textContent = '归零本机累计记录';
           state.totalSec = 0;
           state.totalUsd = 0;
+          state.tokens = { audioIn: 0, cachedIn: 0, audioOut: 0, textAll: 0 };
           persistState();
           updateTelemetryText();
           updateBudgetUI();
-          showToast('本机练习统计已归零');
+          updateArchiveCountersUI();
+          showToast('本机累计真实 Token 统计已归零');
         });
       }
 
@@ -2491,10 +3399,12 @@
       syncControlsFromState();
       renderScenarioStrip();
       renderKeyStatusUI();
+      updateTxtWriteModeBadge();
       renderTranscriptTimeline();
       updateLiveCaptionDisplay();
       updateTelemetryText();
       updateBudgetUI();
+      updateArchiveCountersUI();
       syncStageStateUI();
       bindUIEvents();
       initThreeStage();
