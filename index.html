@@ -6,350 +6,1152 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SpeakFlow" />
-  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFSUlEQVR4nO3dvW5UVxSG4T3W1LQeUkBBIiUXYBdjSzjXEZwmtpsYJFzFUMSxhEhFGiqUKkquI2mSIhcASJgCS2GSq5gUJ4rwzHz7LOzN/jnrfXQajFneszj+9s8cw+jaL/8EYJVxmM9LjwGVGgfuDQjjUekRoFokB6S10gNAvcYjkgMCyQGJNQckdiuQSA5IrDkgsVuBRHJAIjkgkRyQ2K1AYlqBxLQCiWkFEsfnkEgOSKw5ILFbgURyQCI5IJEckNitQOKcAxLJAYk1ByR2K5BIDkisOSAxrUBiWoFEckAiOSCxIIXE8TkkkgMSaw5I7Fb+c35//d1f3viBf9iZ5AghLN0ZKz/iEGuOcH60+j44v79+44nr/BiPfN8db44mkd89P1q/+eTvbIOpzVqYB7dX/M7ovDmaFB9nqYtzjn5uW8Saw8Bri7g5DLy2iGmln9sWkRwGXlvEIRgkjs/7uW0RyQGJNYeB1xYNYbfy+psLB523vk984D2AFl1O88fnC3dG6O4V4x83Kv0aS11tJ8fZ8eo3R14fTz5+nCw/7C1aGE/CMRTRcHKoO6NzdmzID6PLjsc0hoqvVncrZw/631C1fE4q6mvlHENyAz/nSPLqeou8ehjNsAeTTx41Ob+0mhz1iN8Z9s+p0NDPOZK8unqK5NX2bqVXkldXT5HMSI6miuTFzdFUkbyYVloqkhnJ0VSRvEiOlopkRnI0VSSvcekBYNHLkwsnZp+eFDtdLXx8/uK7C4347NvUj2JkOT5PWGShISGElyeT5G0xKnl8vtyI5Y+4ol5+qbYUe8s+1ghLBaNWiuiGdKxtSXqtjULIf704jTbidNJbwaiVIvGGdCxtSXsVSI7nhkY8P+37RjFyVSR5cpjHBXfqfdinuY1GK0XsSA5IJIe7InYkB6SK31tJMjCKXAHTirsidkwrkJhW/BUxq/dhn3oesRlYETuSw18RM9YckNituCtiN84dVe+hniAeWBErksNdETvWHJDYrfgrYsY5h7sidiSHvyJmrDkgsVtxV8SOacVfETOmFUhMK+6K2JEckEgOd0XsSA5I7Fb8FTEr8FP2G/dmvcPauDdr5Qfk6ykyhJ+yD/OwcTd2f2zcnfUXMWqkSLwhHVNbkl7F1hyqHZY2DVL/N0x2a6N5KHVtHi6+4M3DmfHPGrVSRDWkY29L2qvwvyao2uHW5uHsz6fXFz5SajAV71aSqGePYC6y+XUt3zD1PuyTRD2P2LTYZ5KjqSJ5kRwtFcmM5GiqSF7cHE0VyYtppaUimZEcTRXJi7fsIdX7sE8SGR6xmR7M/nh2PfYZIUwPZi1OKyRHAtOD2Jlm/HdrVuy/1LjiNd3v7/h0v+89bqMrjKd/DBVfZf5LjSTXVvT+2NrveVwo+SM2y+OxjKHmq+3dytbe7PcfV8z3W3tJk9zcosRft7SGk6O7tpf+Prb3rN+vRsVfY6mr7eTobH/1gb9f22/R5bBbgTTwc44k3LaI5IA0hDXHB+e1RQN/VzYJty0iOQy8toibw8Bri5hW+rltEclh4LVFo9u7f5UeQ0m//fRR/BN2vnybZyQVavUt+1TXzm7s735n923xERa8OAST90f8vvFgtPOF62nlf7/+fGF++fyO9zsjcHMggt0KJM45IJEckNitQOJhH0gkBySSAxILUkhMK5CYViCRHJBYc0Di+BwSyQGJNQckdiuQSA5IJAckkgMSuxVInHNAIjkgseaAxG4FEtMKJKYVSEwrkEgOSCQHJJIDErsVSByfQyI5ILHmgMRuBRLJAYk1ByR2K5BIDkgkB6R/AepQarv2yysjAAAAAElFTkSuQmCC" />
-  <title>SpeakFlow 口语私教</title>
+  <meta name="theme-color" content="#060608" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAGcklEQVR4nO2dQXLbMAxFmU5XmTQ3SA6STc/ejQ+S3CDTA3TBqcZjGTIlAR8f0n/r1gTBR4BSbOnp+flXE+IeP7IDELxIDmEiOYSJ5BAmkkOYSA5hIjmEieQQJpJDmEgOYSI5hInkECaSQ5hIDmEiOYSJ5BAmkkOYSA5hIjmEieQQJpJDmEgOYSI5hInkECaSQ5j8zA4gjY+P3+P/+HL5ExcJLU8n+TnkKhVGOIMuR5ZjWYhVq+v4UYU4oBx3F9J9/TCj5HIcOearBVuqxKFDOYIcN2uTuDA8kbhQWA7mlWCObZySclRJfZU4LerJcZ3xEukuF/BEJTnqZrnVDL6GHBUze5daEykgx5RQ/mwOUmVG7H94q5LHVUxzcb+p7wtv5TikFjeQz5G0cpBnzQvyEsIox0nM6DD7QddWeo7OoMUNhBPnqhyECYLRZ01VP1gqx6layQJUeaCoHFQZyYXqCEIhR0dmdHjykC/Hmc8ZFiTnj+QzR64Zn59fI//s/f0tOpK7pG+bTDnwkx+0YRmkK7l+pMmBnLaLE3MwliT6kXPmgHXTz8+vIDOiP/yGlPNH5oE0dDfAVi56oHOdOaLrJGw3z4lrNCnNBS1H6CQTtbgmSBG8H9C2Eto4ScxowZEgDx8Jv7J3d3/bYry+viz/g+/vv5vCae1/SL4l5HL5Az6W4tpKUFVcZcZDISw2i+LeYpDNJf/2+R7GzXh9fdlsxp7/ztPsNgCqHBG+j+R9jxALrC0kvvUDVjwQlSOiUyaaseGTI+oH4PyBayuOpj/M9c4mMsLaIRz9gF3NhsvhLviIGb4jeo3lXj+iiweocnjJTmXGhhG9/NDVyi2EZmwYt9D1S6wcjudqWjM2jO7iB+DbYpUqxwK5ZvDE4EugHLCywbMq45GUKB4FKkcVMzpgP0IpIMcCbGZ0OKPaQJQcXj2Ff3vtYf/sQjtL4crBvEGZYxuHWo6FjcWf/cEImUtjiBzpv8Y5FXGdhbdyMG8pX2hnyivHAvw9pVMlTgtSOWg3UxCc8/WXI/rAUWs7YqINOnaQVg7BAKMcnDU2GsJZM8ohSCgmR60DR6dizJ1icggkznLo3mgWERcsdJWD8FwGg23udHIIHiSHMJEcwkRyCBPJIUwkhzCRHMKkmBx7ntOVRcWYO8XkEEgkhzCRHMKknhy1WnitaG+gkyPrzTcMsM3dWQ7M+6eqbEdknBFflqCrHIIHySFMqsrB31n4I3wIoxyD5zLm7G+Ije002jjlECT4y4F8YS5n8cBHFfS9btLKMV5j2fzYFg9hT2m0cqyCxw+eSFzglWPVZmJYFZ63OXkRIgfy2DGR60fi6HE/JOOtHG39lspaoT3j0paNRi7HBvB+MHS0IKLk8OosGzYWcrV2jrW/bIT+ODnhvbIA+pqFPvvgwAVjokBb2by94tbP5ZOZTxud2FeHIl/Gs4xLFXG0zcWM6AdeHLOtzNnZaM7QROaEv3SYp3jcEPou+2VKlI1Wq3K8v785+pFVDPiPGhOgA6nX3dJCmb2LV/yYu8/hcrjXvbp+uEce/ew13KWso+wV/XCMGfZHK4QcEYLX8iMiWsAjG6GvK/dVvoofvnEiH+ZZ4A7pAvx+8Ee4AE6OoC95MGffPTbwM4ATKkeEH2yKRIQE/vJUA8sRqjyPH6GRIB8dHn77fE50bUx8SHScFikPlU+Qo0GmClYktFpkvW4g82oltInCDiLRA+GPGhM5csA2QejKIQ/CKW8pyWkrHXy1dOk1yJNv7vtrMuVo2ZMfdCXrOij9zUbJcjSCFHDCkJb82+cpP48jh8GMxiDHhPzo8OSBQo5pi/DkJYspA+llozGcOa4hKadZsE2fonJMnPn8wWZGY6scHarSCoB2vlyVo3OqIwitGY1TjnYaP5jNaJxt5Rry9G2mxLxIK8fEIUtICTMaf+XoXJtBntBlak2khhydWpm9oWLwleTolMtyuYAn6snRZucP2oxXidOipBwd5tQzxzZOYTkmeFaCJxIXjiBHZ36tC1ubxKFDOY4cE3fviLivFmaUXA4ox8TyfbNVC+n4UYU4shzXuN9gPaoQ15xFjjmrdDmDCnPOK4d4CPsf3kQikkOYSA5hIjmEieQQJpJDmEgOYSI5hInkECaSQ5hIDmEiOYSJ5BAmkkOYSA5hIjmEieQQJpJDmEgOYSI5hInkECaSQ5hIDmEiOYTJP5CC3z7wwByKAAAAAElFTkSuQmCC" />
+  <title>SpeakFlow — Spatial Voice Coach</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
-      --safe-top: env(safe-area-inset-top, 20px);
-      --safe-bottom: env(safe-area-inset-bottom, 12px);
-      --bg: #0b1120;
-      --card: rgba(15, 23, 42, 0.85);
-      --border: rgba(148, 163, 184, 0.16);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #0ea5e9;
-      --accent2: #6366f1;
-      --green: #10b981;
-      --amber: #f59e0b;
-      --rose: #e11d48;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #060608;
+      --surface: rgba(18, 18, 22, 0.78);
+      --surface-solid: #111115;
+      --surface-elevated: rgba(255, 255, 255, 0.055);
+      --surface-hover: rgba(255, 255, 255, 0.095);
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text-primary: #f4f4f6;
+      --text-secondary: #a1a1aa;
+      --text-muted: #63636e;
+      --ink-dark: #09090b;
+      --dot-amber: #fbbf24;
+      --dot-green: #34d399;
+      --dot-rose: #fb7185;
+      --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-top: calc(var(--safe-top) + 8px);
-      padding-bottom: calc(74px + var(--safe-bottom));
-      min-height: 100vh;
-      overflow-x: hidden;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
     }
-    .container { max-width: 640px; margin: 0 auto; padding: 0 14px; }
-    .header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: linear-gradient(135deg, #38bdf8, #6366f1, #8b5cf6);
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px;
+
+    #webglStage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      touch-action: none;
+      cursor: grab;
     }
-    .title { font-size: 17px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 7px; }
-    .subtitle { font-size: 11px; color: var(--muted); margin: 2px 0 0 0; }
-    .badge {
-      font-size: 10px; padding: 2px 8px; border-radius: 999px; font-weight: 600;
-      border: 1px solid rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.14); color: #fcd34d;
+    #webglStage:active {
+      cursor: grabbing;
     }
-    .badge.ok { border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
-    .card {
-      background: var(--card);
+
+    /* Subtle radial studio vignette */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 46%, rgba(6, 6, 8, 0) 32%, rgba(6, 6, 8, 0.72) 100%);
+    }
+
+    /* Foreground Spatial HUD */
+    .hud {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: calc(var(--safe-top) + 14px) 18px calc(var(--safe-bottom) + 18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .interactive {
+      pointer-events: auto;
+    }
+
+    /* Minimal Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .wordmark {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .wordmark-mark {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f4f4f6;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+    .wordmark-mark.live {
+      background: var(--dot-green);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.75);
+    }
+
+    .telemetry {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ghost-pill {
+      appearance: none;
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 15px;
+      background: rgba(18, 18, 22, 0.56);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      color: var(--text-secondary);
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .ghost-pill:hover {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .ghost-pill:active {
+      transform: scale(0.96);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--dot-amber);
+      flex-shrink: 0;
+    }
+    .status-dot.ready {
+      background: var(--dot-green);
+    }
+
+    /* Scenario Strip */
+    .scenario-bar-wrap {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scenario-track {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(18, 18, 22, 0.55);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .scenario-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scenario-pill {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.22s ease;
+    }
+    .scenario-pill:hover {
+      color: var(--text-secondary);
+    }
+    .scenario-pill.active {
+      background: rgba(255, 255, 255, 0.11);
+      color: var(--text-primary);
+    }
+
+    .custom-topic-bar {
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .minimal-input {
+      width: 100%;
+      background: rgba(14, 14, 18, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 13px;
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s ease;
+      user-select: text;
+    }
+    .minimal-input::placeholder {
+      color: var(--text-muted);
+    }
+    .minimal-input:focus {
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    /* Centerpiece Spacer (leaves clear view of 3D sculpture) */
+    .stage-spacer {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 14px;
+      text-align: center;
+    }
+
+    .state-caption {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      transition: color 0.25s ease;
+    }
+
+    .live-subtitle-wrap {
+      max-width: 500px;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 10px;
+    }
+
+    .live-subtitle {
+      font-size: 15px;
+      line-height: 1.55;
+      font-weight: 400;
+      color: rgba(244, 244, 246, 0.92);
+      letter-spacing: -0.01em;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+      cursor: pointer;
+    }
+    .live-subtitle.blurred {
+      filter: blur(6px);
+    }
+    .live-subtitle.muted-hint {
+      font-size: 13.5px;
+      color: #a1a1aa;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Lower Control Architecture */
+    .bottom-cluster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Pre-call Key File Selector Bar */
+    .key-quick-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 6px 5px 12px;
+      border-radius: 999px;
+      background: rgba(18, 18, 22, 0.72);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      font-size: 12px;
+      color: var(--text-secondary);
+      max-width: 100%;
+    }
+
+    .mini-action-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+    .mini-action-btn:hover {
+      background: var(--surface-hover);
+    }
+    .mini-action-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* In-call Micro Coaching Strip */
+    .coach-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .micro-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(18, 18, 22, 0.64);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--text-secondary);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .micro-chip:hover {
+      color: var(--text-primary);
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+    .micro-chip:active {
+      transform: scale(0.96);
+    }
+    .micro-chip.warn {
+      border-color: rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+    }
+
+    /* Primary Tactile Dock */
+    .dock {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .icon-circle {
+      appearance: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(18, 18, 22, 0.68);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .icon-circle:hover {
+      color: var(--text-primary);
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+    .icon-circle:active {
+      transform: scale(0.94);
+    }
+    .icon-circle.active-state {
+      background: rgba(244, 244, 246, 0.14);
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .primary-pill {
+      appearance: none;
+      height: 48px;
+      padding: 0 28px;
+      border-radius: 999px;
+      border: none;
+      background: #f4f4f6;
+      color: var(--ink-dark);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s var(--ease-spring), background 0.2s ease, opacity 0.2s ease;
+    }
+    .primary-pill:hover {
+      background: #ffffff;
+    }
+    .primary-pill:active {
+      transform: scale(0.96);
+    }
+
+    .end-pill {
+      appearance: none;
+      height: 48px;
+      padding: 0 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 113, 133, 0.34);
+      background: rgba(225, 29, 72, 0.16);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      color: #fecdd3;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .end-pill:hover {
+      background: rgba(225, 29, 72, 0.28);
+    }
+    .end-pill:active {
+      transform: scale(0.96);
+    }
+
+    /* Slide-up Minimalist Bottom Sheets */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 540px;
+      max-height: 84dvh;
+      background: rgba(15, 15, 19, 0.94);
+      backdrop-filter: blur(32px) saturate(140%);
+      -webkit-backdrop-filter: blur(32px) saturate(140%);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 26px 26px 0 0;
+      padding: 12px 20px calc(var(--safe-bottom) + 22px);
+      overflow-y: auto;
+      transform: translateY(100%);
+      transition: transform 0.36s var(--ease-spring);
+      user-select: text;
+    }
+    .sheet-backdrop.open .sheet-panel {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .close-btn {
+      appearance: none;
+      border: none;
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .close-btn:hover {
+      color: var(--text-primary);
+      background: var(--surface-hover);
+    }
+
+    .section-block {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
       margin-bottom: 12px;
     }
-    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .label-xs { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0 4px 0; scrollbar-width: none; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      border: 1px solid var(--border); background: #0f172a; color: #cbd5e1;
-      padding: 7px 13px; border-radius: 14px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+      font-weight: 500;
     }
-    .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    .field-full { grid-column: span 2; }
-    select, input[type="text"], input[type="password"], input[type="url"] {
-      width: 100%; background: #090e1a; color: #f8fafc; border: 1px solid rgba(148,163,184,0.24);
-      border-radius: 12px; padding: 9px 11px; font-size: 12px; outline: none;
+
+    .file-drop-btn {
+      appearance: none;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
-    select:focus, input:focus { border-color: var(--accent); }
-    input[type="range"] { width: 100%; accent-color: #38bdf8; }
-    .stage { text-align: center; display: flex; flex-direction: column; align-items: center; }
-    .pill-mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
-      padding: 4px 8px; border-radius: 8px; background: #1e293b; color: #e2e8f0;
+    .file-drop-btn:hover {
+      border-color: rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.06);
     }
-    .pill-cost { background: rgba(16,185,129,0.14); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.28); }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; margin-top: 8px; }
-    .btn {
-      border: none; border-radius: 15px; padding: 12px 20px; font-size: 13px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+
+    .profile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
     }
-    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #4f46e5); color: #fff; flex: 1; min-width: 160px; }
-    .btn-secondary { background: #1e293b; color: #e2e8f0; border: 1px solid rgba(148,163,184,0.2); }
-    .btn-danger { background: var(--rose); color: #fff; flex: 1; min-width: 140px; }
-    .nudge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .nudge-btn {
-      background: #090e1a; color: #e2e8f0; border: 1px solid var(--border);
-      border-radius: 12px; padding: 9px 6px; font-size: 11px; font-weight: 600; cursor: pointer;
+
+    .profile-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-secondary);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.18s ease;
     }
-    .transcript-box {
-      max-height: 250px; min-height: 130px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px;
-      margin: 10px 0; padding-right: 2px;
+    .profile-item.selected {
+      border-color: rgba(255, 255, 255, 0.36);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
     }
-    .msg-user { align-self: flex-end; background: #0284c7; color: #fff; padding: 9px 13px; border-radius: 16px 16px 3px 16px; max-width: 85%; font-size: 13px; line-height: 1.45; }
-    .msg-ai { align-self: flex-start; background: #1e293b; color: #f1f5f9; border: 1px solid var(--border); padding: 9px 13px; border-radius: 16px 16px 16px 3px; max-width: 85%; font-size: 13px; line-height: 1.45; }
-    .msg-ai.blurred { filter: blur(5px); }
-    .msg-tip { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); color: #a7f3d0; padding: 9px 12px; border-radius: 13px; font-size: 12px; line-height: 1.45; }
-    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
-    .stat-box { background: #090e1a; border: 1px solid var(--border); border-radius: 14px; padding: 11px; }
-    .stat-val { font-size: 17px; font-weight: 800; margin-top: 4px; }
-    .tabbar {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
-      background: rgba(11, 17, 32, 0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border);
-      padding-bottom: var(--safe-bottom);
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 11px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
     }
-    .tabbar-inner { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); padding: 7px 8px 4px; }
-    .tab-btn {
-      background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; cursor: pointer;
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
     }
-    .tab-btn.active { color: #38bdf8; }
-    .hidden { display: none !important; }
-    .toast {
-      position: fixed; top: calc(var(--safe-top) + 8px); left: 16px; right: 16px; z-index: 99;
-      max-width: 440px; margin: 0 auto; padding: 11px 14px; border-radius: 14px;
-      background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #e0f2fe; font-size: 12px; font-weight: 600; box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+    .seg-btn.active {
+      background: rgba(255, 255, 255, 0.11);
+      color: var(--text-primary);
     }
-    .toast.err { background: rgba(69, 10, 10, 0.96); border-color: rgba(244, 63, 94, 0.5); color: #fecdd3; }
-    .banner-warn {
-      width: 100%; background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.35);
-      color: #fde68a; border-radius: 12px; padding: 8px 11px; font-size: 11px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;
+
+    .minimal-select {
+      width: 100%;
+      background: rgba(8, 8, 11, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #f4f4f6;
+      cursor: pointer;
+    }
+
+    .btn-row-2 {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .sheet-btn {
+      appearance: none;
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .sheet-btn:hover {
+      background: var(--surface-hover);
+    }
+    .sheet-btn.solid {
+      background: #f4f4f6;
+      color: var(--ink-dark);
+      border-color: #f4f4f6;
+      font-weight: 600;
+    }
+    .sheet-btn.danger {
+      color: #fda4af;
+      border-color: rgba(251, 113, 133, 0.25);
+      background: rgba(225, 29, 72, 0.09);
+    }
+
+    /* Transcript Timeline inside Sheet */
+    .timeline-list {
+      max-height: 46dvh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 4px 2px 12px;
+    }
+
+    .turn-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .turn-role {
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .turn-text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+    .turn-item.user .turn-text {
+      color: #d4d4d8;
+    }
+    .turn-item.tip {
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border-left: 2px solid #e4e4e7;
+    }
+
+    /* Metric Grid */
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .metric-cell {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+    }
+    .metric-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 4px;
+      color: var(--text-primary);
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .meter-fill {
+      height: 100%;
+      background: #f4f4f6;
+      transition: width 0.25s ease;
+    }
+
+    /* Toast */
+    .toast-pill {
+      position: fixed;
+      top: calc(var(--safe-top) + 58px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 80;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(20, 20, 25, 0.92);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: 90vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast-pill.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast-pill.error {
+      border-color: rgba(251, 113, 133, 0.45);
+      color: #fecdd3;
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
   <audio id="remoteAudio" autoplay playsinline class="hidden"></audio>
-  <div id="toastEl" class="toast hidden"></div>
+  <input id="localKeyFilePicker" type="file" accept=".txt,text/plain,.env,.conf,.json" class="hidden" />
 
-  <div class="container">
-    <header class="header">
-      <div class="brand">
-        <div class="logo">SF</div>
-        <div>
-          <h1 class="title">
-            <span>SpeakFlow 口语私教</span>
-            <span id="connBadge" class="badge">待填密钥</span>
-          </h1>
-          <p class="subtitle">OpenAI Realtime 实时口语陪练 · Pro $100 额度专属</p>
+  <!-- Three.js Fullscreen Spatial Canvas -->
+  <div id="webglStage"></div>
+  <div class="vignette"></div>
+
+  <!-- Minimal Toast -->
+  <div id="toastBanner" class="toast-pill"></div>
+
+  <!-- Spatial Foreground Interface -->
+  <div class="hud">
+    <!-- Top Architectural Bar -->
+    <div>
+      <header class="topbar interactive">
+        <div class="brand-cluster">
+          <div class="wordmark">
+            <span id="brandDot" class="wordmark-mark"></span>
+            <span>SpeakFlow</span>
+          </div>
+          <span id="telemetryReadout" class="telemetry">00:00 · $0.000</span>
+        </div>
+
+        <div class="top-actions">
+          <button id="openTranscriptBtn" type="button" class="ghost-pill" title="对话记录与输入框">
+            <span>字幕</span>
+            <span id="turnCountLabel" style="color:var(--text-muted)">0</span>
+          </button>
+          <button id="openBudgetBtn" type="button" class="ghost-pill" title="Pro $100 月度额度">
+            <span id="topRemainLabel">$100</span>
+          </button>
+          <button id="openKeySheetBtn" type="button" class="ghost-pill" title="加载本地密钥文件或管理 API Key">
+            <span id="keyStatusDot" class="status-dot"></span>
+            <span id="keyStatusText">密钥</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Subtle Scenario Strip -->
+      <div class="scenario-bar-wrap interactive">
+        <div id="scenarioTrack" class="scenario-track"></div>
+        <div id="customScenarioBox" class="custom-topic-bar hidden">
+          <input id="customTopicField" type="text" class="minimal-input" placeholder="输入你想模拟的英文语境（如：硅谷产品面试、伦敦咖啡店点单）..." />
         </div>
       </div>
-    </header>
+    </div>
 
-    <!-- TAB 1: PRACTICE -->
-    <section id="tab-practice">
-      <div class="card">
-        <div class="row-between">
-          <span class="label-xs">口语陪练场景</span>
-          <span id="scenarioTag" class="label-xs" style="color:#38bdf8">日常流利闲聊</span>
-        </div>
-        <div id="scenarioChips" class="chips"></div>
-        <div id="customWrap" class="hidden" style="margin-top:6px">
-          <input id="customInput" type="text" placeholder="输入自定义角色与话题，例如：伦敦酒店前台办理入住..." />
-        </div>
-
-        <div class="grid-3">
-          <div>
-            <div class="label-xs" style="margin-bottom:4px">模型选择</div>
-            <select id="modelSelect">
-              <option value="gpt-realtime-2.1-mini">2.1 Mini (~$0.02/分)</option>
-              <option value="gpt-realtime-2.1">2.1 旗舰 (~$0.07/分)</option>
-            </select>
-          </div>
-          <div>
-            <div class="label-xs" style="margin-bottom:4px">外教音色</div>
-            <select id="voiceSelect">
-              <option value="marin">Marin (自然美音女声)</option>
-              <option value="coral">Coral (亲切温暖女声)</option>
-              <option value="sage">Sage (知性学术风)</option>
-              <option value="verse">Verse (活力男声)</option>
-              <option value="ash">Ash (商务男声)</option>
-              <option value="ballad">Ballad (英伦柔和)</option>
-              <option value="alloy">Alloy (均衡清晰)</option>
-            </select>
-          </div>
-          <div class="field-full">
-            <div class="row-between label-xs">
-              <span>外教语速</span>
-              <span id="speedLabel" style="color:#38bdf8">1.00x</span>
-            </div>
-            <input id="speedSlider" type="range" min="0.80" max="1.20" step="0.05" value="1.00" />
-          </div>
+    <!-- Center 3D Sculpture Clearance + Floating Editorial Caption -->
+    <div class="stage-spacer">
+      <div id="stateLabel" class="state-caption">IDLE · DRAG SPHERE TO ORBIT</div>
+      <div class="live-subtitle-wrap interactive">
+        <div id="liveCaptionText" class="live-subtitle muted-hint" title="点击展开完整对话记录">
+          使用前请先选择本地 apikey.txt（内容格式：OPENAI_API_KEY=xxx）
         </div>
       </div>
+    </div>
 
-      <div class="card stage">
-        <div class="row-between" style="width:100%;margin-bottom:8px">
-          <span id="statusLabel" class="label-xs" style="color:#cbd5e1">待机中 · 点击开始实时通话</span>
-          <div style="display:flex;gap:6px">
-            <span id="timerPill" class="pill-mono">00:00</span>
-            <span id="costPill" class="pill-mono pill-cost">$0.000</span>
-          </div>
-        </div>
-
-        <div id="refreshWarn" class="banner-warn hidden">
-          <span>单轮已满 8 分钟，重开新轮可保持缓存低单价</span>
-          <button id="refreshBtn" type="button" class="nudge-btn" style="padding:4px 9px">换新一轮</button>
-        </div>
-
-        <canvas id="orbCanvas" width="170" height="170" style="width:146px;height:146px;margin:4px 0"></canvas>
-
-        <div class="btn-row">
-          <button id="startBtn" type="button" class="btn btn-primary">开始实时口语通话</button>
-          <button id="demoBtn" type="button" class="btn btn-secondary">本地演示</button>
-          <button id="muteBtn" type="button" class="btn btn-secondary hidden">静音</button>
-          <button id="stopBtn" type="button" class="btn btn-danger hidden">结束通话</button>
-        </div>
-
-        <div class="nudge-grid">
-          <button id="btnCorrect" type="button" class="nudge-btn">纠错上一句</button>
-          <button id="btnHint" type="button" class="nudge-btn">给我接话提示</button>
-          <button id="btnNext" type="button" class="nudge-btn">换个新问题</button>
-        </div>
+    <!-- Bottom Control Architecture -->
+    <div class="bottom-cluster interactive">
+      <!-- Pre-call Local apikey.txt Status Bar -->
+      <div id="preCallKeyBar" class="key-quick-bar">
+        <span id="activeProfileSummary">未读取 apikey.txt</span>
+        <button id="quickPickFileBtn" type="button" class="mini-action-btn">读取 apikey.txt</button>
+        <button id="quickUnloadKeyBtn" type="button" class="mini-action-btn hidden">卸载</button>
       </div>
 
-      <div class="card">
-        <div class="row-between">
-          <span style="font-size:13px;font-weight:700">实时字幕与纠错记录</span>
-          <button id="blurBtn" type="button" class="nudge-btn" style="padding:5px 10px">盲听：关</button>
-        </div>
-        <div id="transcriptList" class="transcript-box"></div>
-        <form id="chatForm" style="display:flex;gap:7px">
-          <input id="chatInput" type="text" placeholder="也可直接打字向外教提问..." />
-          <button type="submit" class="btn btn-secondary" style="padding:9px 14px;font-size:12px">发送</button>
-        </form>
+      <!-- In-call Micro Coaching Strip -->
+      <div id="inCallAssistBar" class="coach-strip hidden">
+        <button id="assistCorrectBtn" type="button" class="micro-chip">纠错上句</button>
+        <button id="assistHintBtn" type="button" class="micro-chip">接话提示</button>
+        <button id="assistTopicBtn" type="button" class="micro-chip">换个问题</button>
+        <button id="assistRefreshBtn" type="button" class="micro-chip warn hidden">满8分钟 · 刷新缓存</button>
       </div>
-    </section>
 
-    <!-- TAB 2: BUDGET -->
-    <section id="tab-budget" class="hidden">
-      <div class="card">
-        <div class="row-between">
-          <div>
-            <div style="font-size:15px;font-weight:700">Pro 每月 $100 额度看板</div>
-            <div class="subtitle">本机累计统计（到期不滚存）</div>
-          </div>
-          <button id="resetStatsBtn" type="button" class="nudge-btn" style="padding:6px 11px">清零统计</button>
-        </div>
+      <!-- Main Tactile Dock -->
+      <div class="dock">
+        <button id="openVoiceSheetBtn" type="button" class="icon-circle" title="模型与音色调校" aria-label="语音参数">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+        </button>
 
-        <div class="stat-grid">
-          <div class="stat-box">
-            <div class="label-xs">本机已练</div>
-            <div id="stMins" class="stat-val">0.0 分</div>
-          </div>
-          <div class="stat-box">
-            <div class="label-xs">预估已用</div>
-            <div id="stUsd" class="stat-val" style="color:#6ee7b7">$0.00</div>
-          </div>
-          <div class="stat-box">
-            <div class="label-xs">$100 剩余</div>
-            <div id="stRem" class="stat-val" style="color:#38bdf8">$100.00</div>
-          </div>
-        </div>
+        <button id="primaryStartBtn" type="button" class="primary-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+          </svg>
+          <span id="primaryStartLabel">选择 apikey.txt</span>
+        </button>
 
-        <div style="margin-top:14px">
-          <div class="row-between label-xs" style="margin-bottom:4px">
-            <span>计划每天口语练习时长</span>
-            <span id="planMinsLbl" style="color:#38bdf8">30 分钟 / 天</span>
-          </div>
-          <input id="planMins" type="range" min="5" max="150" step="5" value="30" />
+        <button id="muteToggleBtn" type="button" class="icon-circle hidden" title="静音麦克风" aria-label="静音">
+          <svg id="micIconSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          </svg>
+        </button>
 
-          <div class="row-between label-xs" style="margin:10px 0 4px">
-            <span>使用 2.1 Mini 比例（其余用 2.1 旗舰）</span>
-            <span id="planMiniLbl" style="color:#a5b4fc">70% Mini</span>
-          </div>
-          <input id="planMini" type="range" min="0" max="100" step="10" value="70" />
+        <button id="hangupBtn" type="button" class="end-pill hidden">
+          <span>结束</span>
+        </button>
 
-          <div class="stat-box" style="margin-top:10px">
-            <div class="row-between" style="font-size:12px">
-              <span>预计月度总花费：<strong id="planCost">$31.50</strong> / $100</span>
-              <span id="planHours" class="label-xs">月总计 15.0 小时</span>
-            </div>
-          </div>
-        </div>
+        <button id="previewDemoBtn" type="button" class="icon-circle" title="免密钥声学演示" aria-label="声学演示">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </button>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- TAB 3: SETTINGS -->
-    <section id="tab-settings" class="hidden">
-      <div class="card" style="display:flex;flex-direction:column;gap:12px">
-        <div>
-          <div style="font-size:15px;font-weight:700">本机密钥与连接设置</div>
-          <div class="subtitle">密钥仅保存在你这部 iPhone 本地沙盒内，绝不外传</div>
+  <!-- ==================== SHEET 1: LOCAL APIKEY.TXT LOADER ==================== -->
+  <div id="keySheet" class="sheet-backdrop" data-sheet="keySheet">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">读取本地 apikey.txt</h2>
+        <button type="button" class="close-btn" data-close-sheet="keySheet" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="section-block">
+        <div class="field-label">
+          <span>当前会话密钥状态</span>
+          <span id="sheetKeyBadge" style="color:var(--text-muted)">未读取（每次使用前选取）</span>
         </div>
 
-        <div>
-          <div class="label-xs" style="margin-bottom:5px">OpenAI API Key (必填，支持 Pro 赠送额度组织的 sk-... 密钥)</div>
-          <input id="apiKeyInput" type="password" placeholder="sk-proj-..." autocomplete="off" />
+        <button id="sheetPickFileBtn" type="button" class="file-drop-btn">
+          <span>从 iPhone「文件」选择 apikey.txt</span>
+          <span style="color:var(--text-secondary);font-size:12px">选择文件 →</span>
+        </button>
+
+        <div style="margin-top:12px;padding:11px 13px;border-radius:11px;background:rgba(0,0,0,0.45);border:1px solid var(--border);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#d4d4d8;line-height:1.6">
+          OPENAI_API_KEY=sk-proj-xxxxxxxxxxxx
         </div>
 
-        <div>
-          <div class="label-xs" style="margin-bottom:5px">API 接口 Base URL（默认官方地址；如有国内中转地址可替换）</div>
-          <input id="baseUrlInput" type="url" value="https://api.openai.com" placeholder="https://api.openai.com" />
-        </div>
+        <p style="font-size:11px;color:var(--text-muted);margin:9px 0 0;line-height:1.55">
+          密钥仅在本次运行内存中临时读取，<strong>不写入浏览器缓存、不上传任何服务器</strong>，划掉或刷新页面即刻销毁。可选在第二行附加 <code style="color:var(--text-secondary)">OPENAI_BASE_URL=https://...</code>。
+        </p>
+      </div>
 
-        <div>
-          <div class="row-between label-xs" style="margin-bottom:4px">
-            <span>句末停顿等待时间（防抢话）</span>
-            <span id="vadLbl" style="color:#38bdf8">800 ms</span>
-          </div>
-          <input id="vadSlider" type="range" min="400" max="1500" step="100" value="800" />
+      <div class="section-block">
+        <div class="field-label">
+          <span>接口地址（默认官方，也可在 txt 中配置）</span>
         </div>
+        <input id="manualBaseUrl" type="url" class="minimal-input" placeholder="https://api.openai.com" value="https://api.openai.com" />
+      </div>
 
+      <div class="btn-row-2">
+        <button id="downloadTxtTplBtn" type="button" class="sheet-btn">下载 apikey.txt 模板</button>
+        <button id="wipeKeyBtn" type="button" class="sheet-btn danger">从内存卸载密钥</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET 2: VOICE & ENGINE TUNING ==================== -->
+  <div id="voiceSheet" class="sheet-backdrop" data-sheet="voiceSheet">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">语音引擎与外教调校</h2>
+        <button type="button" class="close-btn" data-close-sheet="voiceSheet" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="section-block" style="display:flex;flex-direction:column;gap:13px">
         <div>
-          <div class="label-xs" style="margin-bottom:5px">外教纠错风格</div>
-          <select id="styleSelect">
-            <option value="gentle">自然顺畅为主（顺带提示地道表达）</option>
-            <option value="strict">严格逐句教练（先纠错发音/语法再继续）</option>
-            <option value="immersion">纯母语沉浸（仅在我点击纠错时点评）</option>
+          <div class="field-label"><span>OpenAI Realtime 模型</span></div>
+          <select id="voiceModelSelect" class="minimal-select">
+            <option value="gpt-realtime-2.1-mini">gpt-realtime-2.1-mini（约 $0.02/分 · 日常高频首选）</option>
+            <option value="gpt-realtime-2.1">gpt-realtime-2.1（约 $0.07/分 · 旗舰语调与深度纠音）</option>
           </select>
         </div>
 
-        <button id="saveCfgBtn" type="button" class="btn btn-primary" style="width:100%">保存设置</button>
+        <div>
+          <div class="field-label"><span>外教声线</span></div>
+          <select id="voiceToneSelect" class="minimal-select">
+            <option value="marin">Marin · 自然美音女声</option>
+            <option value="coral">Coral · 温和亲切女声</option>
+            <option value="sage">Sage · 沉稳学术风</option>
+            <option value="verse">Verse · 明快美音男声</option>
+            <option value="ash">Ash · 干练商务男声</option>
+            <option value="ballad">Ballad · 柔和英伦腔</option>
+            <option value="alloy">Alloy · 清晰中性声线</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="field-label">
+            <span>外教语速</span>
+            <span id="speedReadout" style="color:var(--text-primary)">1.00x</span>
+          </div>
+          <input id="speedInput" type="range" min="0.80" max="1.20" step="0.05" value="1.00" />
+        </div>
+
+        <div>
+          <div class="field-label">
+            <span>句末思考停顿容忍度（防抢话）</span>
+            <span id="vadReadout" style="color:var(--text-primary)">800 ms</span>
+          </div>
+          <input id="vadInput" type="range" min="400" max="1500" step="100" value="800" />
+        </div>
+
+        <div>
+          <div class="field-label"><span>纠错介入方式</span></div>
+          <select id="coachStyleSelect" class="minimal-select">
+            <option value="gentle">自然互动优先 · 顺带融入地道母语表达</option>
+            <option value="strict">严格私教模式 · 每轮先用一句话指出语法或发音问题</option>
+            <option value="immersion">纯母语沉浸 · 不主动打断纠错，仅按键时点评</option>
+          </select>
+        </div>
       </div>
-    </section>
+
+      <button type="button" class="sheet-btn solid" data-close-sheet="voiceSheet" style="width:100%">完成</button>
+    </div>
   </div>
 
-  <nav class="tabbar">
-    <div class="tabbar-inner">
-      <button type="button" data-tab="practice" class="tab-btn active">
-        <span>🎙️</span><span>口语对练</span>
-      </button>
-      <button type="button" data-tab="budget" class="tab-btn">
-        <span>💰</span><span>$100额度</span>
-      </button>
-      <button type="button" data-tab="settings" class="tab-btn">
-        <span>⚙️</span><span>密钥设置</span>
-      </button>
+  <!-- ==================== SHEET 3: TRANSCRIPT & SILENT PROMPT ==================== -->
+  <div id="transcriptSheet" class="sheet-backdrop" data-sheet="transcriptSheet">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">对话记录与盲听笔记</h2>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button id="blindToggleBtn" type="button" class="mini-action-btn">盲听模糊：关</button>
+          <button id="exportTxtBtn" type="button" class="mini-action-btn">导出 .txt</button>
+          <button type="button" class="close-btn" data-close-sheet="transcriptSheet" aria-label="关闭">✕</button>
+        </div>
+      </div>
+
+      <div id="timelineContainer" class="timeline-list"></div>
+
+      <form id="silentTextForm" style="display:flex;gap:8px;margin-top:8px">
+        <input id="silentTextInput" type="text" class="minimal-input" placeholder="不便开口时可输入英文或中文指令发送给外教..." />
+        <button type="submit" class="sheet-btn solid" style="flex:0 0 auto;padding:0 18px">发送</button>
+      </form>
     </div>
-  </nav>
+  </div>
+
+  <!-- ==================== SHEET 4: $100 PRO CREDIT METER ==================== -->
+  <div id="budgetSheet" class="sheet-backdrop" data-sheet="budgetSheet">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Pro 每月 $100 额度看板</h2>
+        <button type="button" class="close-btn" data-close-sheet="budgetSheet" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="metric-row">
+        <div class="metric-cell">
+          <div style="font-size:11px;color:var(--text-muted)">本机累计</div>
+          <div id="metricMins" class="metric-val">0.0m</div>
+        </div>
+        <div class="metric-cell">
+          <div style="font-size:11px;color:var(--text-muted)">预估消耗</div>
+          <div id="metricUsed" class="metric-val">$0.00</div>
+        </div>
+        <div class="metric-cell">
+          <div style="font-size:11px;color:var(--text-muted)">月度剩余</div>
+          <div id="metricLeft" class="metric-val">$100.0</div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="field-label">
+          <span>每日练习时长推演</span>
+          <span id="simDailyLabel" style="color:var(--text-primary)">30 分钟 / 天</span>
+        </div>
+        <input id="simDailyRange" type="range" min="5" max="150" step="5" value="30" />
+
+        <div class="field-label" style="margin-top:12px">
+          <span>2.1 Mini 使用占比（其余使用 2.1 旗舰）</span>
+          <span id="simMiniLabel" style="color:var(--text-primary)">70% Mini</span>
+        </div>
+        <input id="simMiniRange" type="range" min="0" max="100" step="10" value="70" />
+
+        <div style="margin-top:14px">
+          <div class="field-label" style="margin-bottom:4px">
+            <span>30 天预计账单消耗</span>
+            <span id="simCostReadout" style="color:var(--text-primary);font-family:ui-monospace,monospace">$31.50 / $100.00</span>
+          </div>
+          <div class="meter-track">
+            <div id="simMeterFill" class="meter-fill" style="width:31.5%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row-2">
+        <button id="clearStatsBtn" type="button" class="sheet-btn">归零本机统计</button>
+        <button type="button" class="sheet-btn solid" data-close-sheet="budgetSheet">关闭</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
-      const CFG_KEY = 'speakflow_native_cfg_v1';
-      const ST_KEY = 'speakflow_native_stats_v1';
+      const PREF_STORAGE_KEY = 'speakflow_spatial_prefs_v2';
+      const KEY_STORAGE_KEY = 'speakflow_spatial_key_v2';
+      const STAT_STORAGE_KEY = 'speakflow_spatial_stats_v2';
 
       const SCENARIOS = [
-        { id: 'daily', name: '日常流利闲聊', greeting: "Hey! Awesome to chat with you today. How has your day been going so far?", prompt: 'You are a friendly native English tutor helping with everyday fluency and idioms. Keep replies concise (2-3 sentences) and end with a question.' },
-        { id: 'ielts', name: '雅思口语模考', greeting: "Good afternoon. Let's start your simulated IELTS Speaking test. Could you tell me about your hometown?", prompt: 'You are an IELTS Speaking examiner conducting realistic Part 1-3 practice. Ask one clear question at a time.' },
-        { id: 'interview', name: '外企求职面试', greeting: "Thanks for joining today! Could you briefly introduce yourself and tell me about a challenging project you led?", prompt: 'You are a hiring manager at an international company asking behavioral STAR interview questions.' },
-        { id: 'business', name: '商务职场沟通', greeting: "Morning! Let's do a quick project sync—what are our key priorities and any risks for this week?", prompt: 'You are an international colleague in a business meeting practicing concise updates and negotiation.' },
-        { id: 'custom', name: '自由定制话题', greeting: "Ready for your custom roleplay! Go ahead and start the conversation whenever you're ready.", prompt: 'Roleplay the custom English scenario specified by the user concisely and naturally.' }
+        {
+          id: 'daily',
+          name: '日常闲聊',
+          greeting: "Hey, good to hear your voice. How's your day unfolding so far?",
+          prompt: 'You are a warm, articulate native English friend helping the user practice natural conversational rhythm and everyday idioms. Keep turns crisp (2 sentences) and ask engaging follow-up questions.'
+        },
+        {
+          id: 'ielts',
+          name: '雅思模考',
+          greeting: "Good afternoon. Let's begin our IELTS Speaking session. Tell me about the city or town you currently live in.",
+          prompt: 'You are an official IELTS Speaking examiner conducting realistic Part 1 to Part 3 speaking practice. Ask one focused question per turn and evaluate lexical precision and fluency.'
+        },
+        {
+          id: 'interview',
+          name: '外企面试',
+          greeting: "Welcome, thanks for making time today. Could you walk me through a challenging problem you solved recently?",
+          prompt: 'You are a global hiring lead conducting a behavioral and domain interview in English. Probe concisely for clear STAR-structured answers.'
+        },
+        {
+          id: 'business',
+          name: '商务会议',
+          greeting: "Morning. Let's align quickly on priorities—what's our current status and where do you need support?",
+          prompt: 'You are an executive colleague in a cross-border meeting practicing concise updates, negotiation, and diplomatic pushback.'
+        },
+        {
+          id: 'custom',
+          name: '自由话题',
+          greeting: "Ready whenever you are. Kick off the scene or tell me who you'd like me to play.",
+          prompt: 'Roleplay the exact English speaking scenario defined by the user concisely and naturally.'
+        }
       ];
 
-      const RATES = {
+      const MODEL_PRICING = {
         'gpt-realtime-2.1-mini': { cached: 0.02, uncached: 0.025 },
         'gpt-realtime-2.1': { cached: 0.07, uncached: 0.18 }
       };
@@ -361,249 +1163,736 @@
         voice: 'marin',
         speed: 1.0,
         vadMs: 800,
-        style: 'gentle',
+        coachStyle: 'gentle',
+        // Key & Profile Management (RAM-only by default to prevent accidental exposure)
+        persistPolicy: 'ram', // 'ram' | 'local'
+        profiles: [],
+        activeProfileId: '',
+        profileName: 'Pro $100 主力',
         apiKey: '',
         baseUrl: 'https://api.openai.com',
-        blind: false,
-        mode: 'idle',
+        pendingAutoStart: false,
+        // Session state
+        callState: 'idle', // 'idle' | 'connecting' | 'live' | 'demo'
+        whoSpeaking: 'none', // 'none' | 'user' | 'ai'
         muted: false,
-        sec: 0,
-        cost: 0,
+        blindMode: false,
+        sessionSec: 0,
+        sessionUsd: 0,
         totalSec: 0,
         totalUsd: 0,
-        msgs: []
+        turns: []
       };
 
-      let pc = null, dc = null, stream = null, timerId = null, toastTimer = null, aiStreamId = null;
-      const pendingNativeReqs = {};
+      let pc = null;
+      let dc = null;
+      let micStream = null;
+      let audioCtx = null;
+      let micAnalyser = null;
+      let aiAnalyser = null;
+      let timerHandle = null;
+      let toastHandle = null;
+      let activeAiStreamId = null;
 
-      window.__resolveNativeHttp = function (id, status, b64, hasErr) {
-        const cb = pendingNativeReqs[id];
-        if (!cb) return;
-        delete pendingNativeReqs[id];
-        let decoded = '';
-        try {
-          const bin = atob(b64 || '');
-          const bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          decoded = new TextDecoder('utf-8').decode(bytes);
-        } catch (e) {}
-        if (hasErr || status < 200 || status >= 300) {
-          cb.reject(new Error('HTTP ' + status + ': ' + (decoded.slice(0, 140) || '网络请求失败，请检查网络或密钥')));
-        } else {
-          cb.resolve(decoded);
-        }
-      };
-
-      function nativeOrWebMultipartCall(url, apiKey, sdpText, sessionObj) {
-        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nativeHttp) {
-          return new Promise(function (resolve, reject) {
-            const reqId = 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-            pendingNativeReqs[reqId] = { resolve: resolve, reject: reject };
-            window.webkit.messageHandlers.nativeHttp.postMessage({
-              id: reqId,
-              url: url,
-              method: 'POST',
-              headers: { Authorization: 'Bearer ' + apiKey },
-              isMultipart: true,
-              sdp: sdpText,
-              session: JSON.stringify(sessionObj)
-            });
-          });
-        }
-        const fd = new FormData();
-        fd.set('sdp', sdpText);
-        fd.set('session', JSON.stringify(sessionObj));
-        return fetch(url, {
-          method: 'POST',
-          headers: { Authorization: 'Bearer ' + apiKey },
-          body: fd
-        }).then(async function (r) {
-          const t = await r.text();
-          if (!r.ok) throw new Error('HTTP ' + r.status + ': ' + t.slice(0, 140));
-          return t;
-        });
+      // Safe localStorage wrappers
+      function readStore(k) {
+        try { return window.localStorage.getItem(k); } catch (e) { return null; }
+      }
+      function writeStore(k, v) {
+        try { window.localStorage.setItem(k, v); } catch (e) {}
+      }
+      function removeStore(k) {
+        try { window.localStorage.removeItem(k); } catch (e) {}
       }
 
-      function toast(msg, isErr) {
-        const el = document.getElementById('toastEl');
+      function showToast(msg, isError) {
+        const el = document.getElementById('toastBanner');
+        if (!el) return;
         el.textContent = msg;
-        el.className = isErr ? 'toast err' : 'toast';
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 3200);
+        el.className = isError ? 'toast-pill error visible' : 'toast-pill visible';
+        if (toastHandle) clearTimeout(toastHandle);
+        toastHandle = setTimeout(function () {
+          el.classList.remove('visible');
+        }, 3000);
       }
 
-      function loadLocal() {
-        try {
-          const c = JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
-          if (c.scenarioId) state.scenarioId = c.scenarioId;
-          if (c.customTopic) state.customTopic = c.customTopic;
-          if (c.model && RATES[c.model]) state.model = c.model;
-          if (c.voice) state.voice = c.voice;
-          if (c.speed) state.speed = Number(c.speed) || 1.0;
-          if (c.vadMs) state.vadMs = Number(c.vadMs) || 800;
-          if (c.style) state.style = c.style;
-          if (c.apiKey) state.apiKey = c.apiKey;
-          if (c.baseUrl) state.baseUrl = c.baseUrl;
-
-          const st = JSON.parse(localStorage.getItem(ST_KEY) || '{}');
-          state.totalSec = Number(st.totalSec) || 0;
-          state.totalUsd = Number(st.totalUsd) || 0;
-        } catch (e) {}
+      function openSheet(id) {
+        document.querySelectorAll('.sheet-backdrop').forEach(function (el) {
+          if (el.id === id) el.classList.add('open');
+          else el.classList.remove('open');
+        });
+        if (id === 'budgetSheet') updateBudgetUI();
       }
 
-      function saveLocal() {
-        try {
-          localStorage.setItem(CFG_KEY, JSON.stringify({
-            scenarioId: state.scenarioId,
-            customTopic: state.customTopic,
-            model: state.model,
-            voice: state.voice,
-            speed: state.speed,
-            vadMs: state.vadMs,
-            style: state.style,
-            apiKey: state.apiKey,
-            baseUrl: state.baseUrl
-          }));
-          localStorage.setItem(ST_KEY, JSON.stringify({
-            totalSec: state.totalSec,
-            totalUsd: state.totalUsd
-          }));
-        } catch (e) {}
+      function closeSheet(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
       }
 
-      function buildInstructions() {
+      // ==================== THREE.JS SPATIAL ACOUSTIC ENGINE ====================
+      const visualEngine = {
+        tapImpulse: 0,
+        smoothLow: 0,
+        smoothHigh: 0
+      };
+
+      function initThreeStage() {
+        const container = document.getElementById('webglStage');
+        if (!container) return;
+
+        if (!window.THREE) {
+          // Minimal fallback canvas if CDN blocked
+          const fb = document.createElement('canvas');
+          fb.style.width = '100%';
+          fb.style.height = '100%';
+          container.appendChild(fb);
+          return;
+        }
+
+        const THREE = window.THREE;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, window.innerWidth < 520 ? 6.1 : 5.45);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        container.innerHTML = '';
+        container.appendChild(renderer.domElement);
+
+        const rootGroup = new THREE.Group();
+        rootGroup.position.y = 0.28;
+        scene.add(rootGroup);
+
+        // 1. Custom GLSL Liquid-Mercury / Frosted-Pearl Acoustic Sphere
+        const sphereGeo = new THREE.SphereGeometry(1.08, 96, 96);
+        const sphereUniforms = {
+          uTime: { value: 0 },
+          uBass: { value: 0 },
+          uTreble: { value: 0 },
+          uImpulse: { value: 0 },
+          uCoreColor: { value: new THREE.Color(0x0b0c10) },
+          uRimColor: { value: new THREE.Color(0xd4d4d8) },
+          uAccentColor: { value: new THREE.Color(0xf4f4f6) }
+        };
+
+        const vertexShader = [
+          'uniform float uTime;',
+          'uniform float uBass;',
+          'uniform float uTreble;',
+          'uniform float uImpulse;',
+          'varying vec3 vNormal;',
+          'varying vec3 vViewPos;',
+          'varying float vDisp;',
+          '',
+          '// Compact 3D Simplex Noise',
+          'vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x, 289.0);}',
+          'vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}',
+          'float snoise(vec3 v){',
+          '  const vec2 C = vec2(1.0/6.0, 1.0/3.0);',
+          '  const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);',
+          '  vec3 i  = floor(v + dot(v, C.yyy));',
+          '  vec3 x0 = v - i + dot(i, C.xxx);',
+          '  vec3 g = step(x0.yzx, x0.xyz);',
+          '  vec3 l = 1.0 - g;',
+          '  vec3 i1 = min(g.xyz, l.zxy);',
+          '  vec3 i2 = max(g.xyz, l.zxy);',
+          '  vec3 x1 = x0 - i1 + C.xxx;',
+          '  vec3 x2 = x0 - i2 + C.yyy;',
+          '  vec3 x3 = x0 - D.yyy;',
+          '  i = mod(i, 289.0);',
+          '  vec4 p = permute(permute(permute(',
+          '             i.z + vec4(0.0, i1.z, i2.z, 1.0))',
+          '           + i.y + vec4(0.0, i1.y, i2.y, 1.0))',
+          '           + i.x + vec4(0.0, i1.x, i2.x, 1.0));',
+          '  float n_ = 1.0/7.0;',
+          '  vec3 ns = n_ * D.wyz - D.xzx;',
+          '  vec4 j = p - 49.0 * floor(p * ns.z * ns.z);',
+          '  vec4 x_ = floor(j * ns.z);',
+          '  vec4 y_ = floor(j - 7.0 * x_);',
+          '  vec4 x = x_ * ns.x + ns.yyyy;',
+          '  vec4 y = y_ * ns.x + ns.yyyy;',
+          '  vec4 h = 1.0 - abs(x) - abs(y);',
+          '  vec4 b0 = vec4(x.xy, y.xy);',
+          '  vec4 b1 = vec4(x.zw, y.zw);',
+          '  vec4 s0 = floor(b0)*2.0 + 1.0;',
+          '  vec4 s1 = floor(b1)*2.0 + 1.0;',
+          '  vec4 sh = -step(h, vec4(0.0));',
+          '  vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy;',
+          '  vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;',
+          '  vec3 p0 = vec3(a0.xy,h.x);',
+          '  vec3 p1 = vec3(a0.zw,h.y);',
+          '  vec3 p2 = vec3(a1.xy,h.z);',
+          '  vec3 p3 = vec3(a1.zw,h.w);',
+          '  vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3)));',
+          '  p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;',
+          '  vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);',
+          '  m = m * m;',
+          '  return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));',
+          '}',
+          '',
+          'void main() {',
+          '  float macro = snoise(normal * 1.45 + vec3(uTime * 0.36));',
+          '  float micro = snoise(normal * 3.6 - vec3(uTime * 0.85));',
+          '  float ripple = sin(position.y * 9.0 - uTime * 5.5) * uImpulse * 0.11;',
+          '  float disp = macro * (0.045 + uBass * 0.28) + micro * (0.015 + uTreble * 0.14) + ripple;',
+          '  vDisp = disp;',
+          '  vec3 displaced = position + normal * disp;',
+          '  vec4 mvPos = modelViewMatrix * vec4(displaced, 1.0);',
+          '  vNormal = normalize(normalMatrix * normal);',
+          '  vViewPos = -mvPos.xyz;',
+          '  gl_Position = projectionMatrix * mvPos;',
+          '}'
+        ].join('\n');
+
+        const fragmentShader = [
+          'uniform vec3 uCoreColor;',
+          'uniform vec3 uRimColor;',
+          'uniform vec3 uAccentColor;',
+          'uniform float uBass;',
+          'varying vec3 vNormal;',
+          'varying vec3 vViewPos;',
+          'varying float vDisp;',
+          '',
+          'void main() {',
+          '  vec3 n = normalize(vNormal);',
+          '  vec3 v = normalize(vViewPos);',
+          '  float fresnel = pow(1.0 - max(dot(n, v), 0.0), 2.45);',
+          '  vec3 keyLight = normalize(vec3(0.45, 0.8, 0.65));',
+          '  float diff = max(dot(n, keyLight), 0.0);',
+          '  vec3 halfVec = normalize(keyLight + v);',
+          '  float spec = pow(max(dot(n, halfVec), 0.0), 42.0);',
+          '',
+          '  vec3 col = mix(uCoreColor, uRimColor, fresnel * 0.92);',
+          '  col += uAccentColor * (diff * 0.12 + vDisp * 0.85);',
+          '  col += uAccentColor * spec * (0.38 + uBass * 0.45);',
+          '  gl_FragColor = vec4(col, 0.96);',
+          '}'
+        ].join('\n');
+
+        const sphereMat = new THREE.ShaderMaterial({
+          uniforms: sphereUniforms,
+          vertexShader: vertexShader,
+          fragmentShader: fragmentShader,
+          transparent: true
+        });
+        const coreSphere = new THREE.Mesh(sphereGeo, sphereMat);
+        rootGroup.add(coreSphere);
+
+        // 2. Architectural Wireframe Geodesic Shell
+        const cageGeo = new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.42, 2));
+        const cageMat = new THREE.LineBasicMaterial({
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0.055
+        });
+        const geodesicCage = new THREE.LineSegments(cageGeo, cageMat);
+        rootGroup.add(geodesicCage);
+
+        // 3. Precision 3D Acoustic Oscilloscope Ring
+        const ringSegments = 180;
+        const ringPositions = new Float32Array(ringSegments * 3);
+        const ringGeo = new THREE.BufferGeometry();
+        ringGeo.setAttribute('position', new THREE.BufferAttribute(ringPositions, 3));
+        const ringMat = new THREE.LineBasicMaterial({
+          color: 0xe4e4e7,
+          transparent: true,
+          opacity: 0.28
+        });
+        const waveRing = new THREE.LineLoop(ringGeo, ringMat);
+        waveRing.rotation.x = 1.18;
+        waveRing.rotation.y = 0.22;
+        rootGroup.add(waveRing);
+
+        // 4. 1,500 Fine Orbital Dust Particles
+        const pCount = 1500;
+        const pPos = new Float32Array(pCount * 3);
+        const pSeeds = new Float32Array(pCount);
+        for (let i = 0; i < pCount; i++) {
+          const r = 1.55 + Math.pow(Math.random(), 1.4) * 2.1;
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(2 * Math.random() - 1);
+          // Flatten slightly toward equatorial plane for refined spatial poise
+          pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+          pPos[i * 3 + 1] = r * Math.cos(phi) * 0.62;
+          pPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+          pSeeds[i] = Math.random() * 6.28;
+        }
+        const particleGeo = new THREE.BufferGeometry();
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        particleGeo.setAttribute('aSeed', new THREE.BufferAttribute(pSeeds, 1));
+
+        const particleMat = new THREE.ShaderMaterial({
+          uniforms: {
+            uTime: { value: 0 },
+            uEnergy: { value: 0 },
+            uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) }
+          },
+          vertexShader: [
+            'attribute float aSeed;',
+            'uniform float uTime;',
+            'uniform float uEnergy;',
+            'uniform float uPixelRatio;',
+            'varying float vAlpha;',
+            'void main() {',
+            '  vec3 pos = position;',
+            '  pos.y += sin(uTime * 0.7 + aSeed) * (0.04 + uEnergy * 0.12);',
+            '  vec4 mv = modelViewMatrix * vec4(pos, 1.0);',
+            '  gl_PointSize = (2.2 + sin(aSeed + uTime) * 0.7 + uEnergy * 2.0) * uPixelRatio * (3.2 / max(-mv.z, 1.0));',
+            '  vAlpha = smoothstep(4.2, 1.4, length(pos)) * (0.34 + uEnergy * 0.42);',
+            '  gl_Position = projectionMatrix * mv;',
+            '}'
+          ].join('\n'),
+          fragmentShader: [
+            'varying float vAlpha;',
+            'void main() {',
+            '  float d = length(gl_PointCoord - vec2(0.5));',
+            '  if (d > 0.5) discard;',
+            '  float soft = smoothstep(0.5, 0.08, d);',
+            '  gl_FragColor = vec4(vec3(0.93, 0.94, 0.96), soft * vAlpha);',
+            '}'
+          ].join('\n'),
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        });
+        const dustPoints = new THREE.Points(particleGeo, particleMat);
+        rootGroup.add(dustPoints);
+
+        // Pointer / Touch 3D Orbit Inertia
+        let isDragging = false;
+        let lastX = 0;
+        let lastY = 0;
+        let velX = 0;
+        let velY = 0;
+        let downX = 0;
+        let downY = 0;
+
+        container.addEventListener('pointerdown', function (e) {
+          isDragging = true;
+          lastX = downX = e.clientX;
+          lastY = downY = e.clientY;
+        });
+        window.addEventListener('pointermove', function (e) {
+          if (!isDragging) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          velY += dx * 0.0009;
+          velX += dy * 0.0007;
+        });
+        window.addEventListener('pointerup', function (e) {
+          if (!isDragging) return;
+          isDragging = false;
+          if (Math.hypot(e.clientX - downX, e.clientY - downY) < 8) {
+            visualEngine.tapImpulse = 1.0;
+          }
+        });
+
+        window.addEventListener('resize', function () {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.position.z = window.innerWidth < 520 ? 6.1 : 5.45;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const fftBuf = new Uint8Array(64);
+        const targetRim = new THREE.Color(0xd4d4d8);
+        const targetAccent = new THREE.Color(0xf4f4f6);
+        const clock = new THREE.Clock();
+
+        function renderLoop() {
+          requestAnimationFrame(renderLoop);
+          const t = clock.getElapsedTime();
+
+          // Extract real Web Audio FFT bands
+          let rawLow = 0.03;
+          let rawHigh = 0.02;
+
+          if (state.callState === 'live') {
+            let lowSum = 0, highSum = 0, sources = 0;
+            if (aiAnalyser) {
+              aiAnalyser.getByteFrequencyData(fftBuf);
+              for (let i = 1; i < 10; i++) lowSum += fftBuf[i];
+              for (let i = 10; i < 30; i++) highSum += fftBuf[i];
+              sources++;
+            }
+            if (micAnalyser && !state.muted) {
+              micAnalyser.getByteFrequencyData(fftBuf);
+              for (let i = 1; i < 10; i++) lowSum += fftBuf[i];
+              for (let i = 10; i < 30; i++) highSum += fftBuf[i];
+              sources++;
+            }
+            if (sources > 0) {
+              rawLow = Math.min(1.0, (lowSum / (sources * 9 * 255)) * 2.2);
+              rawHigh = Math.min(1.0, (highSum / (sources * 20 * 255)) * 2.5);
+            } else {
+              rawLow = 0.14 + Math.sin(t * 2.2) * 0.05;
+            }
+          } else if (state.callState === 'demo') {
+            rawLow = 0.28 + Math.abs(Math.sin(t * 3.1)) * 0.34;
+            rawHigh = 0.18 + Math.abs(Math.cos(t * 5.4)) * 0.24;
+          } else if (state.callState === 'connecting') {
+            rawLow = 0.20 + Math.sin(t * 4.8) * 0.12;
+            rawHigh = 0.14;
+          }
+
+          visualEngine.smoothLow += (rawLow - visualEngine.smoothLow) * 0.12;
+          visualEngine.smoothHigh += (rawHigh - visualEngine.smoothHigh) * 0.14;
+          visualEngine.tapImpulse *= 0.92;
+
+          // Subtle monochrome + restrained temperature shifts per vocal state
+          if (state.callState === 'connecting') {
+            targetRim.setHex(0xfde68a);
+            targetAccent.setHex(0xfef3c7);
+          } else if (state.callState === 'live' && state.whoSpeaking === 'user') {
+            targetRim.setHex(0xbae6fd);
+            targetAccent.setHex(0xf0f9ff);
+          } else if (state.callState === 'live' || state.callState === 'demo') {
+            targetRim.setHex(0xe4e4e7);
+            targetAccent.setHex(0xffffff);
+          } else {
+            targetRim.setHex(0xa1a1aa);
+            targetAccent.setHex(0xe4e4e7);
+          }
+
+          sphereUniforms.uRimColor.value.lerp(targetRim, 0.06);
+          sphereUniforms.uAccentColor.value.lerp(targetAccent, 0.06);
+          sphereUniforms.uTime.value = t;
+          sphereUniforms.uBass.value = visualEngine.smoothLow;
+          sphereUniforms.uTreble.value = visualEngine.smoothHigh;
+          sphereUniforms.uImpulse.value = visualEngine.tapImpulse;
+
+          // Update 3D Oscilloscope Ring geometry
+          const posAttr = ringGeo.attributes.position;
+          const baseRadius = 1.68 + visualEngine.smoothLow * 0.16;
+          for (let i = 0; i < ringSegments; i++) {
+            const ang = (i / ringSegments) * Math.PI * 2;
+            const wave = Math.sin(ang * 6 + t * 3.2) * (0.012 + visualEngine.smoothLow * 0.09) +
+                         Math.cos(ang * 12 - t * 4.6) * (visualEngine.smoothHigh * 0.05);
+            const rr = baseRadius + wave;
+            posAttr.setXYZ(i, Math.cos(ang) * rr, Math.sin(ang) * rr, wave * 0.9);
+          }
+          posAttr.needsUpdate = true;
+          ringMat.opacity = 0.18 + visualEngine.smoothLow * 0.42;
+
+          // Geodesic shell & dust rotation
+          const scalePulse = 1 + visualEngine.smoothLow * 0.06;
+          geodesicCage.scale.set(scalePulse, scalePulse, scalePulse);
+          geodesicCage.rotation.y = -t * 0.07;
+          geodesicCage.rotation.z = t * 0.04;
+          cageMat.opacity = 0.04 + visualEngine.smoothHigh * 0.11;
+
+          particleMat.uniforms.uTime.value = t;
+          particleMat.uniforms.uEnergy.value = visualEngine.smoothLow;
+          dustPoints.rotation.y = t * (0.035 + visualEngine.smoothLow * 0.08);
+
+          // Apply finger/mouse orbit inertia
+          rootGroup.rotation.y += 0.002 + velY;
+          rootGroup.rotation.x += velX;
+          rootGroup.rotation.x = Math.max(-0.65, Math.min(0.65, rootGroup.rotation.x));
+          velX *= 0.93;
+          velY *= 0.93;
+
+          renderer.render(scene, camera);
+        }
+
+        renderLoop();
+      }
+
+      // ==================== LOCAL APIKEY.TXT PARSER (PURE RAM, ZERO PERSISTENCE) ====================
+      function stripQuotes(val) {
+        return String(val || '').trim().replace(/^['"“”‘’]+|['"“”‘’]+$/g, '').trim();
+      }
+
+      function parseApiKeyTxt(rawText, fileName) {
+        const clean = String(rawText || '').replace(/^﻿/, '').trim();
+        if (!clean) throw new Error('apikey.txt 文件内容为空');
+
+        let extractedKey = '';
+        let extractedBaseUrl = '';
+        let extractedModel = '';
+        let extractedVoice = '';
+
+        // Also tolerate JSON just in case, but prioritize OPENAI_API_KEY=xxx lines
+        if (clean[0] === '{') {
+          try {
+            const obj = JSON.parse(clean);
+            const first = Array.isArray(obj.profiles) ? obj.profiles[0] : obj;
+            if (first) {
+              extractedKey = stripQuotes(first.OPENAI_API_KEY || first.apiKey || first.key || '');
+              extractedBaseUrl = stripQuotes(first.OPENAI_BASE_URL || first.baseUrl || '');
+            }
+          } catch (e) {}
+        }
+
+        if (!extractedKey) {
+          const lines = clean.split(/\r?\n/);
+          for (let i = 0; i < lines.length; i++) {
+            const line = lines[i].trim();
+            if (!line || line[0] === '#' || line.indexOf('//') === 0) continue;
+
+            const kv = line.match(/^(?:export\s+)?([A-Za-z0-9_]+)\s*[=＝:]\s*(.+)$/);
+            if (kv) {
+              const kName = kv[1].toUpperCase();
+              // Strip inline trailing comment if unquoted
+              const rawVal = kv[2].replace(/\s+#.*$/, '');
+              const val = stripQuotes(rawVal);
+              if (kName === 'OPENAI_API_KEY' || kName === 'API_KEY' || kName === 'KEY') {
+                extractedKey = val;
+              } else if (kName === 'OPENAI_BASE_URL' || kName === 'BASE_URL') {
+                extractedBaseUrl = val;
+              } else if (kName === 'OPENAI_MODEL' || kName === 'MODEL') {
+                extractedModel = val;
+              } else if (kName === 'OPENAI_VOICE' || kName === 'VOICE') {
+                extractedVoice = val;
+              }
+            } else if (!extractedKey && /^sk-[A-Za-z0-9_-]{12,}$/.test(stripQuotes(line))) {
+              extractedKey = stripQuotes(line);
+            }
+          }
+        }
+
+        if (!extractedKey) {
+          throw new Error('未识别到 OPENAI_API_KEY=xxx 格式，请检查文件内容');
+        }
+        if (extractedKey === 'xxx' || extractedKey.indexOf('在此处') !== -1 || extractedKey.length < 10) {
+          throw new Error('请把 apikey.txt 里的 xxx 替换为你真实的 OpenAI 密钥');
+        }
+
+        return {
+          fileName: fileName || 'apikey.txt',
+          apiKey: extractedKey,
+          baseUrl: extractedBaseUrl,
+          model: extractedModel,
+          voice: extractedVoice
+        };
+      }
+
+      function handleKeyFileSelected(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const parsed = parseApiKeyTxt(String(ev.target.result || ''), file.name);
+            state.apiKey = parsed.apiKey;
+            state.profileName = parsed.fileName;
+            if (parsed.baseUrl) state.baseUrl = parsed.baseUrl;
+            if (parsed.model && MODEL_PRICING[parsed.model]) state.model = parsed.model;
+            if (parsed.voice) state.voice = parsed.voice;
+
+            visualEngine.tapImpulse = 0.9;
+            syncControlsFromState();
+            renderKeyStatusUI();
+            closeSheet('keySheet');
+
+            const masked = state.apiKey.slice(0, 6) + '••••' + state.apiKey.slice(-4);
+            showToast('已读取 ' + parsed.fileName + ' (' + masked + ') · 点击开始对话');
+          } catch (err) {
+            showToast(err.message || '读取 apikey.txt 失败', true);
+          }
+        };
+        reader.onerror = function () {
+          showToast('读取本地文件失败', true);
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+
+      function downloadBlob(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      }
+
+      // ==================== PERSISTENCE (PREFS & STATS ONLY — NEVER STORES API KEY) ====================
+      function loadSavedData() {
+        // Proactively purge any legacy stored key from browser storage
+        removeStore(KEY_STORAGE_KEY);
+
+        const rawPref = readStore(PREF_STORAGE_KEY);
+        if (rawPref) {
+          try {
+            const p = JSON.parse(rawPref);
+            if (p.scenarioId) state.scenarioId = p.scenarioId;
+            if (p.customTopic) state.customTopic = p.customTopic;
+            if (p.model && MODEL_PRICING[p.model]) state.model = p.model;
+            if (p.voice) state.voice = p.voice;
+            if (p.speed) state.speed = Number(p.speed) || 1.0;
+            if (p.vadMs) state.vadMs = Number(p.vadMs) || 800;
+            if (p.coachStyle) state.coachStyle = p.coachStyle;
+            if (p.baseUrl) state.baseUrl = p.baseUrl;
+          } catch (e) {}
+        }
+
+        const rawStat = readStore(STAT_STORAGE_KEY);
+        if (rawStat) {
+          try {
+            const s = JSON.parse(rawStat);
+            state.totalSec = Number(s.totalSec) || 0;
+            state.totalUsd = Number(s.totalUsd) || 0;
+          } catch (e) {}
+        }
+      }
+
+      function persistState() {
+        writeStore(PREF_STORAGE_KEY, JSON.stringify({
+          scenarioId: state.scenarioId,
+          customTopic: state.customTopic,
+          model: state.model,
+          voice: state.voice,
+          speed: state.speed,
+          vadMs: state.vadMs,
+          coachStyle: state.coachStyle,
+          baseUrl: state.baseUrl
+        }));
+
+        writeStore(STAT_STORAGE_KEY, JSON.stringify({
+          totalSec: state.totalSec,
+          totalUsd: state.totalUsd
+        }));
+      }
+
+      function syncControlsFromState() {
+        document.getElementById('customTopicField').value = state.customTopic;
+        document.getElementById('manualBaseUrl').value = state.baseUrl;
+
+        document.getElementById('voiceModelSelect').value = state.model;
+        document.getElementById('voiceToneSelect').value = state.voice;
+        document.getElementById('speedInput').value = state.speed.toFixed(2);
+        document.getElementById('speedReadout').textContent = state.speed.toFixed(2) + 'x';
+        document.getElementById('vadInput').value = String(state.vadMs);
+        document.getElementById('vadReadout').textContent = state.vadMs + ' ms';
+        document.getElementById('coachStyleSelect').value = state.coachStyle;
+      }
+
+      function hasValidRamKey() {
+        const k = state.apiKey.trim();
+        return k.length >= 10 && k !== 'xxx' && k.indexOf('在此处') === -1;
+      }
+
+      function renderKeyStatusUI() {
+        const ready = hasValidRamKey();
+        const dot = document.getElementById('keyStatusDot');
+        const txt = document.getElementById('keyStatusText');
+        const summary = document.getElementById('activeProfileSummary');
+        const pickBtn = document.getElementById('quickPickFileBtn');
+        const unloadBtn = document.getElementById('quickUnloadKeyBtn');
+        const startLbl = document.getElementById('primaryStartLabel');
+        const sheetBadge = document.getElementById('sheetKeyBadge');
+
+        if (ready) {
+          const masked = state.apiKey.slice(0, 5) + '•••' + state.apiKey.slice(-4);
+          dot.className = 'status-dot ready';
+          txt.textContent = '已就绪';
+          summary.textContent = (state.profileName || 'apikey.txt') + ' · ' + masked;
+          pickBtn.textContent = '重选文件';
+          unloadBtn.classList.remove('hidden');
+          startLbl.textContent = '开始对话';
+          sheetBadge.textContent = '内存已就绪 (' + masked + ')';
+          sheetBadge.style.color = 'var(--dot-green)';
+        } else {
+          dot.className = 'status-dot';
+          txt.textContent = '读密钥';
+          summary.textContent = '未读取 apikey.txt';
+          pickBtn.textContent = '读取 apikey.txt';
+          unloadBtn.classList.add('hidden');
+          startLbl.textContent = '选择 apikey.txt';
+          sheetBadge.textContent = '未读取（每次使用前选取）';
+          sheetBadge.style.color = 'var(--text-muted)';
+        }
+      }
+
+      function renderScenarioStrip() {
+        const track = document.getElementById('scenarioTrack');
+        const customBox = document.getElementById('customScenarioBox');
+        track.innerHTML = '';
+
+        SCENARIOS.forEach(function (sc) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = sc.id === state.scenarioId ? 'scenario-pill active' : 'scenario-pill';
+          btn.textContent = sc.name;
+          btn.addEventListener('click', function () {
+            state.scenarioId = sc.id;
+            persistState();
+            renderScenarioStrip();
+            if (state.callState === 'idle' && state.turns.length === 0) {
+              updateLiveCaptionDisplay();
+            }
+            if (state.callState === 'live') {
+              pushRealtimeSessionUpdate();
+              showToast('已切换语境：' + sc.name);
+            }
+          });
+          track.appendChild(btn);
+        });
+
+        if (state.scenarioId === 'custom') customBox.classList.remove('hidden');
+        else customBox.classList.add('hidden');
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ==================== WEBRTC REALTIME VOICE ENGINE ====================
+      function buildCoachInstructions() {
         const sc = SCENARIOS.find(function (s) { return s.id === state.scenarioId; }) || SCENARIOS[0];
-        let rule = 'Keep conversation flowing first and gently offer idiomatic alternatives when you hear unnatural phrasing.';
-        if (state.style === 'strict') rule = 'Before continuing each turn, briefly correct 1 grammar or pronunciation issue from my last sentence and give a native phrasing.';
-        if (state.style === 'immersion') rule = 'Do not interrupt for corrections unless explicitly asked.';
-        const extra = (state.scenarioId === 'custom' && state.customTopic.trim()) ? (' Custom topic: ' + state.customTopic.trim() + '.') : '';
-        return sc.prompt + extra + ' ' + rule + ' Speak clear English.';
+        let rule = 'Keep the dialogue flowing naturally; gently model idiomatic native phrasing if you notice awkward expressions.';
+        if (state.coachStyle === 'strict') {
+          rule = 'Before answering on each turn, concisely pinpoint 1 grammar, word choice, or pronunciation improvement from my previous sentence in 1 short sentence, then continue the conversation.';
+        } else if (state.coachStyle === 'immersion') {
+          rule = 'Stay strictly in natural conversation without interrupting for corrections unless asked.';
+        }
+        const custom = (state.scenarioId === 'custom' && state.customTopic.trim())
+          ? (' Custom scenario: "' + state.customTopic.trim() + '".')
+          : '';
+        return sc.prompt + custom + ' ' + rule + ' Speak clear, natural English.';
       }
 
-      function renderChips() {
-        const box = document.getElementById('scenarioChips');
-        box.innerHTML = '';
-        SCENARIOS.forEach(function (s) {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = s.id === state.scenarioId ? 'chip active' : 'chip';
-          b.textContent = s.name;
-          if (s.id === state.scenarioId) document.getElementById('scenarioTag').textContent = s.name;
-          b.addEventListener('click', function () {
-            state.scenarioId = s.id;
-            saveLocal();
-            renderChips();
-            renderMsgs();
-            if (state.mode === 'live') pushSessionUpdate();
-          });
-          box.appendChild(b);
-        });
-        document.getElementById('customWrap').className = state.scenarioId === 'custom' ? '' : 'hidden';
-      }
-
-      function renderMsgs() {
-        const box = document.getElementById('transcriptList');
-        if (state.msgs.length === 0) {
-          const sc = SCENARIOS.find(function (s) { return s.id === state.scenarioId; }) || SCENARIOS[0];
-          box.innerHTML = '<div class="msg-ai" style="max-width:100%">开场参考："' + sc.greeting + '"</div>';
+      async function startRealtimeSession() {
+        if (!hasValidRamKey()) {
+          const picker = document.getElementById('localKeyFilePicker');
+          picker.value = '';
+          picker.click();
           return;
         }
-        box.innerHTML = '';
-        state.msgs.forEach(function (m) {
-          const d = document.createElement('div');
-          if (m.role === 'tip') d.className = 'msg-tip';
-          else if (m.role === 'user') d.className = 'msg-user';
-          else d.className = 'msg-ai' + (state.blind ? ' blurred' : '');
-          d.textContent = m.text;
-          box.appendChild(d);
-        });
-        box.scrollTop = box.scrollHeight;
-      }
+        const keyClean = state.apiKey.trim();
 
-      function upsertMsg(id, role, text, delta) {
-        if (id) {
-          const found = state.msgs.find(function (m) { return m.id === id; });
-          if (found) {
-            found.text = delta ? (found.text + text) : text;
-            renderMsgs();
-            return;
-          }
-        }
-        state.msgs.push({ id: id || ('m_' + Date.now() + Math.random()), role: role, text: text });
-        renderMsgs();
-      }
-
-      function updateUI() {
-        const badge = document.getElementById('connBadge');
-        if (state.mode === 'live') { badge.textContent = '实时通话中'; badge.className = 'badge ok'; }
-        else if (state.apiKey.trim().length > 10) { badge.textContent = '密钥已就绪'; badge.className = 'badge ok'; }
-        else { badge.textContent = '待填密钥'; badge.className = 'badge'; }
-
-        const active = state.mode === 'live' || state.mode === 'demo' || state.mode === 'connecting';
-        document.getElementById('startBtn').className = active ? 'hidden' : 'btn btn-primary';
-        document.getElementById('demoBtn').className = active ? 'hidden' : 'btn btn-secondary';
-        document.getElementById('muteBtn').className = active ? 'btn btn-secondary' : 'hidden';
-        document.getElementById('stopBtn').className = active ? 'btn btn-danger' : 'hidden';
-
-        const st = document.getElementById('statusLabel');
-        if (state.mode === 'connecting') st.textContent = '正在连接 OpenAI 实时语音...';
-        else if (state.mode === 'live') st.textContent = state.muted ? '已静音' : '实时通话中 · 请直接说英语';
-        else if (state.mode === 'demo') st.textContent = '本地交互演示中（不耗额度）';
-        else st.textContent = '待机中 · 点击开始实时通话';
-      }
-
-      function startTimer(billable) {
-        if (timerId) clearInterval(timerId);
-        state.sec = 0; state.cost = 0;
-        document.getElementById('refreshWarn').classList.add('hidden');
-        timerId = setInterval(function () {
-          state.sec++;
-          if (billable) {
-            const r = RATES[state.model] || RATES['gpt-realtime-2.1-mini'];
-            const perSec = (state.sec > 480 ? r.uncached : r.cached) / 60;
-            state.cost += perSec;
-            state.totalSec++;
-            state.totalUsd += perSec;
-            if (state.sec % 5 === 0) saveLocal();
-          }
-          const mm = String(Math.floor(state.sec / 60)).padStart(2, '0');
-          const ss = String(state.sec % 60).padStart(2, '0');
-          document.getElementById('timerPill').textContent = mm + ':' + ss;
-          document.getElementById('costPill').textContent = '$' + state.cost.toFixed(3);
-          if (billable && state.sec >= 480) document.getElementById('refreshWarn').classList.remove('hidden');
-        }, 1000);
-      }
-
-      function cleanup() {
-        if (timerId) { clearInterval(timerId); timerId = null; }
-        saveLocal();
-        if (dc) { try { dc.close(); } catch (e) {} dc = null; }
-        if (pc) { try { pc.close(); } catch (e) {} pc = null; }
-        if (stream) { stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); stream = null; }
-        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
-      }
-
-      async function startLive() {
-        if (state.apiKey.trim().length < 12) {
-          switchTab('settings');
-          toast('请先在设置页填入你的 OpenAI API Key', true);
-          return;
-        }
-        cleanup();
-        state.mode = 'connecting';
+        teardownSession();
+        state.callState = 'connecting';
         state.muted = false;
-        updateUI();
+        visualEngine.tapImpulse = 0.8;
+        syncStageStateUI();
 
         try {
-          stream = await navigator.mediaDevices.getUserMedia({
-            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            throw new Error('当前环境未开放麦克风权限（需通过 HTTPS 或本机应用访问）');
+          }
+
+          micStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true
+            }
           });
 
-          const sessionCfg = {
+          const sessionObj = {
             type: 'realtime',
             model: state.model,
-            instructions: buildInstructions(),
+            instructions: buildCoachInstructions(),
             output_modalities: ['audio'],
             audio: {
               input: {
@@ -625,242 +1914,590 @@
           };
 
           pc = new RTCPeerConnection();
+
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) {
+              audioCtx = new AC();
+              const mSrc = audioCtx.createMediaStreamSource(micStream);
+              micAnalyser = audioCtx.createAnalyser();
+              micAnalyser.fftSize = 128;
+              mSrc.connect(micAnalyser);
+            }
+          } catch (e) {}
+
           const audioEl = document.getElementById('remoteAudio');
-          pc.ontrack = function (e) {
-            if (e.streams && e.streams[0]) {
-              audioEl.srcObject = e.streams[0];
+          pc.ontrack = function (ev) {
+            if (ev.streams && ev.streams[0]) {
+              audioEl.srcObject = ev.streams[0];
               audioEl.play().catch(function () {});
+              if (audioCtx) {
+                try {
+                  const rSrc = audioCtx.createMediaStreamSource(ev.streams[0]);
+                  aiAnalyser = audioCtx.createAnalyser();
+                  aiAnalyser.fftSize = 128;
+                  rSrc.connect(aiAnalyser);
+                } catch (e) {}
+              }
             }
           };
-          stream.getTracks().forEach(function (t) { pc.addTrack(t, stream); });
+
+          micStream.getTracks().forEach(function (track) {
+            pc.addTrack(track, micStream);
+          });
 
           dc = pc.createDataChannel('oai-events');
           dc.onopen = function () {
-            state.mode = 'live';
-            updateUI();
+            state.callState = 'live';
+            state.whoSpeaking = 'ai';
+            visualEngine.tapImpulse = 1.0;
+            syncStageStateUI();
             startTimer(true);
-            pushSessionUpdate();
-            dc.send(JSON.stringify({
+            pushRealtimeSessionUpdate();
+
+            const sc = SCENARIOS.find(function (s) { return s.id === state.scenarioId; }) || SCENARIOS[0];
+            sendDcEvent({
               type: 'response.create',
-              response: { instructions: 'Greet the user warmly in 1-2 short English sentences and ask an opening question.' }
-            }));
-          };
-          dc.onmessage = function (e) {
-            try {
-              const ev = JSON.parse(e.data);
-              if (ev.type === 'conversation.item.input_audio_transcription.completed' && ev.transcript) {
-                upsertMsg(ev.item_id, 'user', ev.transcript.trim(), false);
-              } else if (ev.type === 'response.output_audio_transcript.delta' || ev.type === 'response.audio_transcript.delta') {
-                const id = ev.item_id || ev.response_id || aiStreamId || ('ai_' + Date.now());
-                aiStreamId = id;
-                if (ev.delta) upsertMsg(id, 'assistant', ev.delta, true);
-              } else if (ev.type === 'response.output_audio_transcript.done' || ev.type === 'response.audio_transcript.done') {
-                const id = ev.item_id || ev.response_id || aiStreamId;
-                if (ev.transcript && id) upsertMsg(id, 'assistant', ev.transcript, false);
-                aiStreamId = null;
-              } else if (ev.type === 'error' && ev.error) {
-                toast(ev.error.message || 'Realtime 错误', true);
+              response: {
+                instructions: 'Start our "' + sc.name + '" English speaking session with a brief, natural 1-2 sentence greeting and an easy opening question.'
               }
-            } catch (err) {}
+            });
+          };
+
+          dc.onmessage = function (ev) {
+            onRealtimeEvent(ev.data);
+          };
+
+          pc.onconnectionstatechange = function () {
+            if (pc && (pc.connectionState === 'failed' || pc.connectionState === 'disconnected')) {
+              showToast('实时语音连接已断开', true);
+              stopSession();
+            }
           };
 
           const offer = await pc.createOffer();
           await pc.setLocalDescription(offer);
 
           const base = (state.baseUrl.trim() || 'https://api.openai.com').replace(/\/+$/, '');
-          const answerSdp = await nativeOrWebMultipartCall(base + '/v1/realtime/calls', state.apiKey.trim(), offer.sdp, sessionCfg);
+          const fd = new FormData();
+          fd.set('sdp', offer.sdp);
+          fd.set('session', JSON.stringify(sessionObj));
+
+          const resp = await fetch(base + '/v1/realtime/calls', {
+            method: 'POST',
+            headers: {
+              Authorization: 'Bearer ' + keyClean
+            },
+            body: fd
+          });
+
+          if (!resp.ok) {
+            const errTxt = await resp.text();
+            throw new Error('接口返回 ' + resp.status + '：' + (errTxt.slice(0, 120) || '请核对密钥及模型额度'));
+          }
+
+          const answerSdp = await resp.text();
           await pc.setRemoteDescription({ type: 'answer', sdp: answerSdp });
         } catch (err) {
-          cleanup();
-          state.mode = 'idle';
-          updateUI();
-          toast(err && err.message ? err.message : '连接失败，请检查网络或 API Key', true);
+          teardownSession();
+          state.callState = 'idle';
+          syncStageStateUI();
+          showToast(err && err.message ? err.message : '连接失败，请检查网络或密钥配置', true);
         }
       }
 
-      function pushSessionUpdate() {
+      function sendDcEvent(obj) {
         if (dc && dc.readyState === 'open') {
-          dc.send(JSON.stringify({
-            type: 'session.update',
-            session: {
-              type: 'realtime',
-              instructions: buildInstructions(),
-              audio: { output: { speed: state.speed } }
+          try {
+            dc.send(JSON.stringify(obj));
+            return true;
+          } catch (e) {}
+        }
+        return false;
+      }
+
+      function pushRealtimeSessionUpdate() {
+        sendDcEvent({
+          type: 'session.update',
+          session: {
+            type: 'realtime',
+            instructions: buildCoachInstructions(),
+            audio: {
+              input: {
+                turn_detection: {
+                  type: 'server_vad',
+                  threshold: 0.5,
+                  prefix_padding_ms: 300,
+                  silence_duration_ms: state.vadMs,
+                  create_response: true
+                }
+              },
+              output: {
+                speed: state.speed
+              }
             }
-          }));
+          }
+        });
+      }
+
+      function onRealtimeEvent(raw) {
+        let ev = null;
+        try { ev = JSON.parse(raw); } catch (e) { return; }
+        if (!ev || !ev.type) return;
+
+        if (ev.type === 'input_audio_buffer.speech_started') {
+          state.whoSpeaking = 'user';
+          document.getElementById('stateLabel').textContent = 'LISTENING · 正在聆听';
+        } else if (ev.type === 'input_audio_buffer.speech_stopped') {
+          state.whoSpeaking = 'ai';
+          document.getElementById('stateLabel').textContent = 'THINKING · 外教回应中';
+        } else if (ev.type === 'conversation.item.input_audio_transcription.completed') {
+          if (ev.transcript && ev.transcript.trim()) {
+            recordTurn(ev.item_id || ('u_' + Date.now()), 'user', ev.transcript.trim(), false);
+          }
+        } else if (ev.type === 'response.output_audio_transcript.delta' || ev.type === 'response.audio_transcript.delta') {
+          state.whoSpeaking = 'ai';
+          const id = ev.item_id || ev.response_id || activeAiStreamId || ('a_' + Date.now());
+          activeAiStreamId = id;
+          if (ev.delta) recordTurn(id, 'assistant', ev.delta, true);
+        } else if (ev.type === 'response.output_audio_transcript.done' || ev.type === 'response.audio_transcript.done') {
+          const id = ev.item_id || ev.response_id || activeAiStreamId;
+          if (ev.transcript && id) recordTurn(id, 'assistant', ev.transcript, false);
+          activeAiStreamId = null;
+          state.whoSpeaking = 'none';
+          if (state.callState === 'live') {
+            document.getElementById('stateLabel').textContent = state.muted ? 'MUTED · 已静音' : 'LIVE · 请直接开口';
+          }
+        } else if (ev.type === 'error') {
+          showToast((ev.error && ev.error.message) ? ev.error.message : '会话异常', true);
         }
       }
 
-      function startDemo() {
-        cleanup();
-        state.mode = 'demo';
-        state.msgs = [];
-        updateUI();
+      function startDemoPreview() {
+        teardownSession();
+        state.callState = 'demo';
+        state.turns = [];
+        visualEngine.tapImpulse = 1.0;
+        syncStageStateUI();
         startTimer(false);
+
         const sc = SCENARIOS.find(function (s) { return s.id === state.scenarioId; }) || SCENARIOS[0];
-        upsertMsg('d1', 'assistant', sc.greeting, false);
+        recordTurn('demo_1', 'assistant', sc.greeting, false);
+        speakLocalTts(sc.greeting);
+        showToast('声学演示模式（不消耗 API 额度）');
+      }
+
+      function speakLocalTts(text) {
         try {
-          if (window.speechSynthesis) {
-            const u = new SpeechSynthesisUtterance(sc.greeting);
-            u.lang = 'en-US';
-            u.rate = state.speed;
-            window.speechSynthesis.speak(u);
-          }
+          if (!window.speechSynthesis) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'en-US';
+          u.rate = state.speed;
+          window.speechSynthesis.speak(u);
         } catch (e) {}
       }
 
-      function renderBudget() {
-        document.getElementById('stMins').textContent = (state.totalSec / 60).toFixed(1) + ' 分';
-        document.getElementById('stUsd').textContent = '$' + state.totalUsd.toFixed(2);
-        document.getElementById('stRem').textContent = '$' + Math.max(0, 100 - state.totalUsd).toFixed(2);
+      function triggerAssist(type) {
+        let prompt = '';
+        let demoSample = '';
+        let demoTip = '';
+        let demoAi = '';
 
-        const dm = Number(document.getElementById('planMins').value) || 30;
-        const ms = Number(document.getElementById('planMini').value) / 100;
-        document.getElementById('planMinsLbl').textContent = dm + ' 分钟 / 天';
-        document.getElementById('planMiniLbl').textContent = Math.round(ms * 100) + '% Mini';
-        const cost = dm * 30 * (ms * 0.02 + (1 - ms) * 0.07);
-        document.getElementById('planCost').textContent = '$' + cost.toFixed(2);
-        document.getElementById('planHours').textContent = '月总计 ' + (dm * 30 / 60).toFixed(1) + ' 小时';
+        if (type === 'correct') {
+          prompt = 'Briefly evaluate my last English sentence: pinpoint 1 grammar, phrasing, or pronunciation improvement, give a natural native phrasing, and invite me to repeat it.';
+          demoSample = 'I am very look forward to discuss this project with you.';
+          demoTip = '母语润色：look forward to 后接动名词，且不用 very 直接修饰动词 → "I\'m really looking forward to discussing this project with you."';
+          demoAi = 'Close! Native speakers say: "I\'m really looking forward to discussing this project with you." Try repeating that rhythm!';
+        } else if (type === 'hint') {
+          prompt = 'Give me 2 concise, natural English sentence starters I can use right now to reply.';
+          demoTip = '接话句式：① "What really caught my attention was..."  ② "If I look at it from another angle..."';
+          demoAi = 'Try starting with: "What really caught my attention was..." or "Looking at it from another angle..."';
+        } else {
+          prompt = 'Ask me a fresh, thought-provoking question within our current scenario.';
+          demoAi = "Let's shift slightly—what's one habit you've changed recently that made your daily routine noticeably better?";
+        }
+
+        visualEngine.tapImpulse = 0.75;
+        if (state.callState === 'live') {
+          sendDcEvent({ type: 'response.create', response: { instructions: prompt } });
+          showToast('已向外教发送提示指令');
+        } else {
+          if (state.callState !== 'demo') startDemoPreview();
+          if (demoSample) recordTurn(null, 'user', demoSample, false);
+          if (demoTip) recordTurn(null, 'tip', demoTip, false);
+          recordTurn(null, 'assistant', demoAi, false);
+          speakLocalTts(demoAi);
+        }
       }
 
-      function switchTab(t) {
-        ['practice', 'budget', 'settings'].forEach(function (k) {
-          document.getElementById('tab-' + k).className = k === t ? '' : 'hidden';
-        });
-        document.querySelectorAll('.tab-btn').forEach(function (b) {
-          b.className = b.getAttribute('data-tab') === t ? 'tab-btn active' : 'tab-btn';
-        });
-        if (t === 'budget') renderBudget();
-      }
-
-      function animateOrb() {
-        const c = document.getElementById('orbCanvas');
-        const ctx = c.getContext('2d');
-        let p = 0;
-        function loop() {
-          requestAnimationFrame(loop);
-          ctx.clearRect(0, 0, c.width, c.height);
-          p += state.mode === 'live' ? 0.08 : 0.035;
-          const amp = state.mode === 'live' ? 11 : (state.mode === 'demo' ? 8 : 4);
-          for (let l = 2; l >= 0; l--) {
-            ctx.beginPath();
-            for (let a = 0; a <= Math.PI * 2 + 0.1; a += 0.14) {
-              const r = 46 + l * 10 + Math.sin(a * 3 + p * (l + 1)) * amp;
-              const x = 85 + Math.cos(a) * r;
-              const y = 85 + Math.sin(a) * r;
-              if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-            }
-            ctx.closePath();
-            ctx.fillStyle = state.mode === 'live'
-              ? (l === 0 ? 'rgba(14,165,233,0.9)' : 'rgba(99,102,241,0.18)')
-              : (l === 0 ? 'rgba(79,70,229,0.65)' : 'rgba(56,189,248,0.12)');
-            ctx.fill();
+      function recordTurn(id, role, text, isDelta) {
+        if (id) {
+          const hit = state.turns.find(function (t) { return t.id === id; });
+          if (hit) {
+            hit.text = isDelta ? (hit.text + text) : text;
+            renderTranscriptTimeline();
+            updateLiveCaptionDisplay();
+            return;
           }
         }
-        loop();
+        state.turns.push({
+          id: id || ('t_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+          role: role,
+          text: text
+        });
+        document.getElementById('turnCountLabel').textContent = String(state.turns.length);
+        renderTranscriptTimeline();
+        updateLiveCaptionDisplay();
       }
 
-      loadLocal();
-      document.getElementById('modelSelect').value = state.model;
-      document.getElementById('voiceSelect').value = state.voice;
-      document.getElementById('speedSlider').value = state.speed;
-      document.getElementById('speedLabel').textContent = state.speed.toFixed(2) + 'x';
-      document.getElementById('customInput').value = state.customTopic;
-      document.getElementById('apiKeyInput').value = state.apiKey;
-      document.getElementById('baseUrlInput').value = state.baseUrl;
-      document.getElementById('vadSlider').value = state.vadMs;
-      document.getElementById('vadLbl').textContent = state.vadMs + ' ms';
-      document.getElementById('styleSelect').value = state.style;
+      function updateLiveCaptionDisplay() {
+        const cap = document.getElementById('liveCaptionText');
+        if (!cap) return;
 
-      renderChips();
-      renderMsgs();
-      renderBudget();
-      updateUI();
-      animateOrb();
+        if (state.turns.length === 0) {
+          const sc = SCENARIOS.find(function (s) { return s.id === state.scenarioId; }) || SCENARIOS[0];
+          cap.className = 'live-subtitle muted-hint';
+          cap.textContent = '"' + sc.greeting + '"';
+          return;
+        }
 
-      document.querySelectorAll('.tab-btn').forEach(function (b) {
-        b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
-      });
-      document.getElementById('modelSelect').addEventListener('change', function (e) { state.model = e.target.value; saveLocal(); });
-      document.getElementById('voiceSelect').addEventListener('change', function (e) { state.voice = e.target.value; saveLocal(); });
-      document.getElementById('speedSlider').addEventListener('input', function (e) {
-        state.speed = parseFloat(e.target.value) || 1.0;
-        document.getElementById('speedLabel').textContent = state.speed.toFixed(2) + 'x';
-        saveLocal();
-        if (state.mode === 'live') pushSessionUpdate();
-      });
-      document.getElementById('customInput').addEventListener('input', function (e) { state.customTopic = e.target.value; saveLocal(); });
-      document.getElementById('startBtn').addEventListener('click', startLive);
-      document.getElementById('demoBtn').addEventListener('click', startDemo);
-      document.getElementById('stopBtn').addEventListener('click', function () { cleanup(); state.mode = 'idle'; updateUI(); toast('练习已结束'); });
-      document.getElementById('refreshBtn').addEventListener('click', function () { cleanup(); startLive(); });
-      document.getElementById('muteBtn').addEventListener('click', function (e) {
-        state.muted = !state.muted;
-        if (stream) stream.getAudioTracks().forEach(function (t) { t.enabled = !state.muted; });
-        e.currentTarget.textContent = state.muted ? '取消静音' : '静音';
-        updateUI();
-      });
-      document.getElementById('blurBtn').addEventListener('click', function (e) {
-        state.blind = !state.blind;
-        e.currentTarget.textContent = state.blind ? '盲听：开' : '盲听：关';
-        renderMsgs();
-      });
-      document.getElementById('btnCorrect').addEventListener('click', function () {
-        if (state.mode === 'live' && dc && dc.readyState === 'open') {
-          dc.send(JSON.stringify({ type: 'response.create', response: { instructions: 'Briefly correct any grammar or pronunciation issue in my last sentence and give 1 natural native alternative.' } }));
-        } else {
-          if (state.mode !== 'demo') startDemo();
-          upsertMsg(null, 'tip', '地道纠错示例：把 "very enjoyed to talk" 改为 "really enjoyed talking with..."');
+        const latest = state.turns[state.turns.length - 1];
+        const shouldBlur = state.blindMode && latest.role === 'assistant';
+        cap.className = 'live-subtitle' + (shouldBlur ? ' blurred' : '');
+        cap.textContent = latest.text;
+      }
+
+      function renderTranscriptTimeline() {
+        const box = document.getElementById('timelineContainer');
+        if (!box) return;
+        if (state.turns.length === 0) {
+          box.innerHTML = '<div style="color:var(--text-muted);font-size:13px;padding:18px 0;text-align:center">尚无对话记录，开启通话后将在此实时同步双语与纠音笔记</div>';
+          return;
         }
-      });
-      document.getElementById('btnHint').addEventListener('click', function () {
-        if (state.mode === 'live' && dc && dc.readyState === 'open') {
-          dc.send(JSON.stringify({ type: 'response.create', response: { instructions: 'Give me 2 short idiomatic sentence starters to reply right now.' } }));
-        } else {
-          if (state.mode !== 'demo') startDemo();
-          upsertMsg(null, 'tip', '接话提示：① "What stood out to me most was..." ② "From my perspective..."');
+
+        box.innerHTML = '';
+        state.turns.forEach(function (t) {
+          const item = document.createElement('div');
+          if (t.role === 'tip') {
+            item.className = 'turn-item tip';
+            item.innerHTML = '<span class="turn-role">COACH NOTE</span><div class="turn-text">' + escapeHtml(t.text) + '</div>';
+          } else {
+            item.className = 'turn-item ' + (t.role === 'user' ? 'user' : 'assistant');
+            const blurStyle = (state.blindMode && t.role === 'assistant') ? ' style="filter:blur(5px)"' : '';
+            item.innerHTML =
+              '<span class="turn-role">' + (t.role === 'user' ? 'YOU' : ('TUTOR · ' + escapeHtml(state.voice.toUpperCase()))) + '</span>' +
+              '<div class="turn-text"' + blurStyle + '>' + escapeHtml(t.text) + '</div>';
+          }
+          box.appendChild(item);
+        });
+        box.scrollTop = box.scrollHeight;
+      }
+
+      // ==================== SESSION TIMER & COST METER ====================
+      function startTimer(billable) {
+        if (timerHandle) clearInterval(timerHandle);
+        state.sessionSec = 0;
+        state.sessionUsd = 0;
+        document.getElementById('assistRefreshBtn').classList.add('hidden');
+        updateTelemetryText();
+
+        timerHandle = setInterval(function () {
+          state.sessionSec += 1;
+          if (billable) {
+            const p = MODEL_PRICING[state.model] || MODEL_PRICING['gpt-realtime-2.1-mini'];
+            const perSec = (state.sessionSec > 480 ? p.uncached : p.cached) / 60;
+            state.sessionUsd += perSec;
+            state.totalSec += 1;
+            state.totalUsd += perSec;
+            if (state.sessionSec % 5 === 0) persistState();
+          }
+          updateTelemetryText();
+          if (billable && state.sessionSec >= 480) {
+            document.getElementById('assistRefreshBtn').classList.remove('hidden');
+          }
+        }, 1000);
+      }
+
+      function updateTelemetryText() {
+        const m = String(Math.floor(state.sessionSec / 60)).padStart(2, '0');
+        const s = String(state.sessionSec % 60).padStart(2, '0');
+        document.getElementById('telemetryReadout').textContent = m + ':' + s + ' · $' + state.sessionUsd.toFixed(3);
+        const rem = Math.max(0, 100 - state.totalUsd);
+        document.getElementById('topRemainLabel').textContent = '$' + (rem >= 99.95 ? '100' : rem.toFixed(1));
+      }
+
+      function updateBudgetUI() {
+        const mins = state.totalSec / 60;
+        document.getElementById('metricMins').textContent = mins.toFixed(1) + 'm';
+        document.getElementById('metricUsed').textContent = '$' + state.totalUsd.toFixed(2);
+        document.getElementById('metricLeft').textContent = '$' + Math.max(0, 100 - state.totalUsd).toFixed(1);
+
+        const daily = Number(document.getElementById('simDailyRange').value) || 30;
+        const miniPct = Number(document.getElementById('simMiniRange').value);
+        const miniRatio = miniPct / 100;
+
+        document.getElementById('simDailyLabel').textContent = daily + ' 分钟 / 天';
+        document.getElementById('simMiniLabel').textContent = miniPct + '% Mini / ' + (100 - miniPct) + '% 旗舰';
+
+        const est = daily * 30 * (miniRatio * 0.02 + (1 - miniRatio) * 0.07);
+        document.getElementById('simCostReadout').textContent = '$' + est.toFixed(2) + ' / $100.00';
+        document.getElementById('simMeterFill').style.width = Math.min(100, est).toFixed(1) + '%';
+      }
+
+      function teardownSession() {
+        if (timerHandle) {
+          clearInterval(timerHandle);
+          timerHandle = null;
         }
-      });
-      document.getElementById('btnNext').addEventListener('click', function () {
-        if (state.mode === 'live' && dc && dc.readyState === 'open') {
-          dc.send(JSON.stringify({ type: 'response.create', response: { instructions: 'Ask me a new engaging follow-up question in our scenario.' } }));
-        } else {
-          if (state.mode !== 'demo') startDemo();
-          upsertMsg(null, 'assistant', "Let's try a new angle: what skill would you love to master this year, and why?", false);
+        persistState();
+        activeAiStreamId = null;
+        state.whoSpeaking = 'none';
+        if (dc) { try { dc.close(); } catch (e) {} dc = null; }
+        if (pc) { try { pc.close(); } catch (e) {} pc = null; }
+        if (micStream) {
+          micStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+          micStream = null;
         }
-      });
-      document.getElementById('chatForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const inp = document.getElementById('chatInput');
-        const txt = inp.value.trim();
-        if (!txt) return;
-        inp.value = '';
-        upsertMsg(null, 'user', txt, false);
-        if (state.mode === 'live' && dc && dc.readyState === 'open') {
-          dc.send(JSON.stringify({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: txt }] } }));
-          dc.send(JSON.stringify({ type: 'response.create' }));
-        } else {
-          upsertMsg(null, 'assistant', 'Good point! Try saying that out loud with smooth linking.', false);
+        if (audioCtx) {
+          try { audioCtx.close(); } catch (e) {}
+          audioCtx = null;
+          micAnalyser = null;
+          aiAnalyser = null;
         }
-      });
-      document.getElementById('planMins').addEventListener('input', renderBudget);
-      document.getElementById('planMini').addEventListener('input', renderBudget);
-      document.getElementById('resetStatsBtn').addEventListener('click', function () {
-        state.totalSec = 0; state.totalUsd = 0; saveLocal(); renderBudget(); toast('累计统计已清零');
-      });
-      document.getElementById('vadSlider').addEventListener('input', function (e) {
-        state.vadMs = Number(e.target.value) || 800;
-        document.getElementById('vadLbl').textContent = state.vadMs + ' ms';
-      });
-      document.getElementById('saveCfgBtn').addEventListener('click', function () {
-        state.apiKey = document.getElementById('apiKeyInput').value.trim();
-        state.baseUrl = document.getElementById('baseUrlInput').value.trim() || 'https://api.openai.com';
-        state.style = document.getElementById('styleSelect').value;
-        saveLocal();
-        updateUI();
-        toast('设置已保存在 iPhone 本地');
-        switchTab('practice');
-      });
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+      }
+
+      function stopSession() {
+        teardownSession();
+        state.callState = 'idle';
+        state.muted = false;
+        syncStageStateUI();
+        updateTelemetryText();
+      }
+
+      function syncStageStateUI() {
+        const active = state.callState !== 'idle';
+        const dot = document.getElementById('brandDot');
+        const stLbl = document.getElementById('stateLabel');
+
+        dot.className = state.callState === 'live' ? 'wordmark-mark live' : 'wordmark-mark';
+
+        document.getElementById('preCallKeyBar').className = active ? 'key-quick-bar hidden' : 'key-quick-bar';
+        document.getElementById('inCallAssistBar').className = active ? 'coach-strip' : 'coach-strip hidden';
+
+        document.getElementById('primaryStartBtn').className = active ? 'primary-pill hidden' : 'primary-pill';
+        document.getElementById('previewDemoBtn').className = active ? 'icon-circle hidden' : 'icon-circle';
+        document.getElementById('muteToggleBtn').className = active ? ('icon-circle' + (state.muted ? ' active-state' : '')) : 'icon-circle hidden';
+        document.getElementById('hangupBtn').className = active ? 'end-pill' : 'end-pill hidden';
+
+        if (state.callState === 'connecting') {
+          stLbl.textContent = 'CONNECTING · 建立加密声学通道';
+        } else if (state.callState === 'live') {
+          stLbl.textContent = state.muted ? 'MUTED · 麦克风已静音' : 'LIVE · 随时开口或打断';
+        } else if (state.callState === 'demo') {
+          stLbl.textContent = 'PREVIEW · 本地声学交互预览';
+        } else {
+          stLbl.textContent = 'IDLE · DRAG SPHERE TO ORBIT';
+        }
+      }
+
+      // ==================== WIRE EVENTS ====================
+      function bindUIEvents() {
+        // Sheet openers & closers
+        document.getElementById('openKeySheetBtn').addEventListener('click', function () { openSheet('keySheet'); });
+        document.getElementById('openVoiceSheetBtn').addEventListener('click', function () { openSheet('voiceSheet'); });
+        document.getElementById('openTranscriptBtn').addEventListener('click', function () { openSheet('transcriptSheet'); });
+        document.getElementById('liveCaptionText').addEventListener('click', function () { openSheet('transcriptSheet'); });
+        document.getElementById('openBudgetBtn').addEventListener('click', function () { openSheet('budgetSheet'); });
+
+        document.querySelectorAll('[data-close-sheet]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            closeSheet(btn.getAttribute('data-close-sheet'));
+          });
+        });
+
+        document.querySelectorAll('.sheet-backdrop').forEach(function (bd) {
+          bd.addEventListener('click', function (e) {
+            if (e.target === bd) bd.classList.remove('open');
+          });
+        });
+
+        // Local Key File Picker
+        const fileInput = document.getElementById('localKeyFilePicker');
+        document.getElementById('quickPickFileBtn').addEventListener('click', function () {
+          fileInput.value = '';
+          fileInput.click();
+        });
+        document.getElementById('sheetPickFileBtn').addEventListener('click', function () {
+          fileInput.value = '';
+          fileInput.click();
+        });
+        fileInput.addEventListener('change', function (e) {
+          if (e.target.files && e.target.files[0]) {
+            handleKeyFileSelected(e.target.files[0]);
+          }
+        });
+
+        // Base URL, Template Download & Memory Unload
+        document.getElementById('manualBaseUrl').addEventListener('change', function (e) {
+          state.baseUrl = e.target.value.trim() || 'https://api.openai.com';
+          persistState();
+        });
+
+        document.getElementById('downloadTxtTplBtn').addEventListener('click', function () {
+          downloadBlob('apikey.txt', 'OPENAI_API_KEY=sk-proj-在此处替换成你的OpenAI密钥\n', 'text/plain;charset=utf-8');
+          showToast('已下载 apikey.txt 模板');
+        });
+
+        function unloadRamKey() {
+          if (state.callState === 'live' || state.callState === 'connecting') {
+            stopSession();
+          }
+          state.apiKey = '';
+          state.profileName = '';
+          removeStore(KEY_STORAGE_KEY);
+          renderKeyStatusUI();
+          showToast('已从内存中卸载密钥');
+        }
+
+        document.getElementById('wipeKeyBtn').addEventListener('click', unloadRamKey);
+        document.getElementById('quickUnloadKeyBtn').addEventListener('click', unloadRamKey);
+
+        // Voice & Engine controls
+        document.getElementById('customTopicField').addEventListener('input', function (e) {
+          state.customTopic = e.target.value;
+          persistState();
+        });
+
+        document.getElementById('voiceModelSelect').addEventListener('change', function (e) {
+          state.model = e.target.value;
+          persistState();
+          renderKeyStatusUI();
+        });
+
+        document.getElementById('voiceToneSelect').addEventListener('change', function (e) {
+          state.voice = e.target.value;
+          persistState();
+        });
+
+        document.getElementById('speedInput').addEventListener('input', function (e) {
+          state.speed = parseFloat(e.target.value) || 1.0;
+          document.getElementById('speedReadout').textContent = state.speed.toFixed(2) + 'x';
+          persistState();
+          if (state.callState === 'live') pushRealtimeSessionUpdate();
+        });
+
+        document.getElementById('vadInput').addEventListener('input', function (e) {
+          state.vadMs = Number(e.target.value) || 800;
+          document.getElementById('vadReadout').textContent = state.vadMs + ' ms';
+          persistState();
+          if (state.callState === 'live') pushRealtimeSessionUpdate();
+        });
+
+        document.getElementById('coachStyleSelect').addEventListener('change', function (e) {
+          state.coachStyle = e.target.value;
+          persistState();
+          if (state.callState === 'live') pushRealtimeSessionUpdate();
+        });
+
+        // Primary Call Controls
+        document.getElementById('primaryStartBtn').addEventListener('click', function () {
+          startRealtimeSession();
+        });
+
+        document.getElementById('previewDemoBtn').addEventListener('click', function () {
+          startDemoPreview();
+        });
+
+        document.getElementById('hangupBtn').addEventListener('click', function () {
+          stopSession();
+          showToast('对话已结束');
+        });
+
+        document.getElementById('muteToggleBtn').addEventListener('click', function () {
+          state.muted = !state.muted;
+          if (micStream) {
+            micStream.getAudioTracks().forEach(function (t) { t.enabled = !state.muted; });
+          }
+          syncStageStateUI();
+        });
+
+        // Assist Chips
+        document.getElementById('assistCorrectBtn').addEventListener('click', function () { triggerAssist('correct'); });
+        document.getElementById('assistHintBtn').addEventListener('click', function () { triggerAssist('hint'); });
+        document.getElementById('assistTopicBtn').addEventListener('click', function () { triggerAssist('topic'); });
+        document.getElementById('assistRefreshBtn').addEventListener('click', function () {
+          stopSession();
+          startRealtimeSession();
+        });
+
+        // Transcript & Blind Mode
+        document.getElementById('blindToggleBtn').addEventListener('click', function (e) {
+          state.blindMode = !state.blindMode;
+          e.currentTarget.textContent = state.blindMode ? '盲听模糊：开' : '盲听模糊：关';
+          updateLiveCaptionDisplay();
+          renderTranscriptTimeline();
+        });
+
+        document.getElementById('exportTxtBtn').addEventListener('click', function () {
+          if (state.turns.length === 0) {
+            showToast('暂无可导出的对话记录', true);
+            return;
+          }
+          const out = state.turns.map(function (t) {
+            const tag = t.role === 'user' ? '[YOU]' : (t.role === 'tip' ? '[COACH]' : '[TUTOR]');
+            return tag + ' ' + t.text;
+          }).join('\n\n');
+          downloadBlob('speakflow-notes.txt', out, 'text/plain;charset=utf-8');
+        });
+
+        document.getElementById('silentTextForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const inp = document.getElementById('silentTextInput');
+          const txt = inp.value.trim();
+          if (!txt) return;
+          inp.value = '';
+          recordTurn(null, 'user', txt, false);
+          if (state.callState === 'live') {
+            sendDcEvent({
+              type: 'conversation.item.create',
+              item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: txt }] }
+            });
+            sendDcEvent({ type: 'response.create' });
+          } else {
+            if (state.callState !== 'demo') startDemoPreview();
+            const reply = 'Got it. Try speaking that phrase aloud with natural stress: "' + txt + '".';
+            recordTurn(null, 'assistant', reply, false);
+            speakLocalTts(reply);
+          }
+        });
+
+        // Budget Sheet
+        document.getElementById('simDailyRange').addEventListener('input', updateBudgetUI);
+        document.getElementById('simMiniRange').addEventListener('input', updateBudgetUI);
+        document.getElementById('clearStatsBtn').addEventListener('click', function () {
+          state.totalSec = 0;
+          state.totalUsd = 0;
+          persistState();
+          updateTelemetryText();
+          updateBudgetUI();
+          showToast('本机练习统计已归零');
+        });
+      }
+
+      // Initialize
+      loadSavedData();
+      syncControlsFromState();
+      renderScenarioStrip();
+      renderKeyStatusUI();
+      renderTranscriptTimeline();
+      updateLiveCaptionDisplay();
+      updateTelemetryText();
+      updateBudgetUI();
+      syncStageStateUI();
+      bindUIEvents();
+      initThreeStage();
     })();
   </script>
 </body>
