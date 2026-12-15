@@ -756,7 +756,7 @@
     /* Metric Grid */
     .metric-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -909,9 +909,6 @@
   <div id="webglStage"></div>
   <div class="vignette"></div>
 
-  <!-- Minimal Toast -->
-  <div id="toastBanner" class="toast-pill"></div>
-
   <!-- Spatial Foreground Interface -->
   <div class="hud">
     <!-- Top Architectural Bar -->
@@ -922,20 +919,19 @@
             <span id="brandDot" class="wordmark-mark"></span>
             <span>SpeakFlow</span>
           </div>
-          <span id="telemetryReadout" class="telemetry">00:00 · $0.0000</span>
         </div>
 
         <div class="top-actions">
-          <button id="openTranscriptBtn" type="button" class="ghost-pill" title="对话记录与输入框">
+          <button id="openTranscriptBtn" type="button" class="ghost-pill" title="对话记录">
             <span>字幕</span>
             <span id="turnCountLabel" style="color:var(--text-muted)">0</span>
           </button>
-          <button id="openBudgetBtn" type="button" class="ghost-pill" title="Pro $100 月度额度">
-            <span id="topRemainLabel">已耗 $0.00</span>
+          <button id="openBudgetBtn" type="button" class="ghost-pill" title="API 余额与消费统计">
+            <span id="topRemainLabel">余额 $100.00</span>
           </button>
-          <button id="openKeySheetBtn" type="button" class="ghost-pill" title="加载本地密钥文件或管理 API Key">
+          <button id="openKeySheetBtn" type="button" class="ghost-pill" title="读取本地 apikey.txt">
             <span id="keyStatusDot" class="status-dot"></span>
-            <span id="keyStatusText">密钥</span>
+            <span id="keyStatusText">读密钥</span>
           </button>
         </div>
       </header>
@@ -944,18 +940,15 @@
       <div class="scenario-bar-wrap interactive">
         <div id="scenarioTrack" class="scenario-track"></div>
         <div id="customScenarioBox" class="custom-topic-bar hidden">
-          <input id="customTopicField" type="text" class="minimal-input" placeholder="输入你想模拟的英文语境（如：硅谷产品面试、伦敦咖啡店点单）..." />
+          <input id="customTopicField" type="text" class="minimal-input" placeholder="输入你想模拟的英文语境..." />
         </div>
       </div>
     </div>
 
     <!-- Center 3D Sculpture Clearance + Floating Editorial Caption -->
     <div class="stage-spacer">
-      <div id="stateLabel" class="state-caption">IDLE · DRAG SPHERE TO ORBIT</div>
       <div class="live-subtitle-wrap interactive">
-        <div id="liveCaptionText" class="live-subtitle muted-hint" title="点击展开完整对话记录">
-          使用前请先选择本地 apikey.txt（内容格式：OPENAI_API_KEY=xxx）
-        </div>
+        <div id="liveCaptionText" class="live-subtitle muted-hint" title="点击展开对话记录"></div>
       </div>
     </div>
 
@@ -1013,57 +1006,31 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET 1: LOCAL APIKEY.TXT LOADER & ARCHIVE ==================== -->
+  <!-- ==================== SHEET 1: LOCAL APIKEY.TXT ==================== -->
   <div id="keySheet" class="sheet-backdrop" data-sheet="keySheet">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <h2 class="sheet-title">本地 apikey.txt 密钥与存档</h2>
+        <h2 class="sheet-title">本地 apikey.txt</h2>
         <button type="button" class="close-btn" data-close-sheet="keySheet" aria-label="关闭">✕</button>
       </div>
 
       <div class="section-block">
         <div class="field-label">
           <span>当前会话密钥状态</span>
-          <span id="sheetKeyBadge" style="color:var(--text-muted)">未读取（每次使用前选取）</span>
+          <span id="sheetKeyBadge" style="color:var(--text-muted)">未读取</span>
         </div>
 
         <button id="sheetPickFileBtn" type="button" class="file-drop-btn">
-          <span>从 iPhone「文件」选择 apikey.txt</span>
+          <span>选择 apikey.txt</span>
           <span style="color:var(--text-secondary);font-size:12px">选择文件 →</span>
         </button>
-
-        <div style="margin-top:12px;padding:11px 13px;border-radius:11px;background:rgba(0,0,0,0.45);border:1px solid var(--border);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#d4d4d8;line-height:1.65">
-          OPENAI_API_KEY=sk-proj-xxxxxxxxxxxx<br/>
-          <span style="color:var(--text-muted)"># 仅需保留这一行即可！模型、音色、统计与历史参数若缺失会自动创建</span>
-        </div>
-
-        <p style="font-size:11px;color:var(--text-muted);margin:9px 0 0;line-height:1.55">
-          统一采用单一 <code style="color:var(--text-secondary)">apikey.txt</code> 文本格式读写存档（缺失参数会自动补全创建）。支持文件直写的浏览器会在后台自动写回原 txt；iPhone 因 iOS 禁止网页后台静默改写「文件」App，平时会自动暂存同格式无密钥 txt 镜像防丢，你也可开启「挂断自动导出 txt」或随时导出覆盖原文件。
-        </p>
       </div>
 
       <div class="section-block">
-        <div class="field-label">
-          <span id="txtWriteModeBadge" style="display:inline-flex;align-items:center;gap:6px"><span class="status-dot ready"></span><span>单一 TXT 读写存档</span></span>
-          <span id="archiveSummaryText" style="color:var(--text-muted);font-size:11px">0 场记录 · 0.0m</span>
-        </div>
-
-        <div class="field-label" style="margin-top:10px;margin-bottom:6px">
-          <span>iPhone 结束对话时自动弹出写回 apikey.txt</span>
-        </div>
-        <div class="seg-group">
-          <button id="autoPromptOffBtn" type="button" class="seg-btn active">关（后台静默暂存）</button>
-          <button id="autoPromptOnBtn" type="button" class="seg-btn">开（挂断自动拉起替换）</button>
-        </div>
-
-        <div class="btn-row-2" style="margin-top:10px">
-          <button id="exportFullKeyTxtBtn" type="button" class="sheet-btn">立即写回/导出 apikey.txt</button>
-          <button id="keySheetClearHistoryBtn" type="button" class="sheet-btn danger">清档（仅清对话）</button>
-        </div>
-
+        <button id="keySheetClearHistoryBtn" type="button" class="sheet-btn danger" style="width:100%">清档（仅清对话）</button>
         <div id="keySheetClearConfirmBox" class="confirm-banner hidden" style="margin-top:10px;margin-bottom:0">
-          <div>仅清空 txt 中的聊天与练习记录；你的 <strong>API Key</strong>、<strong>音色模型偏好</strong>、<strong>累计时长与真实 Token 消费统计</strong>均完整保留。</div>
+          <div>确认清空全部对话记录？</div>
           <div class="btn-row-2" style="margin-top:8px">
             <button id="keyCancelClearBtn" type="button" class="sheet-btn">取消</button>
             <button id="keyConfirmClearBtn" type="button" class="sheet-btn danger">确认清档</button>
@@ -1073,15 +1040,12 @@
 
       <div class="section-block">
         <div class="field-label">
-          <span>接口地址（默认官方，也可在 txt 中配置 OPENAI_BASE_URL）</span>
+          <span>接口地址</span>
         </div>
         <input id="manualBaseUrl" type="url" class="minimal-input" placeholder="https://api.openai.com" value="https://api.openai.com" />
       </div>
 
-      <div class="btn-row-2">
-        <button id="downloadTxtTplBtn" type="button" class="sheet-btn">下载 apikey.txt 模板</button>
-        <button type="button" class="sheet-btn solid" data-close-sheet="keySheet">完成</button>
-      </div>
+      <button type="button" class="sheet-btn solid" data-close-sheet="keySheet" style="width:100%">完成</button>
     </div>
   </div>
 
@@ -1142,14 +1106,11 @@
         </div>
       </div>
 
-      <p style="font-size:11px;color:var(--text-muted);margin:2px 2px 10px;line-height:1.5">
-        所有音色、模型与语速调校均实时自动存档，执行「清档」时不会被重置。
-      </p>
       <button type="button" class="sheet-btn solid" data-close-sheet="voiceSheet" style="width:100%">完成</button>
     </div>
   </div>
 
-  <!-- ==================== SHEET 3: TRANSCRIPT, PHONE HISTORY & SELECTIVE CLEAR ==================== -->
+  <!-- ==================== SHEET 3: TRANSCRIPT & SELECTIVE CLEAR ==================== -->
   <div id="transcriptSheet" class="sheet-backdrop" data-sheet="transcriptSheet">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -1157,21 +1118,17 @@
         <h2 class="sheet-title">练习历史与盲听笔记</h2>
         <div style="display:flex;align-items:center;gap:6px">
           <button id="blindToggleBtn" type="button" class="mini-action-btn">盲听模糊：关</button>
-          <button id="exportTxtBtn" type="button" class="mini-action-btn">导出 .txt</button>
           <button type="button" class="close-btn" data-close-sheet="transcriptSheet" aria-label="关闭">✕</button>
         </div>
       </div>
 
       <div class="archive-strip">
-        <span style="display:inline-flex;align-items:center;gap:7px">
-          <span class="status-dot ready"></span>
-          <span id="historyCountSummary" style="font-size:11.5px;color:var(--text-secondary)">自动实时存档 · 0 场 / 0 条对话</span>
-        </span>
+        <span id="historyCountSummary" style="font-size:11.5px;color:var(--text-secondary)">0 场 · 0 条对话</span>
         <button id="clearHistoryBtn" type="button" class="mini-action-btn danger-outline">清档</button>
       </div>
 
       <div id="clearConfirmBox" class="confirm-banner hidden">
-        <div>确认清档？仅清空聊天与口语练习记录；<strong>API Key</strong>、<strong>音色/模型偏好</strong>、<strong>累计时长与真实 Token 消费统计</strong>均自动完整保留。</div>
+        <div>确认清空全部对话记录？</div>
         <div class="btn-row-2" style="margin-top:8px">
           <button id="cancelClearBtn" type="button" class="sheet-btn">取消</button>
           <button id="confirmClearOnlyBtn" type="button" class="sheet-btn danger">确认清档</button>
@@ -1179,36 +1136,30 @@
       </div>
 
       <div id="timelineContainer" class="timeline-list"></div>
-
-      <form id="silentTextForm" style="display:flex;gap:8px;margin-top:8px">
-        <input id="silentTextInput" type="text" class="minimal-input" placeholder="不便开口时可输入英文或中文指令发送给外教..." />
-        <button type="submit" class="sheet-btn solid" style="flex:0 0 auto;padding:0 18px">发送</button>
-      </form>
     </div>
   </div>
 
-  <!-- ==================== SHEET 4: REAL TOKEN USAGE & OFFICIAL BILLING ==================== -->
+  <!-- ==================== SHEET 4: API BALANCE & BILLING ==================== -->
   <div id="budgetSheet" class="sheet-backdrop" data-sheet="budgetSheet">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <h2 class="sheet-title">真实消费统计与官方账单</h2>
+        <h2 class="sheet-title">API 余额与账单</h2>
         <button type="button" class="close-btn" data-close-sheet="budgetSheet" aria-label="关闭">✕</button>
       </div>
 
-      <!-- Part 1: Exact Server Token Accounting from response.done -->
       <div class="section-block">
-        <div class="field-label">
-          <span>服务端真实计费 Token 统计（来自 response.done）</span>
-          <span id="turnUsageTag" style="color:var(--dot-green)">精确折算</span>
-        </div>
         <div class="metric-row" style="margin-bottom:10px">
           <div class="metric-cell">
-            <div style="font-size:11px;color:var(--text-muted)">本次真实消费</div>
+            <div style="font-size:11px;color:var(--text-muted)">API 余额</div>
+            <div id="metricRemain" class="metric-val">$100.00</div>
+          </div>
+          <div class="metric-cell">
+            <div style="font-size:11px;color:var(--text-muted)">本次消费</div>
             <div id="metricSessionReal" class="metric-val">$0.0000</div>
           </div>
           <div class="metric-cell">
-            <div style="font-size:11px;color:var(--text-muted)">本机累计消费</div>
+            <div style="font-size:11px;color:var(--text-muted)">累计消费</div>
             <div id="metricUsed" class="metric-val">$0.0000</div>
           </div>
           <div class="metric-cell">
@@ -1225,24 +1176,15 @@
         </div>
       </div>
 
-      <!-- Part 2: Official OpenAI Organization Costs API (/v1/organization/costs) -->
       <div class="section-block">
-        <div class="field-label">
-          <span>OpenAI 官方全账号月度账单 (/v1/organization/costs)</span>
+        <div class="field-label" style="margin-bottom:0">
+          <span>官方账单同步</span>
           <button id="syncOrgCostsBtn" type="button" class="mini-action-btn">同步账单</button>
         </div>
-        <div id="orgBillingStatusBox" style="font-size:12px;color:var(--text-secondary);line-height:1.55">
-          常规 <code style="color:var(--text-primary)">sk-proj-</code> 密钥无权读取组织总账单。若需直连官方账单接口读取全账号当月真实已用金额与 $100 剩余额度，可在 <code style="color:var(--text-primary)">apikey.txt</code> 中增配一行 <code style="color:var(--text-primary)">OPENAI_ADMIN_KEY=sk-admin-...</code>（在 OpenAI 后台 Admin Keys 创建）。
-        </div>
+        <div id="orgBillingStatusBox" class="hidden" style="font-size:12px;color:var(--text-secondary);line-height:1.5;margin-top:8px"></div>
       </div>
 
-      <p style="font-size:11px;color:var(--text-muted);margin:0 2px 8px;line-height:1.5">
-        累计时长与真实 Token 统计全程自动实时存档，执行「清档」清空对话时不会被清除。
-      </p>
-      <div class="btn-row-2">
-        <button id="clearStatsBtn" type="button" class="sheet-btn">归零本机累计记录</button>
-        <button type="button" class="sheet-btn solid" data-close-sheet="budgetSheet">关闭</button>
-      </div>
+      <button type="button" class="sheet-btn solid" data-close-sheet="budgetSheet" style="width:100%">关闭</button>
     </div>
   </div>
 
@@ -1328,6 +1270,7 @@
         apiKey: '',
         adminKey: '',
         billingStartDay: 1,
+        monthlyBudgetUsd: 100,
         orgOfficialUsd: null,
         orgLastSyncText: '',
         baseUrl: 'https://api.openai.com',
@@ -1373,7 +1316,8 @@
         vadMs: 800,
         coachStyle: 'gentle',
         baseUrl: 'https://api.openai.com',
-        billingStartDay: 1
+        billingStartDay: 1,
+        monthlyBudgetUsd: 100
       };
 
       function readTxtMirror() {
@@ -1386,16 +1330,8 @@
         try { window.localStorage.removeItem(k); } catch (e) {}
       }
 
-      function showToast(msg, isError) {
-        const el = document.getElementById('toastBanner');
-        if (!el) return;
-        el.textContent = msg;
-        el.className = isError ? 'toast-pill error visible' : 'toast-pill visible';
-        if (toastHandle) clearTimeout(toastHandle);
-        toastHandle = setTimeout(function () {
-          el.classList.remove('visible');
-        }, 3000);
-      }
+      // All floating toast notifications disabled per user preference
+      function showToast() {}
 
       function openSheet(id) {
         document.querySelectorAll('.sheet-backdrop').forEach(function (el) {
@@ -1911,6 +1847,9 @@
                 extractedAdminKey = val;
               } else if (kName === 'BILLING_CYCLE_DAY') {
                 extractedCycleDay = Math.min(28, Math.max(1, parseInt(val, 10) || 1));
+              } else if (kName === 'MONTHLY_BUDGET_USD' || kName === 'OPENAI_BUDGET_USD') {
+                const bVal = parseFloat(val);
+                if (bVal > 0) state.monthlyBudgetUsd = bVal;
               } else if (kName === 'OPENAI_BASE_URL' || kName === 'BASE_URL') {
                 extractedBaseUrl = val;
               } else if (kName === 'OPENAI_MODEL' || kName === 'MODEL') {
@@ -2145,22 +2084,6 @@
         saveTxtArchiveNow();
       }
 
-      function updateTxtWriteModeBadge() {
-        const badge = document.getElementById('txtWriteModeBadge');
-        if (!badge) return;
-        if (activeFileHandle && typeof activeFileHandle.createWritable === 'function') {
-          badge.innerHTML = '<span class="status-dot ready"></span><span>TXT 原文件直写已连接（自动覆写）</span>';
-        } else {
-          badge.innerHTML = '<span class="status-dot ready"></span><span>单一 TXT 读写存档（自动同步镜像）</span>';
-        }
-        const offBtn = document.getElementById('autoPromptOffBtn');
-        const onBtn = document.getElementById('autoPromptOnBtn');
-        if (offBtn && onBtn) {
-          offBtn.className = state.iosAutoExportTxt ? 'seg-btn' : 'seg-btn active';
-          onBtn.className = state.iosAutoExportTxt ? 'seg-btn active' : 'seg-btn';
-        }
-      }
-
       function handleKeyFileSelected(file, fileHandle) {
         if (!file) return;
         activeFileHandle = fileHandle || null;
@@ -2176,7 +2099,6 @@
             syncControlsFromState();
             renderScenarioStrip();
             renderKeyStatusUI();
-            updateTxtWriteModeBadge();
             renderTranscriptTimeline();
             updateLiveCaptionDisplay();
             updateTelemetryText();
@@ -2184,20 +2106,17 @@
             updateArchiveCountersUI();
             closeSheet('keySheet');
 
-            const masked = state.apiKey.slice(0, 6) + '••••' + state.apiKey.slice(-4);
-            const modeNote = activeFileHandle
-              ? ' · 已启用原 TXT 自动直写'
-              : (state.sessions.length > 0 ? (' · 已载入 ' + state.sessions.length + ' 场记录') : ' · TXT 存档已就绪');
-            showToast('已读取 ' + parsed.fileName + ' (' + masked + ')' + modeNote);
             if (state.adminKey) {
               syncOfficialOrgCosts(true);
             }
           } catch (err) {
-            showToast(err.message || '读取 apikey.txt 失败', true);
+            const sheetBadge = document.getElementById('sheetKeyBadge');
+            if (sheetBadge) {
+              sheetBadge.textContent = (err && err.message) ? err.message : '密钥格式无效';
+              sheetBadge.style.color = 'var(--dot-rose)';
+            }
+            openSheet('keySheet');
           }
-        };
-        reader.onerror = function () {
-          showToast('读取本地文件失败', true);
         };
         reader.readAsText(file, 'utf-8');
       }
@@ -2321,13 +2240,7 @@
 
         const histSummary = document.getElementById('historyCountSummary');
         if (histSummary) {
-          histSummary.textContent = '自动实时存档 · ' + totalSess + ' 场 / ' + totalTurns + ' 条对话';
-        }
-
-        const archSummary = document.getElementById('archiveSummaryText');
-        if (archSummary) {
-          const mins = (state.totalSec / 60).toFixed(1);
-          archSummary.textContent = totalSess + ' 场记录 · 累计 ' + mins + 'm · $' + state.totalUsd.toFixed(4);
+          histSummary.textContent = totalSess + ' 场 · ' + totalTurns + ' 条对话';
         }
       }
 
@@ -2441,7 +2354,7 @@
           dot.className = 'status-dot';
           txt.textContent = '读密钥';
           startLbl.textContent = '选择 apikey.txt';
-          sheetBadge.textContent = '未读取（每次使用前选取）';
+          sheetBadge.textContent = '未读取';
           sheetBadge.style.color = 'var(--text-muted)';
         }
       }
@@ -2683,10 +2596,8 @@
 
         if (ev.type === 'input_audio_buffer.speech_started') {
           state.whoSpeaking = 'user';
-          document.getElementById('stateLabel').textContent = 'LISTENING · 正在聆听';
         } else if (ev.type === 'input_audio_buffer.speech_stopped') {
           state.whoSpeaking = 'ai';
-          document.getElementById('stateLabel').textContent = 'THINKING · 外教回应中';
         } else if (ev.type === 'conversation.item.input_audio_transcription.completed') {
           if (ev.usage && typeof ev.usage.total_tokens === 'number') {
             const transCost = (Number(ev.usage.input_tokens || ev.usage.total_tokens) * TRANSCRIBE_AUDIO_PER_1M) / 1000000;
@@ -2708,9 +2619,6 @@
           if (ev.transcript && id) recordTurn(id, 'assistant', ev.transcript, false);
           activeAiStreamId = null;
           state.whoSpeaking = 'none';
-          if (state.callState === 'live') {
-            document.getElementById('stateLabel').textContent = state.muted ? 'MUTED · 已静音' : 'LIVE · 请直接开口';
-          }
         } else if (ev.type === 'response.done' && ev.response && ev.response.usage) {
           applyExactServerUsage(ev.response.usage);
         } else if (ev.type === 'error') {
@@ -2844,7 +2752,7 @@
         });
 
         if (nonEmptySessions.length === 0) {
-          box.innerHTML = '<div style="color:var(--text-muted);font-size:13px;padding:22px 8px;text-align:center;line-height:1.6">暂无对话练习记录。<br/>开启对话后每一句聊天与纠音都会自动实时存档至手机，无需手动保存。</div>';
+          box.innerHTML = '<div style="color:var(--text-muted);font-size:13px;padding:22px 8px;text-align:center">暂无对话记录</div>';
           return;
         }
 
@@ -2951,17 +2859,27 @@
         updateBudgetUI();
       }
 
+      function getRemainingBalanceUsd() {
+        const quota = (state.monthlyBudgetUsd > 0) ? state.monthlyBudgetUsd : 100;
+        const used = (typeof state.orgOfficialUsd === 'number') ? state.orgOfficialUsd : state.totalUsd;
+        return Math.max(0, quota - used);
+      }
+
       async function syncOfficialOrgCosts(silent) {
         const statusBox = document.getElementById('orgBillingStatusBox');
         if (!state.adminKey) {
-          if (!silent) {
-            showToast('需在 apikey.txt 中添加 OPENAI_ADMIN_KEY=sk-admin-... 才可查询官方总账单', true);
+          if (!silent && statusBox) {
+            statusBox.classList.remove('hidden');
+            statusBox.textContent = '未配置 OPENAI_ADMIN_KEY';
           }
           return;
         }
 
         try {
-          if (statusBox) statusBox.textContent = '正在向 OpenAI 官方账单接口 (/v1/organization/costs) 查询本周期真实消费...';
+          if (statusBox) {
+            statusBox.classList.remove('hidden');
+            statusBox.textContent = '同步中...';
+          }
           const now = new Date();
           let cycleStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), state.billingStartDay, 0, 0, 0));
           if (cycleStart.getTime() > now.getTime()) {
@@ -2981,7 +2899,7 @@
             });
             if (!resp.ok) {
               const errTxt = await resp.text();
-              throw new Error('HTTP ' + resp.status + ' ' + errTxt.slice(0, 100));
+              throw new Error('HTTP ' + resp.status + ' ' + errTxt.slice(0, 80));
             }
             const data = await resp.json();
             const buckets = Array.isArray(data.data) ? data.data : [];
@@ -3003,16 +2921,15 @@
           }
 
           state.orgOfficialUsd = totalOrgUsd;
-          const remain100 = Math.max(0, 100 - totalOrgUsd);
-          state.orgLastSyncText = '本周期官方已入账消费：$' + totalOrgUsd.toFixed(4) + '  ·  按 $100 Pro 额度折算剩余：$' + remain100.toFixed(2) + '（官方账单每日汇总更新，当日未入账部分见上方实时 Token 统计）';
+          const remain = getRemainingBalanceUsd();
+          state.orgLastSyncText = '官方已用 $' + totalOrgUsd.toFixed(4) + ' · 剩余 $' + remain.toFixed(2);
           updateTelemetryText();
           updateBudgetUI();
-          if (!silent) showToast('官方账单同步成功：已用 $' + totalOrgUsd.toFixed(2));
         } catch (err) {
           if (statusBox) {
-            statusBox.textContent = '官方账单接口请求未通过（' + (err && err.message ? err.message : '网络或权限受限') + '）。请确认 OPENAI_ADMIN_KEY 为 sk-admin- 开头的管理员密钥。';
+            statusBox.classList.remove('hidden');
+            statusBox.textContent = '同步失败：' + (err && err.message ? err.message : '权限受限');
           }
-          if (!silent) showToast('官方账单同步失败，请检查 Admin Key 权限', true);
         }
       }
 
@@ -3033,7 +2950,6 @@
               persistHistoryImmediate();
             }
           }
-          updateTelemetryText();
           if (billable && state.sessionSec >= 480) {
             document.getElementById('assistRefreshBtn').classList.remove('hidden');
           }
@@ -3041,20 +2957,14 @@
       }
 
       function updateTelemetryText() {
-        const m = String(Math.floor(state.sessionSec / 60)).padStart(2, '0');
-        const s = String(state.sessionSec % 60).padStart(2, '0');
-        document.getElementById('telemetryReadout').textContent = m + ':' + s + ' · $' + state.sessionUsd.toFixed(4);
-
-        if (typeof state.orgOfficialUsd === 'number') {
-          const rem = Math.max(0, 100 - state.orgOfficialUsd);
-          document.getElementById('topRemainLabel').textContent = '余 $' + rem.toFixed(2);
-        } else {
-          document.getElementById('topRemainLabel').textContent = '已耗 $' + state.totalUsd.toFixed(state.totalUsd >= 1 ? 2 : 3);
-        }
+        const rem = getRemainingBalanceUsd();
+        document.getElementById('topRemainLabel').textContent = '余额 $' + rem.toFixed(2);
       }
 
       function updateBudgetUI() {
         const mins = state.totalSec / 60;
+        const rem = getRemainingBalanceUsd();
+        document.getElementById('metricRemain').textContent = '$' + rem.toFixed(2);
         document.getElementById('metricSessionReal').textContent = '$' + state.sessionUsd.toFixed(4);
         document.getElementById('metricUsed').textContent = '$' + state.totalUsd.toFixed(4);
         document.getElementById('metricMins').textContent = mins.toFixed(1) + 'm';
@@ -3064,8 +2974,10 @@
         document.getElementById('tokAudioOut').textContent = state.tokens.audioOut.toLocaleString();
         document.getElementById('tokTextAll').textContent = state.tokens.textAll.toLocaleString();
 
-        if (state.orgLastSyncText) {
-          document.getElementById('orgBillingStatusBox').textContent = state.orgLastSyncText;
+        const statusBox = document.getElementById('orgBillingStatusBox');
+        if (state.orgLastSyncText && statusBox) {
+          statusBox.classList.remove('hidden');
+          statusBox.textContent = state.orgLastSyncText;
         }
       }
 
@@ -3105,26 +3017,13 @@
       function syncStageStateUI() {
         const active = state.callState !== 'idle';
         const dot = document.getElementById('brandDot');
-        const stLbl = document.getElementById('stateLabel');
 
         dot.className = state.callState === 'live' ? 'wordmark-mark live' : 'wordmark-mark';
-
         document.getElementById('inCallAssistBar').className = active ? 'coach-strip' : 'coach-strip hidden';
-
         document.getElementById('primaryStartBtn').className = active ? 'primary-pill hidden' : 'primary-pill';
         document.getElementById('previewDemoBtn').className = active ? 'icon-circle hidden' : 'icon-circle';
         document.getElementById('muteToggleBtn').className = active ? ('icon-circle' + (state.muted ? ' active-state' : '')) : 'icon-circle hidden';
         document.getElementById('hangupBtn').className = active ? 'end-pill' : 'end-pill hidden';
-
-        if (state.callState === 'connecting') {
-          stLbl.textContent = 'CONNECTING · 建立加密声学通道';
-        } else if (state.callState === 'live') {
-          stLbl.textContent = state.muted ? 'MUTED · 麦克风已静音' : 'LIVE · 随时开口或打断';
-        } else if (state.callState === 'demo') {
-          stLbl.textContent = 'PREVIEW · 本地声学交互预览';
-        } else {
-          stLbl.textContent = 'IDLE · DRAG SPHERE TO ORBIT';
-        }
       }
 
       // ==================== WIRE EVENTS ====================
@@ -3185,22 +3084,7 @@
         window.addEventListener('pagehide', flushAutoArchiveImmediately);
         window.addEventListener('beforeunload', flushAutoArchiveImmediately);
 
-        // Single-TXT Export & iOS Auto-Export-on-Hangup Toggle
-        document.getElementById('exportFullKeyTxtBtn').addEventListener('click', function () {
-          exportOrWriteBackFullTxt();
-        });
-        document.getElementById('autoPromptOffBtn').addEventListener('click', function () {
-          state.iosAutoExportTxt = false;
-          updateTxtWriteModeBadge();
-          saveTxtArchiveNow();
-          showToast('已设为后台静默暂存（挂断不弹窗）');
-        });
-        document.getElementById('autoPromptOnBtn').addEventListener('click', function () {
-          state.iosAutoExportTxt = true;
-          updateTxtWriteModeBadge();
-          saveTxtArchiveNow();
-          showToast('已开启：每次结束对话自动弹出写回 apikey.txt');
-        });
+
 
         // Selective Clear History ("清档" — strictly protects API Key, Preferences, and Cumulative Stats)
         document.getElementById('clearHistoryBtn').addEventListener('click', function () {
@@ -3231,15 +3115,7 @@
           markPrefsModified();
         });
 
-        document.getElementById('downloadTxtTplBtn').addEventListener('click', function () {
-          const tpl = [
-            'OPENAI_API_KEY=sk-proj-在此处替换成你的OpenAI密钥',
-            '# 只需保留上面这一行即可！模型、音色、累计统计与练习记录缺失时会自动在手机本地创建，无需频繁更新此文件',
-            ''
-          ].join('\n');
-          downloadBlob('apikey.txt', tpl, 'text/plain;charset=utf-8');
-          showToast('已下载极简 apikey.txt 模板');
-        });
+
 
         // Voice & Engine controls
         document.getElementById('customTopicField').addEventListener('input', function (e) {
@@ -3291,11 +3167,6 @@
           stopSession();
           if (activeFileHandle && hasValidRamKey()) {
             writeDirectFileHandleNow();
-            showToast('对话已结束，已自动写回本地 apikey.txt');
-          } else if (state.iosAutoExportTxt && hasValidRamKey()) {
-            exportOrWriteBackFullTxt('对话已结束，请存储替换 apikey.txt');
-          } else {
-            showToast('对话已结束，TXT 存档已自动同步');
           }
         });
 
@@ -3324,73 +3195,9 @@
           renderTranscriptTimeline();
         });
 
-        document.getElementById('exportTxtBtn').addEventListener('click', function () {
-          const nonEmpty = state.sessions.filter(function (s) { return s.turns && s.turns.length > 0; });
-          if (nonEmpty.length === 0) {
-            showToast('暂无可导出的纯文本笔记', true);
-            return;
-          }
-          const blocks = nonEmpty.map(function (sess) {
-            const head = '=== ' + formatSessionTimestamp(sess.startedAt) + ' · ' + (sess.scenarioName || '口语练习') + ' (' + formatDurationShort(sess.durationSec) + ') ===';
-            const body = sess.turns.map(function (t) {
-              const tag = t.role === 'user' ? '[YOU]' : (t.role === 'tip' ? '[COACH]' : '[TUTOR]');
-              return tag + ' ' + t.text;
-            }).join('\n\n');
-            return head + '\n' + body;
-          });
-          downloadBlob('speakflow-notes.txt', blocks.join('\n\n\n'), 'text/plain;charset=utf-8');
-          showToast('已导出纯文本练习笔记（不含密钥）');
-        });
-
-        document.getElementById('silentTextForm').addEventListener('submit', function (e) {
-          e.preventDefault();
-          const inp = document.getElementById('silentTextInput');
-          const txt = inp.value.trim();
-          if (!txt) return;
-          inp.value = '';
-          if (state.callState === 'live') {
-            recordTurn(null, 'user', txt, false);
-            sendDcEvent({
-              type: 'conversation.item.create',
-              item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: txt }] }
-            });
-            sendDcEvent({ type: 'response.create' });
-          } else {
-            if (state.callState !== 'demo') startDemoPreview();
-            recordTurn(null, 'user', txt, false);
-            const reply = 'Got it. Try speaking that phrase aloud with natural stress: "' + txt + '".';
-            recordTurn(null, 'assistant', reply, false);
-            speakLocalTts(reply);
-          }
-        });
-
         // Budget Sheet
         document.getElementById('syncOrgCostsBtn').addEventListener('click', function () {
           syncOfficialOrgCosts(false);
-        });
-        document.getElementById('clearStatsBtn').addEventListener('click', function (e) {
-          const now = Date.now();
-          const btn = e.currentTarget;
-          if (now > statsResetConfirmUntil) {
-            statsResetConfirmUntil = now + 3500;
-            btn.textContent = '再点一次确认归零统计';
-            setTimeout(function () {
-              if (Date.now() >= statsResetConfirmUntil) {
-                btn.textContent = '归零本机累计记录';
-              }
-            }, 3600);
-            return;
-          }
-          statsResetConfirmUntil = 0;
-          btn.textContent = '归零本机累计记录';
-          state.totalSec = 0;
-          state.totalUsd = 0;
-          state.tokens = { audioIn: 0, cachedIn: 0, audioOut: 0, textAll: 0 };
-          persistState();
-          updateTelemetryText();
-          updateBudgetUI();
-          updateArchiveCountersUI();
-          showToast('本机累计真实 Token 统计已归零');
         });
       }
 
@@ -3399,7 +3206,6 @@
       syncControlsFromState();
       renderScenarioStrip();
       renderKeyStatusUI();
-      updateTxtWriteModeBadge();
       renderTranscriptTimeline();
       updateLiveCaptionDisplay();
       updateTelemetryText();
