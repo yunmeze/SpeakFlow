@@ -71,9 +71,17 @@
       z-index: 0;
       touch-action: none;
       cursor: grab;
+      opacity: 1;
+      transition: opacity 0.55s ease, filter 0.55s ease, transform 0.65s var(--ease-spring);
     }
     #webglStage:active {
       cursor: grabbing;
+    }
+    #webglStage.dimmed-bg {
+      opacity: 0.22;
+      filter: blur(1.5px);
+      transform: scale(0.94);
+      pointer-events: none;
     }
 
     /* Subtle radial studio vignette */
@@ -270,15 +278,156 @@
       border-color: rgba(255, 255, 255, 0.34);
     }
 
-    /* Centerpiece Spacer (leaves clear view of 3D sculpture) */
+    /* Centerpiece Spacer & Full-Stage WeChat Bilingual Chat Stream */
     .stage-spacer {
       flex: 1;
+      min-height: 0;
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      padding-bottom: 14px;
+      padding-bottom: 10px;
       text-align: center;
+    }
+
+    .live-chat-stream {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      padding: 14px 2px 14px;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0px, #000 14px, #000 calc(100% - 10px), transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0px, #000 14px, #000 calc(100% - 10px), transparent 100%);
+    }
+    .live-chat-stream::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chat-connecting-hint {
+      margin: auto;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .chat-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      width: 100%;
+    }
+    .chat-row.assistant {
+      justify-content: flex-start;
+    }
+    .chat-row.user {
+      justify-content: flex-end;
+    }
+    .chat-row.tip {
+      justify-content: center;
+    }
+
+    .chat-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .chat-avatar.ai {
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: var(--text-primary);
+    }
+    .chat-avatar.me {
+      background: rgba(244, 244, 246, 0.88);
+      color: var(--ink-dark);
+      font-weight: 700;
+    }
+
+    .chat-bubble {
+      max-width: calc(100% - 48px);
+      padding: 10px 13px;
+      text-align: left;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: filter 0.22s ease;
+    }
+    @media (min-width: 540px) {
+      .chat-bubble {
+        max-width: 78%;
+      }
+    }
+    .chat-bubble.ai {
+      border-radius: 4px 16px 16px 16px;
+      background: rgba(20, 20, 26, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.095);
+    }
+    .chat-bubble.user {
+      border-radius: 16px 4px 16px 16px;
+      background: rgba(244, 244, 246, 0.135);
+      border: 1px solid rgba(255, 255, 255, 0.19);
+    }
+    .chat-bubble.blind-blur {
+      filter: blur(6px);
+      cursor: pointer;
+    }
+    .chat-bubble.blind-blur.peek-clear {
+      filter: none;
+    }
+
+    .bubble-primary {
+      font-size: 14.5px;
+      line-height: 1.52;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+    .bubble-primary.pending-dots {
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+    }
+
+    .bubble-sub {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.085);
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: #a1a1aa;
+      word-break: break-word;
+    }
+    .chat-bubble.user .bubble-sub {
+      border-top-color: rgba(255, 255, 255, 0.13);
+      color: #d4d4d8;
+    }
+    .bubble-sub.translating {
+      color: var(--text-muted);
+      font-size: 11.5px;
+    }
+
+    .chat-tip-card {
+      width: 100%;
+      max-width: 92%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-left: 2px solid #e4e4e7;
+      text-align: left;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #e4e4e7;
     }
 
     .state-caption {
@@ -948,10 +1097,11 @@
       </div>
     </div>
 
-    <!-- Center 3D Sculpture Clearance + Floating Editorial Caption -->
+    <!-- Center 3D Sculpture (Idle) / Full-Stage Bilingual WeChat Stream (In-Call) -->
     <div class="stage-spacer">
-      <div class="live-subtitle-wrap interactive">
-        <div id="liveCaptionText" class="live-subtitle muted-hint" title="点击展开对话记录"></div>
+      <div id="liveChatStream" class="live-chat-stream interactive hidden"></div>
+      <div id="idleSubtitleWrap" class="live-subtitle-wrap interactive">
+        <div id="liveCaptionText" class="live-subtitle muted-hint" title="点击展开笔记"></div>
       </div>
     </div>
 
@@ -964,7 +1114,6 @@
         <button id="assistCorrectBtn" type="button" class="micro-chip">纠错上句</button>
         <button id="assistHintBtn" type="button" class="micro-chip">接话提示</button>
         <button id="assistTopicBtn" type="button" class="micro-chip">换个问题</button>
-        <button id="assistRefreshBtn" type="button" class="micro-chip warn hidden">满8分钟 · 刷新缓存</button>
       </div>
 
       <!-- Main Tactile Dock -->
@@ -1243,6 +1392,21 @@
       };
       // Built-in input transcription rate (gpt-4o-mini-transcribe ~$3/1M audio input tokens)
       const TRANSCRIBE_AUDIO_PER_1M = 3.00;
+      // Bilingual subtitle translation rate (gpt-4o-mini: $0.15/1M input, $0.60/1M output)
+      const TRANSLATE_IN_PER_1M = 0.15;
+      const TRANSLATE_OUT_PER_1M = 0.60;
+
+      const DEMO_BILINGUAL_MAP = {
+        "Hey, good to hear your voice. How's your day unfolding so far?": "嗨，很高兴听到你的声音。今天目前过得怎么样？",
+        "Good afternoon. Let's begin our IELTS Speaking session. Tell me about the city or town you currently live in.": "下午好，我们开始雅思口语练习吧。请聊聊你目前居住的城市或城镇。",
+        "Welcome, thanks for making time today. Could you walk me through a challenging problem you solved recently?": "欢迎，感谢今天抽出时间。能详细讲讲你最近解决的一个有挑战性的问题吗？",
+        "Morning. Let's align quickly on priorities—what's our current status and where do you need support?": "早安。我们快速对齐一下优先级——目前进展如何，哪些地方需要支持？",
+        "Ready whenever you are. Kick off the scene or tell me who you'd like me to play.": "随时可以开始。直接进入情境，或者告诉我你想让我扮演谁。",
+        "I am very look forward to discuss this project with you.": "我非常期待和你讨论这个项目。",
+        'Close! Native speakers say: "I\'m really looking forward to discussing this project with you." Try repeating that rhythm!': "很接近了！母语者会说：“I'm really looking forward to discussing this project with you.” 试着跟读一下这个节奏！",
+        'Try starting with: "What really caught my attention was..." or "Looking at it from another angle..."': "可以试着这样开头：“真正引起我注意的是……” 或 “从另一个角度来看……”",
+        "Let's shift slightly—what's one habit you've changed recently that made your daily routine noticeably better?": "我们换个话题——你最近改变了哪个习惯，让日常生活有了明显的改善？"
+      };
 
       const state = {
         scenarioId: 'daily',
@@ -1748,7 +1912,8 @@
             cleanTurns.push({
               id: String(t.id || ('t_' + j)),
               role: (t.role === 'user' || t.role === 'tip') ? t.role : 'assistant',
-              text: String(t.text)
+              text: String(t.text),
+              subText: t.subText ? String(t.subText) : ''
             });
           }
           if (cleanTurns.length === 0) continue;
@@ -2318,8 +2483,10 @@
           return;
         }
         const sess = state.sessions[idx];
-        sess.turns = state.turns.map(function (t) {
-          return { id: t.id, role: t.role, text: t.text };
+        sess.turns = state.turns.filter(function (t) {
+          return !t.pending && t.text && t.text !== '···';
+        }).map(function (t) {
+          return { id: t.id, role: t.role, text: t.text, subText: t.subText || '' };
         });
         sess.durationSec = Math.max(sess.durationSec || 0, state.sessionSec || 0);
         sess.costUsd = Math.max(sess.costUsd || 0, state.sessionUsd || 0);
@@ -2336,6 +2503,7 @@
         saveTxtArchiveNow();
         if (activeFileHandle) writeDirectFileHandleNow();
         hideClearConfirmBanners();
+        renderLiveChatStream(true);
         renderTranscriptTimeline();
         updateLiveCaptionDisplay();
 
@@ -2353,6 +2521,7 @@
         }
         state.sessions = state.sessions.filter(function (s) { return s.id !== sessionId; });
         persistHistoryImmediate();
+        renderLiveChatStream(false);
         renderTranscriptTimeline();
         updateLiveCaptionDisplay();
         showToast('已删除该场练习记录');
@@ -2636,6 +2805,10 @@
           state.whoSpeaking = 'user';
         } else if (ev.type === 'input_audio_buffer.speech_stopped') {
           state.whoSpeaking = 'ai';
+        } else if (ev.type === 'input_audio_buffer.committed') {
+          if (ev.item_id) {
+            reservePendingUserTurn(ev.item_id);
+          }
         } else if (ev.type === 'conversation.item.input_audio_transcription.completed') {
           if (ev.usage && typeof ev.usage.total_tokens === 'number') {
             const tIn = Number(ev.usage.input_tokens || ev.usage.total_tokens) || 0;
@@ -2653,6 +2826,12 @@
           }
           if (ev.transcript && ev.transcript.trim()) {
             recordTurn(ev.item_id || ('u_' + Date.now()), 'user', ev.transcript.trim(), false);
+          } else if (ev.item_id) {
+            removePendingTurnIfEmpty(ev.item_id);
+          }
+        } else if (ev.type === 'conversation.item.input_audio_transcription.failed') {
+          if (ev.item_id) {
+            removePendingTurnIfEmpty(ev.item_id);
           }
         } else if (ev.type === 'response.output_audio_transcript.delta' || ev.type === 'response.audio_transcript.delta') {
           state.whoSpeaking = 'ai';
@@ -2745,47 +2924,316 @@
         return m + ':' + r;
       }
 
+      function reservePendingUserTurn(itemId) {
+        if (!state.currentSessionId) {
+          beginNewPracticeSession(state.callState === 'live' ? 'live' : 'demo');
+        }
+        const exists = state.turns.some(function (t) { return t.id === itemId; });
+        if (exists) return;
+        state.turns.push({
+          id: itemId,
+          role: 'user',
+          text: '···',
+          subText: '',
+          pending: true,
+          translating: false
+        });
+        renderLiveChatStream(true);
+      }
+
+      function removePendingTurnIfEmpty(itemId) {
+        const idx = state.turns.findIndex(function (t) { return t.id === itemId && t.pending; });
+        if (idx !== -1) {
+          state.turns.splice(idx, 1);
+          renderLiveChatStream(false);
+        }
+      }
+
+      async function requestBilingualTranslation(turnObj) {
+        if (!turnObj || turnObj.role === 'tip' || turnObj.pending) return;
+        const srcText = String(turnObj.text || '').trim();
+        if (!srcText || srcText === '···') return;
+
+        if (DEMO_BILINGUAL_MAP[srcText]) {
+          turnObj.subText = DEMO_BILINGUAL_MAP[srcText];
+          turnObj.translating = false;
+          turnObj._translatedSrc = srcText;
+          syncActiveSessionSnapshot();
+          persistHistoryImmediate();
+          renderLiveChatStream(false);
+          renderTranscriptTimeline();
+          return;
+        }
+
+        if (!hasValidRamKey()) return;
+        if (turnObj._translatedSrc === srcText && turnObj.subText) return;
+        if (turnObj._inFlightSrc === srcText) return;
+
+        turnObj._inFlightSrc = srcText;
+        turnObj.translating = true;
+        renderLiveChatStream(false);
+
+        try {
+          const base = (state.baseUrl.trim() || 'https://api.openai.com').replace(/\/+$/, '');
+          const resp = await fetch(base + '/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + state.apiKey.trim()
+            },
+            body: JSON.stringify({
+              model: 'gpt-4o-mini',
+              temperature: 0.2,
+              max_tokens: 220,
+              messages: [
+                {
+                  role: 'system',
+                  content: 'You are a bilingual subtitle translator for an English speaking practice app. If the input is primarily English, output ONLY its concise, natural Simplified Chinese translation. If the input is primarily Chinese, output ONLY its natural, idiomatic spoken English translation. Output the translation text alone with no quotes, labels, or explanations.'
+                },
+                {
+                  role: 'user',
+                  content: srcText
+                }
+              ]
+            })
+          });
+
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          const outText = (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content)
+            ? String(data.choices[0].message.content).trim()
+            : '';
+
+          if (data && data.usage) {
+            const pTok = Number(data.usage.prompt_tokens) || 0;
+            const cTok = Number(data.usage.completion_tokens) || 0;
+            const transUsd = (pTok * TRANSLATE_IN_PER_1M + cTok * TRANSLATE_OUT_PER_1M) / 1000000;
+            state.sessionReqs += 1;
+            state.sessionInTok += pTok;
+            state.sessionOutTok += cTok;
+            state.sessionUsd += transUsd;
+
+            state.totalReqs += 1;
+            state.totalInTok += pTok;
+            state.totalOutTok += cTok;
+            state.totalUsd += transUsd;
+            state.tokens.textAll += (pTok + cTok);
+            updateTelemetryText();
+            updateBudgetUI();
+          }
+
+          turnObj.translating = false;
+          turnObj._inFlightSrc = '';
+          if (outText) {
+            turnObj.subText = outText;
+            turnObj._translatedSrc = srcText;
+            syncActiveSessionSnapshot();
+            persistHistoryImmediate();
+          }
+          renderLiveChatStream(false);
+          renderTranscriptTimeline();
+        } catch (e) {
+          turnObj.translating = false;
+          turnObj._inFlightSrc = '';
+          renderLiveChatStream(false);
+        }
+      }
+
       function recordTurn(id, role, text, isDelta) {
         if (!state.currentSessionId) {
           beginNewPracticeSession(state.callState === 'live' ? 'live' : 'demo');
         }
+        let targetTurn = null;
         if (id) {
           const hit = state.turns.find(function (t) { return t.id === id; });
           if (hit) {
-            hit.text = isDelta ? (hit.text + text) : text;
-            syncActiveSessionSnapshot();
-            schedulePersistHistory(Boolean(isDelta));
-            renderTranscriptTimeline();
-            updateLiveCaptionDisplay();
-            return;
+            if (hit.pending) {
+              hit.pending = false;
+              hit.text = text;
+            } else {
+              hit.text = isDelta ? (hit.text + text) : text;
+            }
+            targetTurn = hit;
           }
         }
-        state.turns.push({
-          id: id || ('t_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
-          role: role,
-          text: text
-        });
+        if (!targetTurn) {
+          targetTurn = {
+            id: id || ('t_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+            role: role,
+            text: text,
+            subText: '',
+            pending: false,
+            translating: false
+          };
+          state.turns.push(targetTurn);
+        }
+
+        if (!isDelta) {
+          requestBilingualTranslation(targetTurn);
+        }
+
         syncActiveSessionSnapshot();
         schedulePersistHistory(Boolean(isDelta));
+        renderLiveChatStream(!isDelta);
         renderTranscriptTimeline();
         updateLiveCaptionDisplay();
+      }
+
+      function buildBubbleRowElement(t, tutorInitial) {
+        const row = document.createElement('div');
+        row.setAttribute('data-turn-id', t.id);
+
+        if (t.role === 'tip') {
+          row.className = 'chat-row tip';
+          const tipCard = document.createElement('div');
+          tipCard.className = 'chat-tip-card selectable-copy';
+          tipCard.textContent = t.text;
+          row.appendChild(tipCard);
+          return row;
+        }
+
+        const isUser = t.role === 'user';
+        row.className = 'chat-row ' + (isUser ? 'user' : 'assistant');
+
+        if (!isUser) {
+          const avAi = document.createElement('div');
+          avAi.className = 'chat-avatar ai';
+          avAi.textContent = tutorInitial;
+          row.appendChild(avAi);
+        }
+
+        const bubble = document.createElement('div');
+        const shouldBlur = (!isUser && state.blindMode);
+        bubble.className = 'chat-bubble ' + (isUser ? 'user' : 'ai') + (shouldBlur ? ' blind-blur' : '');
+        if (shouldBlur) {
+          bubble.title = '点击临时查看原文';
+          bubble.addEventListener('click', function () {
+            bubble.classList.toggle('peek-clear');
+          });
+        }
+
+        const pri = document.createElement('div');
+        pri.className = 'bubble-primary selectable-copy' + (t.pending ? ' pending-dots' : '');
+        pri.textContent = t.text;
+        bubble.appendChild(pri);
+
+        if (t.subText) {
+          const sub = document.createElement('div');
+          sub.className = 'bubble-sub selectable-copy';
+          sub.textContent = t.subText;
+          bubble.appendChild(sub);
+        } else if (t.translating) {
+          const subWait = document.createElement('div');
+          subWait.className = 'bubble-sub translating';
+          subWait.textContent = '译文同步中...';
+          bubble.appendChild(subWait);
+        }
+
+        row.appendChild(bubble);
+
+        if (isUser) {
+          const avMe = document.createElement('div');
+          avMe.className = 'chat-avatar me';
+          avMe.textContent = '我';
+          row.appendChild(avMe);
+        }
+
+        return row;
+      }
+
+      function updateExistingBubbleRow(rowEl, t) {
+        if (t.role === 'tip') {
+          const tipCard = rowEl.querySelector('.chat-tip-card');
+          if (tipCard && tipCard.textContent !== t.text) tipCard.textContent = t.text;
+          return;
+        }
+        const bubble = rowEl.querySelector('.chat-bubble');
+        if (!bubble) return;
+        const isUser = t.role === 'user';
+        const hasPeek = bubble.classList.contains('peek-clear');
+        const shouldBlur = (!isUser && state.blindMode);
+        bubble.className = 'chat-bubble ' + (isUser ? 'user' : 'ai') + (shouldBlur ? ' blind-blur' : '') + (hasPeek ? ' peek-clear' : '');
+
+        const pri = bubble.querySelector('.bubble-primary');
+        if (pri) {
+          pri.className = 'bubble-primary selectable-copy' + (t.pending ? ' pending-dots' : '');
+          if (pri.textContent !== t.text) pri.textContent = t.text;
+        }
+
+        let sub = bubble.querySelector('.bubble-sub');
+        if (t.subText) {
+          if (!sub) {
+            sub = document.createElement('div');
+            bubble.appendChild(sub);
+          }
+          sub.className = 'bubble-sub selectable-copy';
+          if (sub.textContent !== t.subText) sub.textContent = t.subText;
+        } else if (t.translating) {
+          if (!sub) {
+            sub = document.createElement('div');
+            bubble.appendChild(sub);
+          }
+          sub.className = 'bubble-sub translating';
+          if (sub.textContent !== '译文同步中...') sub.textContent = '译文同步中...';
+        } else if (sub) {
+          bubble.removeChild(sub);
+        }
+      }
+
+      function renderLiveChatStream(forceScrollBottom) {
+        const box = document.getElementById('liveChatStream');
+        if (!box) return;
+
+        const isNearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 96;
+        const tutorInitial = String(state.voice || 'M').charAt(0).toUpperCase();
+
+        if (state.turns.length === 0) {
+          if (state.callState === 'connecting') {
+            box.innerHTML = '<div class="chat-connecting-hint">正在建立实时语音连接...</div>';
+          } else {
+            box.innerHTML = '';
+          }
+          return;
+        }
+
+        const hint = box.querySelector('.chat-connecting-hint');
+        if (hint) box.removeChild(hint);
+
+        // Remove stale rows not in current state.turns
+        const validIds = {};
+        state.turns.forEach(function (t) { validIds[t.id] = true; });
+        Array.prototype.slice.call(box.querySelectorAll('[data-turn-id]')).forEach(function (el) {
+          if (!validIds[el.getAttribute('data-turn-id')]) {
+            box.removeChild(el);
+          }
+        });
+
+        // Insert or update in chronological order without resetting scroll or touch state
+        let addedNew = false;
+        state.turns.forEach(function (t, idx) {
+          let existing = box.querySelector('[data-turn-id="' + t.id.replace(/"/g, '') + '"]');
+          if (existing) {
+            updateExistingBubbleRow(existing, t);
+          } else {
+            const newEl = buildBubbleRowElement(t, tutorInitial);
+            const nextSibling = box.children[idx] || null;
+            if (nextSibling) box.insertBefore(newEl, nextSibling);
+            else box.appendChild(newEl);
+            addedNew = true;
+          }
+        });
+
+        if (forceScrollBottom || addedNew || isNearBottom) {
+          box.scrollTop = box.scrollHeight;
+        }
       }
 
       function updateLiveCaptionDisplay() {
         const cap = document.getElementById('liveCaptionText');
         if (!cap) return;
-
-        if (state.turns.length === 0) {
-          const sc = SCENARIOS.find(function (s) { return s.id === state.scenarioId; }) || SCENARIOS[0];
-          cap.className = 'live-subtitle muted-hint';
-          cap.textContent = '"' + sc.greeting + '"';
-          return;
-        }
-
-        const latest = state.turns[state.turns.length - 1];
-        const shouldBlur = state.blindMode && latest.role === 'assistant';
-        cap.className = 'live-subtitle' + (shouldBlur ? ' blurred' : '');
-        cap.textContent = latest.text;
+        const sc = SCENARIOS.find(function (s) { return s.id === state.scenarioId; }) || SCENARIOS[0];
+        cap.className = 'live-subtitle muted-hint';
+        cap.textContent = '"' + sc.greeting + '"';
       }
 
       function renderTranscriptTimeline() {
@@ -2838,20 +3286,9 @@
           meta.appendChild(rightWrap);
           card.appendChild(meta);
 
-          const tutorVoice = String(sess.voice || state.voice || 'marin').toUpperCase();
+          const tutorInitial = String(sess.voice || state.voice || 'M').charAt(0).toUpperCase();
           sess.turns.forEach(function (t) {
-            const item = document.createElement('div');
-            if (t.role === 'tip') {
-              item.className = 'turn-item tip';
-              item.innerHTML = '<span class="turn-role">COACH NOTE</span><div class="turn-text selectable-copy">' + escapeHtml(t.text) + '</div>';
-            } else {
-              item.className = 'turn-item ' + (t.role === 'user' ? 'user' : 'assistant');
-              const blurStyle = (state.blindMode && t.role === 'assistant') ? ' style="filter:blur(5px)"' : '';
-              item.innerHTML =
-                '<span class="turn-role">' + (t.role === 'user' ? 'YOU' : ('TUTOR · ' + escapeHtml(tutorVoice))) + '</span>' +
-                '<div class="turn-text selectable-copy"' + blurStyle + '>' + escapeHtml(t.text) + '</div>';
-            }
-            card.appendChild(item);
+            card.appendChild(buildBubbleRowElement(t, tutorInitial));
           });
 
           box.appendChild(card);
@@ -2996,7 +3433,6 @@
         state.sessionReqs = 0;
         state.sessionInTok = 0;
         state.sessionOutTok = 0;
-        document.getElementById('assistRefreshBtn').classList.add('hidden');
         updateTelemetryText();
         updateBudgetUI();
 
@@ -3008,9 +3444,6 @@
             if (state.sessionSec % 5 === 0) {
               persistState(true);
             }
-          }
-          if (billable && state.sessionSec >= 480) {
-            document.getElementById('assistRefreshBtn').classList.remove('hidden');
           }
         }, 1000);
       }
@@ -3079,6 +3512,23 @@
       function syncStageStateUI() {
         const active = state.callState !== 'idle';
         const dot = document.getElementById('brandDot');
+        const webglEl = document.getElementById('webglStage');
+        const liveStreamEl = document.getElementById('liveChatStream');
+        const idleSubEl = document.getElementById('idleSubtitleWrap');
+
+        if (webglEl) {
+          if (active) webglEl.classList.add('dimmed-bg');
+          else webglEl.classList.remove('dimmed-bg');
+        }
+        if (liveStreamEl) {
+          liveStreamEl.className = active ? 'live-chat-stream interactive' : 'live-chat-stream interactive hidden';
+        }
+        if (idleSubEl) {
+          idleSubEl.className = active ? 'live-subtitle-wrap interactive hidden' : 'live-subtitle-wrap interactive';
+        }
+        if (active) {
+          renderLiveChatStream(true);
+        }
 
         dot.className = state.callState === 'live' ? 'wordmark-mark live' : 'wordmark-mark';
         document.getElementById('inCallAssistBar').className = active ? 'coach-strip' : 'coach-strip hidden';
@@ -3266,15 +3716,12 @@
         document.getElementById('assistCorrectBtn').addEventListener('click', function () { triggerAssist('correct'); });
         document.getElementById('assistHintBtn').addEventListener('click', function () { triggerAssist('hint'); });
         document.getElementById('assistTopicBtn').addEventListener('click', function () { triggerAssist('topic'); });
-        document.getElementById('assistRefreshBtn').addEventListener('click', function () {
-          stopSession();
-          startRealtimeSession();
-        });
 
         // Transcript & Blind Mode
         document.getElementById('blindToggleBtn').addEventListener('click', function (e) {
           state.blindMode = !state.blindMode;
           e.currentTarget.textContent = state.blindMode ? '盲听模糊：开' : '盲听模糊：关';
+          renderLiveChatStream(false);
           updateLiveCaptionDisplay();
           renderTranscriptTimeline();
         });
